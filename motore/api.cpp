@@ -63,6 +63,7 @@ struct Tav : Tavolo {
   void dadi(const Game& g, int j, int u, int tn, int m, const int8_t* v, bool h) override { if (fermo) return; int p[9]; parti(g, j, u, tn, p); riga("dadi"); OUT += ','; num(g.me); OUT += ",\""; OUT += j >= 0 ? "attacco" : cosa; OUT += '"'; for (int x : {j, u, tn, (int)h}) { OUT += ','; num(x); } OUT += ",["; for (int z = 0; z < m; z++) { if (z) OUT += ','; num(v[z]); } OUT += "],["; for (int z = 0; z < 9; z++) { if (z) OUT += ','; num(p[z]); } OUT += "],["; for (int z = 0; z < 4; z++) { if (z) OUT += ','; num(c[z]); } OUT += "]]"; }
 };
 static Tav T_;
+static int FATI[8], FATI_N = 0, FATI_I = 0;      // prove delle regole: i prossimi Fate Die. Vuoto in ogni partita
 
 static void puntatori(Stato& q) { q.g.rng = &q.r; q.g.log = nullptr; q.g.force = nullptr; }
 // ---- il giro della partita, lo stesso di playRound() in bots.hpp
@@ -70,7 +71,7 @@ static void finita(Stato& q) { q.fase = FINITA; T_.dico("fine", {q.g.winner, q.g
 static void nuovoRound(Stato& q) { Game& g = q.g; g.round++; T_.dico("round", {g.round}); for (int i = 0; i < 2; i++) g.drawHand(i); q.fase = OFFERTA; q.att = -1; for (int i = 0; i < 2; i++) { const int lm = g.fa(i).lm; q.off[i] = lm >= 0 && g.s[i].hand[lm] ? lm : Game::total(g.s[i].hand, g.nk(i)) ? -2 : -1; if (q.off[i] >= 0) T_.dico("obbligo", {i, q.off[i]}); } }
 static void iniziaTurno(Stato& q) { Game& g = q.g; const int i = q.ord ? 1 - g.init : g.init; q.att = i; T_.dico("turno", {i}); g.me = i; g.startTurn(i); if (g.winner >= 0) finita(q); else q.fase = TURNO; }
 static void rivela(Stato& q) { Game& g = q.g; int v[2]; for (int i = 0; i < 2; i++) v[i] = q.off[i] < 0 ? -1 : g.cd(i, q.off[i]).init; T_.dico("offerte", {q.off[0], q.off[1], v[0], v[1]}); const int nw = v[0] == v[1] ? g.init : v[1] > v[0]; for (int i = 0; i < 2; i++) if (q.off[i] >= 0) { g.s[i].hand[(int)q.off[i]]--; g.s[i].bid = q.off[i]; }
-  T_.dico("iniziativa", {nw, nw != g.init, v[0] == v[1]}); if (nw != g.init) for (int i = 0; i < 2; i++) { g.s[i].die = g.rng->below(3); g.s[i].oath = -1; g.s[i].oathb = 0; T_.dico("fate", {i, g.s[i].die}); } g.init = nw; q.ord = 0; iniziaTurno(q); }
+  T_.dico("iniziativa", {nw, nw != g.init, v[0] == v[1]}); if (nw != g.init) for (int i = 0; i < 2; i++) { g.s[i].die = FATI_I < FATI_N ? FATI[FATI_I++] : g.rng->below(3); g.s[i].oath = -1; g.s[i].oathb = 0; T_.dico("fate", {i, g.s[i].die}); } g.init = nw; q.ord = 0; iniziaTurno(q); }
 static void fineRound(Stato& q) { Game& g = q.g; T_.dico("fineround", {g.round}); endRound(g); if (g.winner >= 0) finita(q); else if (g.round >= RULES.max_rounds) { g.reason = 5; finita(q); } else nuovoRound(q); }
 static void fineTurno(Stato& q) { Game& g = q.g; const int i = q.att; g.me = i; T_.dico("fineturno", {i}); g.endTurn(i); if (g.winner >= 0) finita(q); else if (!q.ord) { q.ord = 1; iniziaTurno(q); } else fineRound(q); }
 
@@ -95,7 +96,7 @@ FUORI(testo_n) int testo_n() { return OUT.size(); }
 FUORI(nascondi) void nascondi(int v) { NASCONDI = v; }
 
 // carte: 1 come sono scritte sulle carte, 0 come nel simulatore (per confrontare le partite)
-FUORI(avvia) int avvia(int carte) { if (PRONTO) return SC.size(); loadData(); loadV2(); for (const char* t : {MAZZI_TESTO, carte ? CORREZIONI_TESTO : ""}) { std::istringstream in(t); string l; while (std::getline(in, l)) modline(l); } for (int f = 0; f < NFAC; f++) if (f == TYR || f == AM || ((MODDED >> f) & 1)) refin(f); SC[1].goal[0] = 1; SC[2].goal[0] = 8; RULES.sc2_mode = 1; RULES.sc2_target = 30; RULES.max_rounds = 150; PRONTO = true; return SC.size(); }
+FUORI(avvia) int avvia(int carte) { if (PRONTO) return SC.size(); loadData(); loadV2(); for (const char* t : {MAZZI_TESTO, carte ? CORREZIONI_TESTO : ""}) { std::istringstream in(t); string l; while (std::getline(in, l)) modline(l); } for (int f = 0; f < NFAC; f++) if (f == TYR || f == AM || ((MODDED >> f) & 1)) refin(f); SC[1].goal[0] = 1; SC[2].goal[0] = 8; RULES.sc2_mode = 1; RULES.sc2_target = 30; RULES.max_rounds = 150; RULES.libro = carte; PRONTO = true; return SC.size(); }
 
 FUORI(catalogo) int catalogo() { OUT = "{"; auto acts = [](const Act& a) { OUT += '['; for (int v : {(int)a.k, (int)a.x, (int)a.lo, (int)a.hi, (int)a.sq}) { if (OUT.back() != '[') OUT += ','; num(v); } OUT += ']'; };
   chiave("tipi"); OUT += '['; for (int k = 0; k < NKIND; k++) { if (k) OUT += ','; testo(KNAME[k]); } OUT += ']'; chiave("fazioni"); OUT += '['; for (int f = 0; f < NFAC; f++) { if (f) OUT += ','; const Faction& q = F[f]; OUT += '{'; kt("sigla", FNAME[f]); kt("nome", q.name); kv("due", q.two); kv("rotta", q.rout); kv("lm", q.lm); kv("fog", q.fog);
@@ -107,7 +108,7 @@ static int chiudi() { TAV = nullptr; OUT += "]"; if (T_.errore) { OUT = "{\"erro
 // Nuova partita. IN: le risposte (varianti del mazzo iniziale e ingressi, prima quelle del Player 1)
 FUORI(nuova) int nuova(int scen, int f0, int f1, uint32_t lo, uint32_t hi, int um0, int um1, int nr) { avvia(1); Q = Stato(); Q.r = Rng((uint64_t)hi << 32 | lo); Q.um[0] = um0; Q.um[1] = um1; T_.inizia(0, nr); TAV = &T_; Q.g.setup(scen, f0, f1, Q.r); puntatori(Q); if (!T_.fermo) { Q.rb[0] = Rng(Q.r.s * 31 + 7); Q.rb[1] = Rng(Q.r.s * 37 + 11); for (int i = 0; i < 2; i++) T_.dico("fate", {i, Q.g.s[i].die}); T_.dico("primo", {Q.g.init}); Q.g.check(); nuovoRound(Q); } return chiudi(); }
 // Comandi. 1 offerta (IN: carta), 2 azione (IN: i campi, quante reclute, quali), 3 fine turno. Poi le risposte
-FUORI(comando) int comando(int tipo, int chi, int nr) { Q = P; puntatori(Q); T_.inizia(tipo == 2 ? CAMPI + 5 : 1, nr); TAV = &T_; Game& g = Q.g; bool ok = true;
+FUORI(comando) int comando(int tipo, int chi, int nr) { TRUCCO_I = 0; FATI_I = 0; Q = P; puntatori(Q); T_.inizia(tipo == 2 ? CAMPI + 5 : 1, nr); TAV = &T_; Game& g = Q.g; bool ok = true;
   if (tipo == 1) { const int k = IN[0]; ok = Q.fase == OFFERTA && k >= 0 && k < g.nk(chi) && g.s[chi].hand[k] && Q.off[chi] == -2; if (ok) { Q.off[chi] = k; T_.dico("offerto", {chi}); if (Q.off[0] != -2 && Q.off[1] != -2) rivela(Q); } }
   else if (tipo == 4) { ok = Q.fase == OFFERTA && Q.off[0] != -2 && Q.off[1] != -2; if (ok) rivela(Q); }      // nessuno dei due ha niente da scegliere
   else if (tipo == 2) { ok = Q.fase == TURNO && Q.att == chi; if (ok) { const Opt o = leggi(IN); int8_t pk[4]; const int np = std::max(0, std::min<int>(4, IN[CAMPI])); for (int z = 0; z < np; z++) pk[z] = IN[CAMPI + 1 + z]; T_.ml = o.tu >= 0 && o.tu < g.nu(1 - chi) && g.s[1 - chi].u[(int)o.tu].ml; g.apply(chi, o, nullptr, pk, np); if (g.winner >= 0) finita(Q); } }
@@ -133,3 +134,17 @@ FUORI(prova_partita) int prova_partita(int sc, int a, int b, int seme, int log) 
 // la stessa partita, giocata un comando alla volta come online
 FUORI(prova_passi) int prova_passi(int sc, int a, int b, int seme) { avvia(0); const int ns = NASCONDI; NASCONDI = 0; Q = Stato(); Q.r = Rng(seme * 7919 + sc * 104729 + a * 31 + b * 977 + 1); T_.inizia(0, 0); TAV = &T_; Q.g.setup(sc, a, b, Q.r); puntatori(Q); Q.rb[0] = Player(Style(), seme * 31 + 7).rng; Q.rb[1] = Player(Style(), seme * 37 + 11).rng; nuovoRound(Q); chiudi();
   for (int z = 0; z < 100000 && P.fase != FINITA; z++) { if (P.fase == OFFERTA) { int k[2]; for (int i = 0; i < 2; i++) k[i] = P.off[i] == -2 ? bot_offerta(i, 1) : -9; bool f = false; for (int i = 0; i < 2; i++) if (k[i] != -9) { IN[0] = k[i]; if (comando(1, i, 0)) return -1; f = true; } if (!f && comando(4, 0, 0)) return -1; } else { const int i = P.att; if (bot_mossa(i, 1)) { if (comando(2, i, 0)) return -1; } else if (comando(3, i, 0)) return -1; } } NASCONDI = ns; uscita64(improntaStato(P.g, 1469598103934665603ULL), P.g.winner); return P.g.round; }
+
+// ---- banco di prova delle regole (prove/banco.mjs): mette a mano una posizione e i prossimi dadi. Nel gioco non lo chiama nessuno
+FUORI(banco) int banco(int cosa, int i, int a, int b, int c) { puntatori(P); Game& g = P.g; if (i < 0 || i > 1) return -1; Side& s = g.s[i]; const int n = g.N(), nk = g.nk(i), nu = g.nu(i);
+  switch (cosa) {
+    case 0: { const int8_t f = s.f, d = s.die; s = Side(); s.f = f; s.die = d; for (int k = 0; k < nk; k++) s.supply[k] = g.cd(i, k).n; s.res = f == ORK; g.mines[i] = 0; g.winner = -1; g.reason = 0; return 0; }      // un lato vuoto: niente pedine ne' segnalini, tutte le carte in riserva
+    case 1: { if (a < 0 || a >= nu) return -1; Unit& u = s.u[a]; switch (b) { case 0: u.t = c; break; case 1: u.sup = c; break; case 2: u.rout = c; break; case 3: u.armor = c; break; case 4: u.juice = c; break; case 5: u.pb = c; break; case 6: u.poison = c; break; case 7: u.watch = c; break; case 8: u.smoke = c; break; case 9: u.marks = c; break; case 10: u.ml = c; break; case 11: u.hit = c; break; case 12: u.trench = c; break; default: return -1; } return 0; }
+    case 2: if (a < 0 || a >= n) return -1; s.mk[a] = b; return 0;
+    case 3: { if (a < 0 || a >= nk || b < 0 || b > 5) return -1; uint8_t* z[6] = {s.deck, s.disc, s.hand, s.play, s.supply, s.gone}; const int d = c - z[b][a]; z[b][a] = c; if (b != 4) s.supply[a] = std::max(0, s.supply[a] - d); return 0; }      // le carte si prendono dalla riserva
+    case 4: switch (a) { case 0: s.die = b; break; case 1: s.upused = b; break; case 2: s.bid = b; break; case 3: s.oath = b; break; case 4: s.oathb = b; break; case 5: s.res = b; break; case 6: s.plus1 = b; break; case 7: s.bg = b; break; case 8: s.score = b; break; case 9: s.mines = b; break; case 10: s.mines2 = b; break; case 11: s.gate = b; break; case 12: s.top = b; break; case 13: s.asc = b; break; case 14: s.stage = b; break; case 15: s.pact = b; break; case 16: s.surge = b; break; case 17: s.noup = b; break; case 18: s.smoke = b; break; case 19: s.portals = b; break; default: return -1; } return 0;
+    case 5: switch (a) { case 0: g.round = b; break; case 1: g.init = b; break; case 2: g.bval = b; break; case 3: P.fase = b; break; case 4: P.att = b; g.me = b < 0 ? 0 : b; break; case 5: P.ord = b; break; case 6: g.winner = b; break; case 7: for (int z = 0; z < 2; z++) { const int lm = g.fa(z).lm; P.off[z] = lm >= 0 && g.s[z].hand[lm] ? lm : Game::total(g.s[z].hand, g.nk(z)) ? -2 : -1; } break; case 8: g.check(); break; default: return -1; } return 0;
+    case 6: { const int e = SC[g.sc].ed[a][b]; if (e < 0) return -1; if (c) g.mines[i] |= MM(1) << e; else g.mines[i] &= ~(MM(1) << e); return 0; }
+    case 7: TRUCCO_N = std::max(0, std::min(a, 64)); TRUCCO_I = 0; for (int z = 0; z < TRUCCO_N; z++) TRUCCO[z] = IN[z]; return 0;
+    case 8: FATI_N = std::max(0, std::min(a, 8)); FATI_I = 0; for (int z = 0; z < FATI_N; z++) FATI[z] = IN[z]; return 0; }
+  return -1; }

@@ -37,6 +37,7 @@ export async function apriMotore(bytes, simulatore = false) {
     reclutabili(chi, tipo, sq) { X.reclutabili(chi, tipo, sq); return JSON.parse(esce()); },
     botOfferta: (chi, liv) => X.bot_offerta(chi, liv),
     botMossa(chi, liv) { if (!X.bot_mossa(chi, liv)) return null; const v = legge(NC + 5); return { campi: v.slice(0, NC), reclute: v.slice(NC + 1, NC + 1 + v[NC]) }; },
+    banco(cosa, i = 0, a = 0, b = 0, c = 0, v = null) { if (v) entra(v); if (X.banco(cosa, i, a, b, c)) throw new Error('banco: ' + [cosa, i, a, b, c]); },      // solo per le prove delle regole
     provaPartita(sc, a, b, seme, log = 1) { const r = X.prova_partita(sc, a, b, seme, log), [v, h] = esce().split(' '); return { round: r, vince: +v, impronta: h }; },
     provaPassi(sc, a, b, seme) { const r = X.prova_passi(sc, a, b, seme), [v, h] = esce().split(' '); return { round: r, vince: +v, impronta: h }; },
   };
