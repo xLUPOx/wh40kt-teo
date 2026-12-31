@@ -1,7 +1,7 @@
 // Una partita: i posti, i passi, quello che ognuno puo' vedere, l'annulla, il bot, il salvataggio. Lo stesso file nel programma (Node) e nel browser.
 // Le regole le decide il motore. Qui si decide solo che cosa esce, a chi e quando: la mano nemica mai, il risultato di un lancio solo dopo il click.
 import { CAMPI, NC } from './motore.mjs';
-export const VERSIONE = '0.1.0';
+export const VERSIONE = '0.2.0';
 export const C = Object.fromEntries(CAMPI.map((c, i) => [c, i]));
 export const FASE = { PREPARA: 0, OFFERTA: 1, TURNO: 2, FINITA: 3 };
 // numeri delle azioni, nell'ordine del motore
@@ -19,6 +19,8 @@ const NUOVO = new Set(['dadi', 'pesca', 'mescola', 'fate', 'offerte', 'round', '
 export function diff(a, b) { if (a === b) return undefined; if (typeof a !== 'object' || typeof b !== 'object' || !a || !b || Array.isArray(a) !== Array.isArray(b) || (Array.isArray(a) && a.length !== b.length)) return JSON.stringify(a) === JSON.stringify(b) ? undefined : { '=': b }; let r; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { const d = k in b ? diff(a[k], b[k]) : { '-': 1 }; if (d !== undefined) (r ||= {})[k] = d; } return r; }
 export function applica(a, d) { if (d === undefined || d === null) return a; if ('=' in d) return d['=']; const r = Array.isArray(a) ? a.slice() : { ...a }; for (const k of Object.keys(d)) { if (d[k] && d[k]['-']) delete r[k]; else r[k] = applica(r[k], d[k]); } return r; }
 
+// quello che resta di un modulo: le prime voci le scrive il gioco, le altre la persona
+export const CAMPI_MODULO = ['nome', 'giocatori', 'data', 'versione', 'durata', 'round', 'regole', 'obiettivo', 'osservazioni', 'strategia', 'piaciuto', 'migliorare'];
 export class Partita {
   constructor(M) { this.M = M; this.suAggiorna = () => {}; }
   // conf: {id, n (numero nel libro), sc (numero nel motore), fazioni [2], posti [{tipo:'umano'|'bot', nome, liv}], regole, obiettivo, seme [2]}
@@ -86,7 +88,7 @@ export class Partita {
     const v = { n: this.registro.length, fase: this.fase, st: this.vistaSt(this.stVista, chi), dom: null, ops: null, annulla: false, fate: this.fate.slice(), offerte: { fatta: this.conferma.slice(), mia: null } }; if (this.fase === 'prep') v.prep = this.prep.map((p, i) => i === chi || chi === 's' ? p : { pronto: p.pronto });
     if (this.fase === 'offerta') { if (chi === 's') v.offerte.tutte = this.offerte.slice(); else v.offerte.mia = this.offerte[chi]; if (chi !== 's' && this.offerte[chi] === -2) { const f = this.dati?.fazioni[this.conf.fazioni[chi]]; v.offerte.obbligo = f ? f.lm : -1; } }
     if (this.attesa) { const d = this.attesa.dom; v.dom = d.tipo === 'dadi' || d.chi === chi || chi === 's' || this.fase === 'finita' ? d : { tipo: d.tipo, chi: d.chi, a: d.tipo === 'carta' ? d.a : undefined, altrui: true }; }
-    if (chi !== 's') { v.ops = this.opzioni(chi); v.annulla = this.puoAnnullare(chi); if (v.ops) { const r = {}; for (const [o] of v.ops) if (quanteReclute(o)) { const c = tipoReclute(o) + ':' + o[C.sq]; if (!r[c]) r[c] = this.reclutabili(chi, o); } v.rec = r; } } if (this.modulo) v.modulo = this.modulo; if (this.chiusa) v.chiusa = this.chiusa; return v;
+    if (chi !== 's') { v.ops = this.opzioni(chi); v.annulla = this.puoAnnullare(chi); if (v.ops) { const r = {}; for (const [o] of v.ops) if (quanteReclute(o)) { const c = tipoReclute(o) + ':' + o[C.sq]; if (!r[c]) r[c] = this.reclutabili(chi, o); } v.rec = r; } } if (this.modulo?.[chi]) v.modulo = this.modulo[chi]; if (this.chiusa) v.chiusa = this.chiusa; return v;
   }
   // i passi gia' fatti, come li puo' vedere chi si collega adesso
   storia(chi) { return this.registro.map(r => ({ n: r.n, t: r.t, chi: r.chi, che: r.che, a: r.a, ev: this.vistaEv(r.ev, chi) })); }
@@ -96,6 +98,7 @@ export class Partita {
   static riprendi(M, s, registro) { const p = new Partita(M); Object.assign(p, s, { blob: s.blob ? da64(s.blob) : null, pila: s.pila.map(q => ({ ...q, blob: da64(q.blob) })), registro: registro.slice(0, s.nreg) }); let st; for (const r of p.registro) st = applica(st, r.d); p.ultimo = st; return p; }
   // il file della partita: solo quando e' finita, perche' contiene le mani
   archivio() { if (this.fase !== 'finita' && !this.chiusa) return null; return { gioco: 'Undaunted 40K online', formato: 1, versione: this.conf.versione, conf: this.conf, preparazione: this.prep.map(p => p.risposte), creata: this.creata, iniziata: this.iniziata, finita: this.finita, vince: this.st.vince, motivo: this.st.motivo, chiusa: this.chiusa, modulo: this.modulo, passi: this.registro }; }
-  cmd_modulo(i, m) { this.modulo ||= {}; this.modulo[i] = { ...(m.dati || {}), quando: Date.now() }; this.suAggiorna(null); }
+  // il modulo di chi esce: 0 e 1 i giocatori, 's:codice' chi guardava. Ognuno rivede solo il suo; tutti insieme stanno nel file della partita
+  cmd_modulo(i, m) { const chi = Object.keys(this.modulo ||= {}); if (!chi.includes(String(i)) && chi.length >= 40) return 'Troppi moduli.'; const d = {}; for (const k of CAMPI_MODULO) if (m.dati?.[k] !== undefined) d[k] = String(m.dati[k]).slice(0, 5000); this.modulo[i] = { ...d, quando: Date.now() }; this.suAggiorna(null); }
 }
 export { diff as differenze, bit, somma, b64, da64, NC };

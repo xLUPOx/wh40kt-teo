@@ -53,7 +53,7 @@ button{cursor:pointer;touch-action:manipulation}
 .b svg{width:1.15em;height:1.15em;flex:none}
 .foglio{background:var(--grana),var(--carta);border:1px solid var(--bordo);border-radius:var(--tondo-2);box-shadow:var(--ombra-2)}
 .fascia{background:var(--fascia-2);color:#fff;font-family:var(--stencil);text-transform:uppercase;padding:.42em .8em;border-radius:7px;line-height:1.05}
-.riquadro{border:1px solid;border-radius:var(--tondo);padding:.7em .9em;background:color-mix(in srgb,var(--tinta,#ecdfca) 60%,var(--carta));border-color:color-mix(in srgb,var(--tinta,#ecdfca) 55%,var(--bordo-2))}
+.riquadro{border:1px solid;border-radius:var(--tondo);padding:.7em .9em;background:color-mix(in srgb,var(--tinta,#ecdfca) var(--velatura,60%),var(--carta));border-color:color-mix(in srgb,var(--tinta,#ecdfca) 55%,var(--bordo-2))}:root[data-modo=scuro]{--velatura:15%}
 .piccolo{font-size:14px;line-height:1.35}
 .tenue{color:var(--ink-2)}
 label{display:block;font-weight:600}

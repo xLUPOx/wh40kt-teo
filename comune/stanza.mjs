@@ -30,7 +30,7 @@ export class Stanza {
 
   messaggio(c, m) {
     if (!m || typeof m !== 'object') return; if (m.t === 'ping') { c.manda({ t: 'pong', x: m.x }); return; } if (m.t === 'nome') { c.nome = testo(m.nome, 24); if (c.ruolo !== 's' && !this.partita) { this.sala.posti[c.ruolo].nome = c.nome; this.salva(null); this.sale(); } this.presenze(); return; } if (m.t === 'tutto') { this.tutto(c); return; }
-    if (c.ruolo === 's') { c.manda({ t: 'no', testo: 'Stai solo guardando.' }); return; }
+    if (c.ruolo === 's') { if (m.t === 'modulo') { this.partita?.cmd_modulo('s:' + (testo(m.io, 16) || codice(6)), { dati: { ...m.dati, nome: c.nome || 'Spettatore' } }); return; } c.manda({ t: 'no', testo: 'Stai solo guardando.' }); return; }
     if (m.t === 'fazione') { if (this.partita) return c.manda({ t: 'no', testo: 'La partita è già cominciata.' }); const f = m.f === -1 ? Math.floor(Math.random() * this.amb.dati.fazioni.length) : m.f; if (!Number.isInteger(f) || f < 0 || f >= this.amb.dati.fazioni.length) return; const p = this.sala.posti[c.ruolo]; p.f = f; if (m.nome) p.nome = testo(m.nome, 24); this.forse(); this.salva(null); this.sale(); this.muovi(); return; }
     if (!this.partita) return; if (Number.isInteger(m.n) && m.n !== this.partita.registro.length && m.t !== 'modulo') { c.manda({ t: 'no', testo: '', vecchio: true, v: this.partita.vista(c.ruolo) }); return; }      // la pagina era indietro: riceve lo stato e riprova
     let e; try { e = this.partita.comando(c.ruolo, m); } catch (x) { console.error(this.id, x); e = 'Qualcosa non ha funzionato: ' + x.message; } if (e) c.manda({ t: 'no', testo: e, v: this.partita.vista(c.ruolo) }); this.muovi(); }

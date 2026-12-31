@@ -98,7 +98,7 @@ body.gioca{overflow:hidden;overscroll-behavior:none}
 .bordo-si{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:0;pointer-events:auto;filter:drop-shadow(0 0 6px var(--via-2)) drop-shadow(0 0 3px var(--via-2));animation:pulsa 1.3s infinite}.bordo-si:hover{transform:translate(-50%,-50%) scale(1.25);animation:none}
 .scritta{position:absolute;transform:translate(-50%,-50%);font:clamp(14px,calc(var(--T)*.15),24px)/1 var(--stencil);text-transform:uppercase;white-space:nowrap;color:#fff;-webkit-text-stroke:3.500px #1d1b18;paint-order:stroke fill;animation:sale 1.5s forwards;pointer-events:none;z-index:15}.scritta.male{color:#ffb0a3}.scritta.bene{color:#ffe08a}.scritta.tenue{color:#e4dccb}
 @keyframes sale{0%{opacity:0;margin-top:10px}15%{opacity:1}70%{opacity:1}100%{opacity:0;margin-top:-34px}}
-.zoomb{position:absolute;right:4px;bottom:4px;display:grid;gap:5px;z-index:14}.zoomb .b{padding:0;width:38px}
+.solo-tel{display:none!important}.zoomb{position:absolute;right:4px;bottom:4px;display:grid;gap:5px;z-index:14}.zoomb .b{padding:0;width:38px}
 /* ---- dadi */
 .vassoio{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:30;max-width:calc(100% - 20px)}
 .dadi-su .vassoio{bottom:auto;top:66px}

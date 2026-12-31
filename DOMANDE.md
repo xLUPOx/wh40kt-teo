@@ -18,11 +18,32 @@ Qui ci sono i contrasti trovati nelle fonti e le scelte che ho fatto senza chied
 11. **Varianti nel mazzo iniziale.** Si possono scegliere anche per Commissar, Sentinels e Archon. I generali sono fissi.
 12. **Mazzo dell'avversario.** Si può guardare, come dice il rulebook, ma mostro mazzo e mano insieme: con il solo mazzo si capirebbe la mano per differenza.
 13. **Fine senza vincitore.** Dopo 150 round la partita si chiude. Non dovrebbe mai succedere.
-14. **Scelte del motore segnate DEFAULT.** Sono 18 righe in `motore/engine.hpp`, le stesse del tuo simulatore: le più visibili sono Explore senza Fog of War in mano (fa solo Scout) e Muster fuori da Vox (non mette pedine).
+14. **Letture del tuo simulatore.** Dove il rulebook tace il motore fa così, come nel simulatore (nel codice sono segnate `DEFAULT`):
+    - **WAAAGH!:** contano solo gli attacchi contro unità, non quelli contro un Portal da solo. Le azioni Suppress non danno punti.
+    - **Synapse e Vox:** un'unità in rotta non li dà. Lo stesso vale per il Commissar che tiene in piedi i Guardsmen e per le Bodyguards.
+    - **Fuori da Synapse** un'unità Swarm può sempre rialzarsi o fare Hunker down.
+    - **Low Morale** dell'Astra Militarum scatta anche quando sulla mappa non c'è nessun Commissar.
+    - **Overwatch in una tessera piena:** chi si ferma lì torna all'ultima tessera prima, come con una mina.
+    - **Ingressi:** un'unità in rotta non fa entrare reclute. Le unità Swarm entrano dall'ingresso finché non c'è un sergente. L'eroe dell'Astra Militarum entra anche dove c'è un nemico o su una tessera non esplorata, mai su un obiettivo.
+    - **Explore** senza Fog of War in mano è solo uno Scout.
+    - **Pain, livello 2:** l'Area Suppress di un sergente conta la distanza dalla tua unità più vicina.
+    - **Muster** non mette pedine se la prima è fuori dalla mappa, in rotta o fuori da Vox.
+    - **Chaos:** rialzarsi e Hunker down non danno Favor.
+15. **Altre letture mie.** Il fumo dura fino al turno successivo di chi l'ha messo. Ride Through non dà punti Pain. Overwatch non scatta se il nemico ci finisce spinto o attirato. La carta offerta per l'iniziativa si perde per ultima.
+
+## Dove il simulatore non segue i tuoi testi
+16. Provando ogni voce dei due libri ho trovato sei punti. **Online valgono i libri**; il simulatore e i suoi numeri non li ho toccati. Vuoi che rifaccia qualche partita di bilanciamento con le regole giuste?
+    - I Broadsides e le altre armi pesanti cominciano sulla tessera HW, dove lo scenario la segna.
+    - Group Move toglie il Markerlight a ogni pedina che si è mossa.
+    - Il Drop Pod non atterra mai su un obiettivo.
+    - Control chiude sempre un Portal nemico, anche se la tessera è già tua o ci sono nemici.
+    - Niente Despoil su un segnalino che non si può riprendere: le reliquie e lo scenario 3.
+    - Quando si conta chi è di più in una tessera, l'unità che entra vale anche lei.
 
 ## Scelte mie sul gioco online
-15. **Annulla.** Si torna indietro di una mossa per volta fino all'ultimo lancio, all'ultima pescata o a una scelta dell'avversario.
-16. **Fate Die.** Lo clicca ognuno per sé, anche a inizio partita. Finché non lo clicchi, nessuno conosce il risultato.
-17. **Dadi degli attacchi su una tessera.** Un click li lancia tutti, uno dopo l'altro.
-18. **Obiettivi e regole speciali degli scenari.** Nella casa e sul tavolo li ho scritti in italiano, con le parole di gioco in inglese. Nel pannello dei documenti restano i tuoi testi. Se una frase non ti piace, sono tutte in `comune/scenari_it.mjs`.
-19. **Partite interrotte.** Restano salvate e si riprendono, ma non si scaricano: il file contiene le mani. Vuoi un modo per chiuderle d'accordo e scaricarle?
+17. **Annulla.** Si torna indietro di una mossa per volta fino all'ultimo lancio, all'ultima pescata o a una scelta dell'avversario.
+18. **Fate Die.** Lo clicca ognuno per sé, anche a inizio partita. Finché non lo clicchi, nessuno conosce il risultato.
+19. **Dadi degli attacchi su una tessera.** Un click li lancia tutti, uno dopo l'altro.
+20. **Obiettivi e regole speciali degli scenari.** Nella casa e sul tavolo li ho scritti in italiano, con le parole di gioco in inglese. Nel pannello dei documenti restano i tuoi testi. Se una frase non ti piace, sono tutte in `comune/scenari_it.mjs`.
+21. **Partite interrotte.** Restano salvate e si riprendono, ma non si scaricano: il file contiene le mani. Vuoi un modo per chiuderle d'accordo e scaricarle?
+22. **Il modulo di fine sessione** lo trova anche chi guarda. Ognuno rivede solo le sue risposte; tutte insieme stanno nel file della partita e in fondo al racconto.

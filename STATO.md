@@ -2,6 +2,7 @@
 
 Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claude/PROMPT_OPUS_5_6_GIOCO_ONLINE.md` (Project "undauted 40k").
 
+- **Un'altra chat** (Sonnet) fa lo stesso lavoro altrove: il suo stato è `claude/gioco_online/STATO.md` nel Project, il suo repository `xLUPOx/teo-games`. Non toccare né l'uno né l'altro. Il promemoria di questo lavoro nel Project è `claude/gioco_online_opus/STATO.md`.
 - **Autore del gioco:** Matteo. **Sorgenti:** questo repository (`xLUPOx/wh40kt-teo`), scelto da lui il 31 dicembre 2026.
 - **Il Project è montato in sola lettura in `/mnt/project`** con i nomi appiattiti (`undaunted40k_project_sim40k_bilanciamento_engine.hpp`): non serve copiare niente a mano.
 
@@ -19,7 +20,9 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 - `server/`: programma Node. `web/`: la pagina. `strumenti/`: estrazione delle carte, degli scenari e dei documenti dalle pagine di Matteo. `prove/`: prove automatiche.
 
 ## Come si prova e come si consegna
-- `node prove/tutte.mjs [parola]`: tutte le prove, a gruppi sotto il minuto. `node prove/finestre.mjs bot|tre [tutta] [scenario fazione1 fazione2 seme] [telefono]`: una partita vera nel browser, cliccando.
+- `node prove/tutte.mjs [parola]`: tutte le prove, a gruppi sotto il minuto. `node prove/finestre.mjs bot|tre [tutta] [scenario fazione1 fazione2 seme] [telefono|traverso|basso]`: una partita vera nel browser, cliccando.
+- `node prove/regole.mjs [parola]`: una prova per ogni voce del rulebook e dello scenario book; se una voce resta senza prova, fallisce. Le regole si scrivono in `prove/regole/*.mjs` con il banco (`prove/banco.mjs`): pedine, carte e dadi messi a mano, per nome.
+- `node strumenti/scena.mjs file.png scenario A B 'b.ped(0,"Captain","C3")…'`: fotografa una posizione preparata a mano. `node strumenti/fotogiro.mjs CARTELLA [basso|tel|telo] [scuro] [forme]`: fotografa tutte le schermate, da guardare a fine giro.
 - `python3 strumenti/impacchetta.py` fa lo zip in `uscita/`; `node strumenti/pagina_sola.mjs` fa la pagina con la sola partita contro il bot, da pubblicare come artifact.
 - `python3 strumenti/dipingi.py [scenario]` ridipinge le tessere (una figura per scenario). `/stile` mostra tutti i pezzi insieme.
 - Le pagine di Matteo si riprendono con lo strumento degli artifact (`read_file`), poi: `node strumenti/estrai_carte.mjs carte.html`, `python3 strumenti/estrai_scenari.py`, `node strumenti/estrai_documenti.mjs CARTELLA`, `node strumenti/correggi_quick.mjs`.
@@ -29,8 +32,8 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 |---|---|
 | 0. Basi | fatto |
 | 1. Prototipo | fatto, consegnato il 31 dicembre 2026 |
-| 2. Tutto il gioco, una prova per ogni regola | in corso |
-| 3. Fluidità e chiarezza | da fare |
+| 2. Tutto il gioco, una prova per ogni regola | fatto, consegnato il 31 dicembre 2026 |
+| 3. Fluidità e chiarezza | in corso |
 | 4. Bellezza (chiedere i permessi per immagini e suoni) | da fare |
 | 5. Online che non si rompe | da fare |
 | 6. Bot | da fare |
@@ -49,6 +52,20 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 - Il link per internet (`cloudflared`): da questo ambiente non si può aprire, si prova sul PC di Matteo.
 - L'avvio con doppio clic su Windows e su Mac. Su Linux è provato.
 - Telefoni veri, Firefox e Safari: le prove usano Chrome, anche per la misura del telefono.
+
+## Le dieci cose più brutte o scomode del giro 2
+1. Con Order il telefono copriva la mano con la carta del Commissar: ora si sceglie dalla mano.
+2. Con tre bottoni la riga dell'istruzione diventava una colonna di sillabe: ora va a capo, e la mappa resta ferma.
+3. Sul telefono le percentuali coprivano le pedine: ora sono targhette piccole.
+4. Dieci pedine in una tessera non si leggevano: ora c'è la faccia compatta e l'ingrandimento sotto il puntatore.
+5. Lo scudo della Copertura spariva sotto le pedine: nelle tessere piene va nell'angolo.
+6. Sui portatili bassi carta e scheda erano minuscole: ora la mano sta accanto alla carta.
+7. Con il telefono di traverso la carta grande era un francobollo: ora esce dal lato, alta quanto lo schermo.
+8. "Pericolo" compariva sulle strade dei propri Portal: ora dice "Portal".
+9. La spiegazione dell'azione copriva la mappa e le altre caselle: ora sta sotto la carta.
+10. Nel modo scuro i riquadri erano sbiaditi, e dal telefono non si arrivava ai link: corretti.
+
+Resta com'è: con quattro o più carte la mano su PC è a ventaglio, perché passando su una carta la si vede intera nel riquadro grande.
 
 ## Controlli del giro 0
 - `rules.cpp` 7128 controlli, 0 errori. Serie di riferimento: SM 49, ORK 78, NEC 74, DRU 50, TAU 40, CHA 50, AEL 28, TYR 38, AM 45, Player 1 50,3%.
