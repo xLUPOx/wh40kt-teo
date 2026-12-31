@@ -4,6 +4,8 @@ const ALF = 'abcdefghjkmnpqrstuvwxyz23456789';
 export function codice(n) { const b = new Uint8Array(n); crypto.getRandomValues(b); return Array.from(b, x => ALF[x % ALF.length]).join(''); }
 const testo = (s, n = 40) => String(s ?? '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, n);
 const numero = t => parseInt(t.nome);
+// i semi della partita guidata: la prima mano ha un comandante, gli Scouts e chi combatte, e il bot al mio posto vince a ogni livello
+const GUIDA = [22, 37, 60, 88, 97, 106, 125];
 
 export class Stanza {
   // amb: {M, dati, salva(stanza, riga|null), dopo(fn), ora}
@@ -11,10 +13,10 @@ export class Stanza {
   // m: {n (scenario o 0 = a caso), lato (0, 1, -1 a caso), contro ('amico'|'bot'), livello, nome, fazione, fazioneBot, regole, obiettivo}
   static crea(amb, m) {
     const s = new Stanza(amb, codice(6)), sc = amb.dati.scenari, caso = !sc.some(x => numero(x) === +m.n), n = caso ? numero(sc[Math.floor(Math.random() * sc.length)]) : +m.n, lato = m.lato === 0 || m.lato === 1 ? m.lato : Math.random() < .5 ? 0 : 1, bot = m.contro === 'bot';
-    s.chiavi = [codice(10), codice(10)]; s.chiaveS = codice(8); s.ospite = lato; s.sala = { n, caso, regole: testo(m.regole, 2000), obiettivo: testo(m.obiettivo, 1000), posti: [null, null] }; const faz = f => Number.isInteger(f) && f >= 0 && f < amb.dati.fazioni.length ? f : f === -1 ? Math.floor(Math.random() * amb.dati.fazioni.length) : null;
+    s.chiavi = [codice(10), codice(10)]; s.chiaveS = codice(8); s.ospite = lato; s.sala = { n, caso, regole: testo(m.regole, 2000), obiettivo: testo(m.obiettivo, 1000), posti: [null, null], ...(bot && m.guida ? { guida: 1 } : {}) }; const faz = f => Number.isInteger(f) && f >= 0 && f < amb.dati.fazioni.length ? f : f === -1 ? Math.floor(Math.random() * amb.dati.fazioni.length) : null;
     s.sala.posti[lato] = { tipo: 'umano', nome: testo(m.nome, 24), f: faz(m.fazione) }; s.sala.posti[1 - lato] = bot ? { tipo: 'bot', nome: 'Il bot', liv: [0, 1, 2, 3].includes(m.livello) ? m.livello : 1, f: faz(m.fazioneBot ?? -1) } : { tipo: 'umano', nome: '', f: null }; s.forse(); s.salva(null); return s; }
-  forse() { const p = this.sala.posti; if (this.partita || !p.every(x => x && Number.isInteger(x.f))) return; const n = this.sala.n, sc = this.amb.dati.scenari.find(x => numero(x) === n), seme = [...crypto.getRandomValues(new Uint32Array(2))];
-    const conf = { id: this.id, n, sc: sc.id, fazioni: p.map(x => x.f), posti: p.map((x, i) => ({ tipo: x.tipo, nome: x.nome || 'Player ' + (i + 1), liv: x.liv })), regole: this.sala.regole, obiettivo: this.sala.obiettivo, seme }; this.monta(Partita.crea(this.amb.M, conf, this.amb.dati)); }
+  forse() { const p = this.sala.posti; if (this.partita || !p.every(x => x && Number.isInteger(x.f))) return; const n = this.sala.n, sc = this.amb.dati.scenari.find(x => numero(x) === n), seme = this.sala.guida ? [GUIDA[Math.floor(Math.random() * GUIDA.length)], 8] : [...crypto.getRandomValues(new Uint32Array(2))];
+    const conf = { id: this.id, n, sc: sc.id, fazioni: p.map(x => x.f), posti: p.map((x, i) => ({ tipo: x.tipo, nome: x.nome || 'Player ' + (i + 1), liv: x.liv })), regole: this.sala.regole, obiettivo: this.sala.obiettivo, seme, ...(this.sala.guida ? { guida: 1 } : {}) }; this.monta(Partita.crea(this.amb.M, conf, this.amb.dati)); }
   monta(p) { this.partita = p; p.dati = this.amb.dati; p.suAggiorna = riga => { this.salva(riga); this.manda(riga); }; if (p.registro.length === 1) this.amb.salva?.(this, p.registro[0]); }
   salva(riga) { this.toccata = Date.now(); this.amb.salva?.(this, riga); }
 

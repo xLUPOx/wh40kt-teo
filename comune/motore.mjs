@@ -4,8 +4,7 @@ export const CAMPI = ['card', 'ai', 'ru', 'k', 'u', 'place', 'x', 'lo', 'hi', 's
 export const NC = CAMPI.length;
 const TD = new TextDecoder();
 
-// simulatore: le carte come nel simulatore, per confrontare le partite; altrimenti come sono scritte sulle carte
-export async function apriMotore(bytes, simulatore = false) {
+export async function apriMotore(bytes) {
   let mem; const vista = () => new DataView(mem.buffer);
   const wasi = {
     fd_write(fd, iovs, n, nw) { const d = vista(); let t = 0, s = ''; for (let i = 0; i < n; i++) { const p = d.getUint32(iovs + 8 * i, true), l = d.getUint32(iovs + 8 * i + 4, true); s += TD.decode(new Uint8Array(mem.buffer, p, l)); t += l; } d.setUint32(nw, t, true); if (s.trim()) console.error('[motore]', s.trim()); return 0; },
@@ -17,7 +16,7 @@ export async function apriMotore(bytes, simulatore = false) {
   };
   const imp = { wasi_snapshot_preview1: new Proxy(wasi, { get: (t, k) => t[k] || (() => 8) }) };
   const mod = bytes instanceof WebAssembly.Module ? bytes : await WebAssembly.compile(bytes);
-  const ist = await WebAssembly.instantiate(mod, imp), X = ist.exports; mem = X.memory; X._initialize?.(); X.avvia(simulatore ? 0 : 1);
+  const ist = await WebAssembly.instantiate(mod, imp), X = ist.exports; mem = X.memory; X._initialize?.(); X.avvia(1);
   const n = X.mem_n(), dove = X.mem(), dIn = X.ingresso();
   const esce = () => TD.decode(new Uint8Array(mem.buffer, X.testo_p(), X.testo_n()));
   const entra = v => { const a = new Int32Array(mem.buffer, dIn, 1024); for (let i = 0; i < v.length; i++) a[i] = v[i]; };

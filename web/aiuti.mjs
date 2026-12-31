@@ -29,6 +29,7 @@ export class Aiuti {
   constructor(tav) { this.t = tav; this.visti = memoria.leggi('aiuti', {}); this.no = !!memoria.leggi('senzaAiuti'); this.ora = null; }
   segna(k) { this.visti[k] = 1; memoria.scrivi('aiuti', this.visti); }
   capito() { if (this.ora) this.segna(this.ora.k); this.ora = null; }
+  fatto() { if (this.ora && Date.now() - this.ora.da > TEMPO) this.capito(); }      // ha giocato dopo averlo letto: sotto col prossimo
   // quello che c'entra adesso, dal piu' urgente. Rende le chiavi
   adatti() {
     const t = this.t, v = t.v, io = t.io, W = t.W; if (io === 's' || !W || t.occupato) return []; const L = W.lati[io], F = t.x.f[io], o = [];
@@ -36,7 +37,7 @@ export class Aiuti {
     if (v.fase === 'offerta') { if (v.offerte.fatta[io]) return []; return L.mano?.[nebbia] ? ['offerta', 'fog'] : ['offerta']; }
     if (v.dom) return v.dom.tipo === 'dadi' && v.dom.chi === io && v.dom.j >= 0 ? ['dadi'] : []; if (v.fase !== 'turno' || v.st.att !== io || !t.sc) return [];
     if (t.sc.inCorso) { const n = t.mostraQ?.aspetti[0], k = t.sc.att[0]?.o[C.k]; if (t.sc.rec) return k === K.BOLSTER ? ['reclute'] : []; if (n === 'mossa') return k === K.SCOUT || k === K.EXPLORE ? ['scout'] : MUOVE.has(k) ? ['mossa'] : []; if (n === 'bersaglio' && k >= K.ATTACK && k <= K.TILES) return ['bersaglio']; return []; }
-    o.push('turno', 'obiettivo'); const mie = L.u.map((q, u) => ({ q, u, c: F.unita[u] })).filter(z => z.q && !z.q[2]), haCarta = u => L.mano.some((n, k) => n && (F.carte[k].u === u || F.carte[k].u === F.unita[u].grp));
+    if (v.ops?.length) o.push('turno'); o.push('obiettivo'); const mie = L.u.map((q, u) => ({ q, u, c: F.unita[u] })).filter(z => z.q && !z.q[2]), haCarta = u => L.mano.some((n, k) => n && (F.carte[k].u === u || F.carte[k].u === F.unita[u].grp));
     if (mie.some(z => z.c.control && !z.q[1] && t.x.sc.t[z.q[0]].pt && L.mk[z.q[0]] === 1 && L.mano.some((n, k) => n && F.carte[k].u >= 0 && (F.carte[k].u === z.u) && t.sc.celle(k).size && [...t.sc.celle(k).keys()].some(c => c.startsWith('az') && datiCarta(t.x, io, k, W).a[+c.slice(2)]?.[0] === K.CONTROL)))) o.push('control');
     if (mie.some(z => z.q[1] && haCarta(z.u))) o.push('soppressa'); if (L.u.some(q => q && q[2])) o.push('rotta'); if (L.fuori.some((n, k) => n && F.carte[k].u >= 0)) o.push('persa');
     const g = t.grande[io]?.k; if (g !== undefined && g >= 0) { if ([...t.sc.celle(g).keys()].some(c => c.startsWith('ru'))) o.push('simbolo'); if (F.carte[g].u < 0 && F.carte[g].cat < 8) o.push('comando'); } if (v.annulla) o.push('annulla'); if (W.round > 2) o.push('hunker'); return o; }
