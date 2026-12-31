@@ -3,6 +3,7 @@ export let CARTE = null; const PER = {};
 export function usaCarte(D) { CARTE = D; for (const F of D.fazioni) PER[F.sigla] = F; }
 export const fazione = s => PER[s];
 export const stileFazione = s => { const t = PER[s].th; return `--f:${t[0]};--g:${t[1]};--d:${t[3]};--m:${t[4]};--b:${t[5]}`; };
+export const tinta = s => PER[s].th[0];
 // la carta della pagina che corrisponde alla carta k del motore. nera: il lato Ascended del Chaos
 export function lega(s, k, nera = false) { const F = PER[s], L = (nera && F.legameNere?.[k]) || F.legame[k]; return L ? { ...L, c: F.carte[L.p] } : null; }
 export const cartaHtml = (s, k, nera) => { const L = lega(s, k, nera); return L ? `<div class="cx" style="${stileFazione(s)}"><div class="slot">${L.c.html}</div></div>` : ''; };
