@@ -1,0 +1,8 @@
+// I dadi disegnati dicono il numero uscito: la faccia rivolta a chi guarda e' quella giusta, diritta, e il solido e' fatto bene.
+import { D10, CUBO, posa, faccia, va } from '../web/dado3d.mjs';
+let n = 0, no = 0; const ok = (b, t) => { n++; if (!b) { no++; console.log('NO', t); } }, punto = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+ok(D10.length === 10 && new Set(D10.map(f => f.v)).size === 10, 'dieci facce, dieci numeri'); ok(CUBO.length === 6 && [0, 1, 2].every(v => CUBO.filter(f => f.v === v).length === 2), 'tre simboli, due facce ciascuno');
+for (const f of D10) { const [a, b, c, d] = f.P, w = [0, 1, 2].map(i => d[i] - a[i]); ok(Math.abs(punto(f.n, w)) < 1e-9, `la faccia ${f.v} e' piana`); ok(punto(f.n, b) > 0 && punto(f.n, c) > 0, `la faccia ${f.v} guarda fuori`); const o = D10.find(g => punto(g.n, f.n) < -.999); ok(o && o.v + f.v === 9, `di fronte a ${f.v} c'e' ${9 - f.v}`); }
+for (const [nome, F, V] of [['d10', D10, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]], ['Fate Die', CUBO, [0, 1, 2]]]) for (const v of V) for (let k = 0; k < 40; k++) {
+  const M = posa(faccia(F, v), (k / 39 - .5) * .5), viste = F.map(f => ({ v: f.v, z: va(M, f.n)[2] })).sort((a, b) => b.z - a.z), su = va(M, faccia(F, v).su); ok(viste[0].v === v && viste[0].z > .9 && viste[0].z - viste[1].z > .1, `${nome}: si legge ${v}`); ok(su[1] > .85, `${nome}: il ${v} e' diritto`); const det = punto(M[0], [M[1][1] * M[2][2] - M[1][2] * M[2][1], M[1][2] * M[2][0] - M[1][0] * M[2][2], M[1][0] * M[2][1] - M[1][1] * M[2][0]]); ok(Math.abs(det - 1) < 1e-9, `${nome}: non e' riflesso allo specchio`); }
+console.log(`dadi: ${n} controlli, ${no} errori`); process.exit(no ? 1 : 0);

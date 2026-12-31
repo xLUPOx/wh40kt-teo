@@ -2,7 +2,7 @@
 // sul numero che ha deciso il programma. Un d10 e' un trapezoedro: due punte e dieci facce ad aquilone; il Fate Die e' un cubo smussato.
 const { cos, sin, PI, sqrt, abs, min, max, random } = Math;
 const punto = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], croce = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], meno = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], uno = a => { const l = sqrt(punto(a, a)) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }, media = P => [0, 1, 2].map(i => P.reduce((s, p) => s + p[i], 0) / P.length);
-const per = (A, B) => [0, 1, 2].map(i => [0, 1, 2].map(j => A[i][0] * B[0][j] + A[i][1] * B[1][j] + A[i][2] * B[2][j])), va = (A, p) => [punto(A[0], p), punto(A[1], p), punto(A[2], p)];
+export const per = (A, B) => [0, 1, 2].map(i => [0, 1, 2].map(j => A[i][0] * B[0][j] + A[i][1] * B[1][j] + A[i][2] * B[2][j])), va = (A, p) => [punto(A[0], p), punto(A[1], p), punto(A[2], p)];
 const giro = ([x, y, z], t) => { const c = cos(t), s = sin(t), k = 1 - c; return [[c + x * x * k, x * y * k - z * s, x * z * k + y * s], [y * x * k + z * s, c + y * y * k, y * z * k - x * s], [z * x * k - y * s, z * y * k + x * s, c + z * z * k]]; };
 const LUCE = uno([-.5, .62, .66]), OCCHIO = giro([1, 0, 0], -.36);      // si guarda il tavolo da seduti, non a piombo
 
@@ -15,12 +15,12 @@ function trapezoedro() {
   F.filter(f => f.alto).forEach((f, i) => { f.v = VAL[i]; const o = F.find(g => punto(g.n, f.n) < -.99); o.v = 9 - VAL[i]; });
   return F;
 }
-const D10 = trapezoedro();
-const CUBO = [[0, 0, 1], [0, 0, -1], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0]].map((n, i) => { const su = abs(n[2]) ? [0, 1, 0] : [0, 0, 1], de = croce(su, n); const q = (a, b) => [0, 1, 2].map(k => n[k] * .76 + de[k] * a * .76 + su[k] * b * .76); return { n, su, de, c: n.map(x => x * .76), P: [q(-1, -1), q(1, -1), q(1, 1), q(-1, 1)], v: i >> 1 }; });
+export const D10 = trapezoedro();
+export const CUBO = [[0, 0, 1], [0, 0, -1], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0]].map((n, i) => { const su = abs(n[2]) ? [0, 1, 0] : [0, 0, 1], de = croce(su, n); const q = (a, b) => [0, 1, 2].map(k => n[k] * .76 + de[k] * a * .76 + su[k] * b * .76); return { n, su, de, c: n.map(x => x * .76), P: [q(-1, -1), q(1, -1), q(1, 1), q(-1, 1)], v: i >> 1 }; });
 
 // l'orientamento che mostra la faccia f a chi guarda, con la scritta diritta e un filo di storto
-function posa(f, storto = 0) { const d = uno(croce(f.su, f.n)), M = [d, uno(croce(f.n, d)), f.n]; return per(OCCHIO, per(giro([0, 0, 1], storto), M)); }
-const faccia = (F, v) => F.find(f => f.v === v) || F[0];
+export function posa(f, storto = 0) { const d = uno(croce(f.su, f.n)), M = [d, uno(croce(f.n, d)), f.n]; return per(OCCHIO, per(giro([0, 0, 1], storto), M)); }
+export const faccia = (F, v) => F.find(f => f.v === v) || F[0];
 
 // --- le icone del Fate Die, prese dai simboli delle carte
 const icone = new Map(); const TINTA = { wrath: '#b3261e', strat: '#96650a', warp: '#6b3fa0' };
