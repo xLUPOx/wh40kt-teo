@@ -41,6 +41,10 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 - Tutti i giri, uno dopo l'altro, senza chiedere fra un giro e l'altro (31 dicembre 2026).
 - I sorgenti stanno in questo repository (31 dicembre 2026).
 
+## Dove si gioca
+- Partita contro il bot, da provare subito: artifact `deb5d0f5-803b-42fc-986e-bc58df6e5985` (https://claude.ai/artifact/UW54aUbLWouFZSKTDAxSg4), privato di Matteo. Si aggiorna con `publish_files`, stesso slug.
+- In due: lo zip fatto da `strumenti/impacchetta.py`.
+
 ## Non provato
 - Il link per internet (`cloudflared`): da questo ambiente non si può aprire, si prova sul PC di Matteo.
 - L'avvio con doppio clic su Windows e su Mac. Su Linux è provato.

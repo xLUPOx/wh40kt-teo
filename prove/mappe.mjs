@@ -1,5 +1,5 @@
 // Le 15 mappe del motore sono uguali a quelle dello scenario book: tessere, Copertura, punti, colline, non attraversabili, esplorate, controllate, ingressi, pedine di partenza, obiettivi, iniziativa.
-import fs from 'node:fs'; import { apriMotore } from '../comune/motore.mjs';
+import fs from 'node:fs'; import { apriMotore } from '../comune/motore.mjs'; import { SCENARI_IT } from '../comune/scenari_it.mjs';
 const qui = new URL('..', import.meta.url).pathname;
 const m = await apriMotore(fs.readFileSync(qui + 'motore/motore.wasm')), cat = m.catalogo(), libro = JSON.parse(fs.readFileSync(qui + 'web/dati/scenari.json', 'utf8'));
 let prove = 0, errori = 0; const uguale = (a, b, che) => { prove++; if (JSON.stringify(a) !== JSON.stringify(b)) { errori++; console.log('DIVERSO', che, '| motore', JSON.stringify(a), '| libro', JSON.stringify(b)); } };
@@ -17,4 +17,8 @@ for (const s of cat.scenari) {
     const ini = L.obiettivi.findIndex(o => o.iniziativa); if (lato === 1) uguale(s.init, ini, `${n} iniziativa`); }
   const fari = L.tessere.filter(t => t.altri.some(a => a.aria === 'beacon')).map(t => t.nome)[0]; uguale(s.faro < 0 ? undefined : dove(s.faro), fari, n + ' faro');
 }
+// gli obiettivi in italiano dicono gli stessi numeri e le stesse tessere dello scenario book, e quelli del motore
+const segni = t => [...new Set(t.replace(/Player \d/g, '').match(/\b[A-G]\d\b|\d+/g) || [])].sort(), grassi = t => [...t.matchAll(/<b>([^<]*\d[^<]*)<\/b>/g)].map(m => (m[1].match(/\d+/g) || []).map(Number)).flat();
+for (const L of libro) { const I = SCENARI_IT[L.n], s = cat.scenari.find(x => parseInt(x.nome) === L.n); uguale(I.ob.length, 2, L.n + ' obiettivi in italiano'); L.obiettivi.forEach((o, i) => { uguale(grassi(I.ob[i]), grassi(o.testo), `${L.n} obiettivo in italiano, Player ${i + 1}`); uguale(segni(I.ob[i]), segni(o.testo), `${L.n} numeri dell'obiettivo, Player ${i + 1}`); uguale(/Full Rout/.test(I.ob[i]), /Full Rout/.test(o.testo), `${L.n} Full Rout, Player ${i + 1}`); uguale(!!s.rout[i], /Full Rout/.test(o.testo), `${L.n} Full Rout nel motore, Player ${i + 1}`); const n = grassi(o.testo)[0]; if (n) uguale(s.kind === 0 ? s.goal[i] || s.target : i || s.kind === 5 ? s.target : s.goal[0], n, `${L.n} quanto serve, Player ${i + 1}`); });
+  uguale((I.sp || []).length, L.speciali.length, L.n + ' regole speciali in italiano'); L.speciali.forEach((q, i) => uguale(segni(I.sp?.[i]?.[1] || ''), segni(q[1]), `${L.n} ${q[0]}`)); }
 console.log(`mappe: ${prove} controlli, ${errori} diversi`); process.exit(errori ? 1 : 0);

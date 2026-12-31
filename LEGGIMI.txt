@@ -1,8 +1,8 @@
 UNDAUNTED 40K ONLINE, prototipo
 
 COME SI AVVIA
-  Windows   doppio clic su avvia.bat
-  Mac       doppio clic su avvia.command (la prima volta: clic destro, Apri)
+  Windows   doppio clic su avvia.bat. Se compare "Windows ha protetto il PC": Ulteriori informazioni, Esegui comunque.
+  Mac       doppio clic su avvia.command. Se il Mac lo blocca: Impostazioni di Sistema, Privacy e sicurezza, Apri comunque.
   Linux     ./avvia.sh
   Serve Node.js 18 o più nuovo, gratis, da https://nodejs.org. Se manca, il programma apre la pagina giusta.
   Si apre il gioco nel browser, su http://localhost:4040. Lascia aperta la finestra nera finché giocate.

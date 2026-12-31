@@ -24,5 +24,5 @@ Qui ci sono i contrasti trovati nelle fonti e le scelte che ho fatto senza chied
 15. **Annulla.** Si torna indietro di una mossa per volta fino all'ultimo lancio, all'ultima pescata o a una scelta dell'avversario.
 16. **Fate Die.** Lo clicca ognuno per sé, anche a inizio partita. Finché non lo clicchi, nessuno conosce il risultato.
 17. **Dadi degli attacchi su una tessera.** Un click li lancia tutti, uno dopo l'altro.
-18. **Obiettivi.** Li mostro in inglese, con le parole dello scenario book. Li vuoi in italiano?
+18. **Obiettivi e regole speciali degli scenari.** Nella casa e sul tavolo li ho scritti in italiano, con le parole di gioco in inglese. Nel pannello dei documenti restano i tuoi testi. Se una frase non ti piace, sono tutte in `comune/scenari_it.mjs`.
 19. **Partite interrotte.** Restano salvate e si riprendono, ma non si scaricano: il file contiene le mani. Vuoi un modo per chiuderle d'accordo e scaricarle?
