@@ -11,7 +11,7 @@ export function fontCss(base) {
   return s;
 }
 export async function apri({ args, ...opts } = {}) { opts = { ...opts }; const o = { args };
-  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--force-color-profile=srgb', '--font-render-hinting=none', '--disable-partial-raster', '--disable-lcd-text', '--disable-skia-runtime-opts', ...(o.args || [])] });
+  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--force-color-profile=srgb', '--font-render-hinting=none', '--disable-partial-raster', '--disable-dev-shm-usage', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-lcd-text', '--disable-skia-runtime-opts', ...(o.args || [])] });
   const cx = await b.newContext({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1, ...opts });
   await routeFonts(cx);
   return { b, cx };

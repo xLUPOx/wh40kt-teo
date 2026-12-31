@@ -1,0 +1,77 @@
+/* Lo stile del gioco: colori, caratteri, ombre, angoli e tempi stanno solo qui. Tre modi: chiaro, scuro, e i colori per chi non li distingue (sopra uno dei due). */
+@font-face{font-family:"Saira Stencil One";font-display:swap;src:url(caratteri/ss.woff2) format("woff2")}
+@font-face{font-family:"Saira Stencil One";font-display:swap;src:url(caratteri/ss-ext.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Zilla Slab";font-weight:400;font-display:swap;src:url(caratteri/zs-400.woff2) format("woff2")}
+@font-face{font-family:"Zilla Slab";font-weight:500;font-display:swap;src:url(caratteri/zs-500.woff2) format("woff2")}
+@font-face{font-family:"Zilla Slab";font-weight:600;font-display:swap;src:url(caratteri/zs-600.woff2) format("woff2")}
+@font-face{font-family:"Zilla Slab";font-weight:700;font-display:swap;src:url(caratteri/zs-700.woff2) format("woff2")}
+@font-face{font-family:"Zilla Slab";font-weight:400;font-style:italic;font-display:swap;src:url(caratteri/zs-400i.woff2) format("woff2")}
+@font-face{font-family:"Zilla Slab";font-weight:500;font-style:italic;font-display:swap;src:url(caratteri/zs-500i.woff2) format("woff2")}
+:root{
+  --stencil:"Saira Stencil One",Impact,sans-serif; --testo:"Zilla Slab",Rockwell,Georgia,serif;
+  /* tavolo di carta, come le figure del rulebook */
+  --tavolo:#cdbf9f; --tavolo-2:#b9a985; --carta:#f3ead6; --carta-2:#e8dcc2; --carta-3:#dccdaf; --bordo:#b7a37d; --bordo-2:#8d7a58;
+  --ink:#2a251e; --ink-2:#5d5341; --ink-3:#857859; --su:#fffaf0;
+  --via:#e0a21a; --via-2:#ffcf4a; --via-ink:#3a2700; --male:#a8261c; --bene:#2f6b36; --info:#1f5f8b;
+  --fascia-1:#5b8a4b; --fascia-2:#5c6165; --fascia-3:#0053a8; --fascia-4:#952d33;
+  --ombra-1:0 1px 2px #3a2a1055; --ombra-2:0 3px 8px #3a2a1059,0 1px 2px #3a2a1055; --ombra-3:0 12px 34px #2a1d0a80,0 2px 6px #2a1d0a59;
+  --tondo:9px; --tondo-2:14px; --t1:.12s; --t2:.24s; --t3:.42s; --molla:cubic-bezier(.2,.9,.3,1.12);
+  --grana:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .1 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='.34'/%3E%3C/svg%3E");
+  --macchie:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0066 .0066' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .26 0 0 0 0 .1 0 0 0 1.5 -.62'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23g)' opacity='.42'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+:root[data-modo=scuro]{
+  --tavolo:#1d1b18; --tavolo-2:#141311; --carta:#2c2822; --carta-2:#37322a; --carta-3:#453f34; --bordo:#574e3f; --bordo-2:#807158;
+  --ink:#f0e7d5; --ink-2:#c3b69c; --ink-3:#978a70; --su:#1a1815;
+  --via:#e6ac2c; --via-2:#ffd768; --via-ink:#2a1c00; --male:#e8705f; --bene:#84c08a; --info:#82b9df;
+  --fascia-1:#41663a; --fascia-2:#43484c; --fascia-3:#134a83; --fascia-4:#75262b;
+  --ombra-1:0 1px 2px #0009; --ombra-2:0 3px 9px #000a,0 1px 2px #0008; --ombra-3:0 14px 40px #000c,0 2px 6px #0009;
+  --grana:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .92 0 0 0 0 .75 0 0 0 .5 -.15'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='.1'/%3E%3C/svg%3E");
+  --macchie:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0066 .0066' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 -.6'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23g)' opacity='.6'/%3E%3C/svg%3E");
+  color-scheme:dark;
+}
+/* per chi non distingue i colori: blu e arancio al posto di oro e rosso, e in piu' forme e tratteggi (in gioco.css) */
+:root[data-colori=forme]{ --via:#0072b2; --via-2:#56b4ff; --via-ink:#fff; --male:#d55e00; --bene:#0072b2; --info:#0072b2 }
+:root[data-colori=forme][data-modo=scuro]{ --via:#3d9be0; --via-2:#8fd0ff; --via-ink:#001a2c; --male:#ff8a33; --bene:#6cc0ff; --info:#6cc0ff }
+
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--macchie),var(--grana),var(--tavolo);color:var(--ink);font:500 16px/1.4 var(--testo);font-variant-numeric:lining-nums;-webkit-tap-highlight-color:transparent;overflow-wrap:break-word}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--via);outline-offset:2px;border-radius:var(--tondo)}
+.titolo{font-family:var(--stencil);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.05;margin:0}
+.b{border:1px solid var(--bordo-2);background:var(--carta);border-radius:var(--tondo);padding:.5em .9em;font-weight:600;line-height:1.15;box-shadow:var(--ombra-1);transition:transform var(--t1),background var(--t1),box-shadow var(--t1);display:inline-flex;align-items:center;justify-content:center;gap:.45em;text-decoration:none;color:var(--ink);min-height:38px}
+.b:hover:not(:disabled){background:var(--su);transform:translateY(-1px);box-shadow:var(--ombra-2)}
+.b:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.b:disabled{opacity:.45;cursor:not-allowed}
+.b.primo{background:var(--via);border-color:color-mix(in srgb,var(--via) 60%,#000);color:var(--via-ink)}
+.b.primo:hover:not(:disabled){background:var(--via-2)}
+.b.piatto{background:none;border-color:transparent;box-shadow:none}
+.b.piatto:hover:not(:disabled){background:var(--carta-2)}
+.b svg{width:1.15em;height:1.15em;flex:none}
+.foglio{background:var(--grana),var(--carta);border:1px solid var(--bordo);border-radius:var(--tondo-2);box-shadow:var(--ombra-2)}
+.fascia{background:var(--fascia-2);color:#fff;font-family:var(--stencil);text-transform:uppercase;padding:.42em .8em;border-radius:7px;line-height:1.05}
+.riquadro{border:1px solid;border-radius:var(--tondo);padding:.7em .9em;background:color-mix(in srgb,var(--tinta,#ecdfca) 60%,var(--carta));border-color:color-mix(in srgb,var(--tinta,#ecdfca) 55%,var(--bordo-2))}
+.piccolo{font-size:14px;line-height:1.35}
+.tenue{color:var(--ink-2)}
+label{display:block;font-weight:600}
+input:not([type=checkbox],[type=radio],[type=range]),select,textarea{width:100%;background:var(--su);border:1px solid var(--bordo-2);border-radius:var(--tondo);padding:.55em .7em;font-weight:500;min-height:42px}
+textarea{resize:vertical;min-height:74px}
+::placeholder{color:var(--ink-3);opacity:1}
+/* i pezzi di cartone */
+.pz{display:block;width:100%;height:auto;overflow:visible}
+.pz .st,.scudo-tessera .st,.fate .st,.st{font-family:var(--stencil);text-anchor:middle}
+.pz .num,.d10 .num,.num{font-family:var(--testo);font-weight:700;text-anchor:middle}
+.pz-ombra{opacity:.32;filter:blur(1.6px)}
+.pz .d{fill:var(--d)} .pz .m{fill:var(--m)} .pz .h{fill:#f8f6f1} .pz .r{fill:#b3261e} .pz .none{fill:none}
+.pz .sd,.pz .sm,.pz .sh,.pz .sr{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.pz .sd{stroke:var(--d)} .pz .sm{stroke:var(--m);stroke-width:6} .pz .sh{stroke:#f8f6f1;stroke-width:6} .pz .sr{stroke:#b3261e}
+.pz .asc{filter:invert(1) hue-rotate(180deg)}
+.pz .sq-A{color:#2f7a3a} .pz .sq-B{color:#a8261c} .pz .sq-C{color:#0b6e78}
+.pz .sq-A text,.pz .sq-B text,.pz .sq-C text{fill:currentColor}
+.fd-wrath{color:#b3261e} .fd-strat{color:#96650a} .fd-warp{color:#6b3fa0}
+@keyframes batte{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes appare{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
