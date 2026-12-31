@@ -25,14 +25,15 @@ export class Film {
   // finita la mossa la carta giocata lascia il riquadro grande: quella dell'altro torna fra le carte del suo turno
   dopo() { this.t.mappa.tiro(); this.t.ultima = [null, null]; }
   async f_annullata() { this.t.suona('annulla'); }
-  async f_round(e, W) { W.round = e[1]; this.t.barra(); this.t.cartello(`Round ${e[1]}`, '', 800); }
+  async f_round(e, W) { W.round = e[1]; this.t.barra(); this.t.cartello(`Round ${e[1]}`, '', this.t.segnati ? 1200 : 800, this.t.roundDetto().replace(/^Round \d+: (.)/, (_, c) => c.toUpperCase())); }
   async f_primo(e, W) { W.init = e[1]; this.t.colonna(0); this.t.colonna(1); }
   async f_offerte(e, W) { const [, a, b, va, vb] = e, x = this.t.x, v = [[a, va], [b, vb]]; this.t.vassoio.chiudi(); const p = v[0][1] === v[1][1] ? -1 : v[1][1] > v[0][1] ? 1 : 0, n = el(`<div class="scoperte">${v.map(([k, i], l) => `<div class="sc-c${p === l ? ' vince' : ''}"><span>${x.nomi[l]}</span><div class="sc-g">${this.html(l, k)}</div><b class="num">${i < 0 ? '–' : i}</b></div>`).join('')}</div>`, this.t.campo); n.onclick = () => { this.salta = true; }; this.t.suona('scopri'); for (let l = 0; l < 2; l++) if (v[l][0] >= 0) { this.togliMano(W, l, v[l][0]); W.lati[l].offerta = v[l][0]; } this.mano(0); this.mano(1); this.scoperte = n; await this.p(1250); }
   async f_iniziativa(e, W) { W.init = e[1]; this.t.colonna(0); this.t.colonna(1); await this.p(e[2] ? 600 : 350); this.scoperte?.remove(); this.scoperte = null; }
   async f_fate(e, W) { if (!this.t.vassoio.h.querySelector('.fate-g')) { this.t.vassoio.fate([true, true], 's', [-1, -1], W); } await this.t.vassoio.lanciaFate(e[1], e[2], this); W.lati[e[1]].dado = e[2]; this.t.colonna(e[1]); }
   async f_turno(e, W) { W.att = e[1]; for (const L of W.lati) if (L === W.lati[e[1]]) L.usato = 0; this.t.vassoio.chiudi(); this.t.colonna(0); this.t.colonna(1); this.t.barra(); this.t.cartello(e[1] === this.t.io ? 'Tocca a te' : `Tocca a ${this.t.x.nomi[e[1]]}`, 'l' + e[1], 750); if (e[1] !== this.t.io) await this.p(450); }
   async f_fineturno(e, W) { const L = W.lati[e[1]]; for (let k = 0; k < L.giocate.length; k++) { L.scarti[k] += L.giocate[k]; L.giocate[k] = 0; } if (L.mano) for (let k = 0; k < L.mano.length; k++) { L.scarti[k] += L.mano[k]; L.mano[k] = 0; } this.t.ultima[e[1]] = null; this.mano(e[1]); }
-  async f_fineround() { await this.p(150); }
+  // alla fine del round ogni obiettivo dice quanto rende e a chi, poi salgono i punti
+  async f_fineround(e, W) { const s = this.t.segnati; if (!s) { await this.p(150); return; } for (const [t, l, n] of s.tes) this.t.mappa.scrittaIn(t, '+' + n, l === 1 - this.t.io ? 'male' : 'bene'); if (s.tes.length) this.t.suona('punto'); await this.p(s.tes.length ? 500 : 150, 1); for (let l = 0; l < 2; l++) if (s.d[l]) { W.lati[l].score = s.dopo[l]; this.t.targa(l); const b = $('.t-ob b', this.t.col[l]); b?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 480, easing: 'ease-out' }); } await this.p(600, 1); }
   async f_passo(e, W) { const [, l, u, , a] = e; if (W.lati[l].u[u]) { W.lati[l].u[u][0] = a; W.lati[l].u[u][7] = -1; W.lati[l].u[u][12] = 0; } this.t.suona('passo'); this.mappa(); await this.p(400); }
   async f_entra(e, W) { const [, l, u, t] = e; W.lati[l].u[u] = VUOTA(t); this.t.suona('entra'); this.mappa(); await this.p(420); }
   async f_lascia(e, W) { W.lati[e[1]].u[e[2]] = 0; this.mappa(); await this.p(260); }

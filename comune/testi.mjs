@@ -17,11 +17,11 @@ const SENZAX = new Set([K.CONTROL, K.RECON, K.PRECON, K.OATH, K.SMOKE, K.OVERWAT
 export const nomeAzione = (x, k, n = 0) => k === K.HUNKER ? 'Hunker down' : k === K.READYSELF ? 'Ready' : k === K.FORESEE ? 'Foresight' : k === K.OATH ? 'Oath of Moment' : (x.dati.tipi[k] || '') + (n > 0 && !SENZAX.has(k) && !(k === K.CONCEAL && n < 2) ? ' ' + n : '');
 export const prob = (tn, dadi, facce = 10) => { const p = tn <= 1 ? 1 : tn > facce ? 1 / facce : (facce + 1 - tn) / facce; return 1 - (1 - p) ** dadi; };
 export const perc = (tn, dadi, facce) => { const p = Math.round(prob(tn, dadi, facce) * 100); return (p >= 100 ? '>99' : p) + '%'; };
-const elenco = v => v.length < 2 ? v.join('') : v.slice(0, -1).join(', ') + ' e ' + v[v.length - 1];
+export const elenco = v => v.length < 2 ? v.join('') : v.slice(0, -1).join(', ') + ' e ' + v[v.length - 1];
 export const quante = (n, uno, tanti) => n === 1 ? '1 ' + uno : n + ' ' + tanti;
 
 // "Il bot" dentro una frase: al bot, del bot, il bot
-export const bene = s => typeof s === 'string' ? s.replace(/\ba Il bot\b/g, 'al bot').replace(/\bdi Il bot\b/g, 'del bot').replace(/([a-zàèéìòù,’)] )Il bot\b/g, '$1il bot') : s;
+export const bene = s => typeof s === 'string' ? s.replace(/\ba Il bot\b/g, 'al bot').replace(/\bdi Il bot\b/g, 'del bot').replace(/\bda Il bot\b/g, 'dal bot').replace(/([a-zàèéìòù,’)] )Il bot\b/g, '$1il bot') : s;
 
 // ---- la frase che apre un'azione
 export function fraseGioca(x, e) { const l = e[1], o = e.slice(2), k = o[C.k], chi = x.nomi[l], c = carta(x, l, o[C.card]), u = o[C.u] >= 0 && o[C.u] < 20 ? unita(x, l, o[C.u]) : c, t = o[C.tt], a = o[C.tu], pend = o[C.flags] >> 2 & 1;

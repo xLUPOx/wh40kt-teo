@@ -31,8 +31,8 @@ Qui ci sono i contrasti trovati nelle fonti e le scelte che ho fatto senza chied
     - **Chaos:** rialzarsi e Hunker down non danno Favor.
 15. **Altre letture mie.** Il fumo dura fino al turno successivo di chi l'ha messo. Ride Through non dà punti Pain. Overwatch non scatta se il nemico ci finisce spinto o attirato. La carta offerta per l'iniziativa si perde per ultima.
 
-## Dove il simulatore non segue i tuoi testi
-16. Provando ogni voce dei due libri ho trovato sei punti. **Online valgono i libri**; il simulatore e i suoi numeri non li ho toccati. Vuoi che rifaccia qualche partita di bilanciamento con le regole giuste?
+## Dove il simulatore non seguiva i tuoi testi
+16. Provando ogni voce dei due libri ho trovato sei punti. Il 31 dicembre alle 22:07 mi hai detto di correggerli: **fatto**. Il simulatore ora gioca come i libri, con le carte come sono stampate (punti 1 e 2), e le stesse partite escono uguali online. `rule.libro=0` lo riporta com'era. I numeri rifatti sono nel Project, in `claude/BILANCIAMENTO_REGOLE_CORRETTE.md`.
     - I Broadsides e le altre armi pesanti cominciano sulla tessera HW, dove lo scenario la segna.
     - Group Move toglie il Markerlight a ogni pedina che si è mossa.
     - Il Drop Pod non atterra mai su un obiettivo.
