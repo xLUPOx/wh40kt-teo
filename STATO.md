@@ -18,6 +18,34 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 - `comune/`: JavaScript uguale nel programma e nel browser. `motore.mjs` apre il WebAssembly, `partita.mjs` tiene una partita (posti, viste, annulla, bot, salvataggio).
 - `server/`: programma Node. `web/`: la pagina. `strumenti/`: estrazione delle carte, degli scenari e dei documenti dalle pagine di Matteo. `prove/`: prove automatiche.
 
+## Come si prova e come si consegna
+- `node prove/tutte.mjs [parola]`: tutte le prove, a gruppi sotto il minuto. `node prove/finestre.mjs bot|tre [tutta] [scenario fazione1 fazione2 seme] [telefono]`: una partita vera nel browser, cliccando.
+- `python3 strumenti/impacchetta.py` fa lo zip in `uscita/`; `node strumenti/pagina_sola.mjs` fa la pagina con la sola partita contro il bot, da pubblicare come artifact.
+- `python3 strumenti/dipingi.py [scenario]` ridipinge le tessere (una figura per scenario). `/stile` mostra tutti i pezzi insieme.
+- Le pagine di Matteo si riprendono con lo strumento degli artifact (`read_file`), poi: `node strumenti/estrai_carte.mjs carte.html`, `python3 strumenti/estrai_scenari.py`, `node strumenti/estrai_documenti.mjs CARTELLA`, `node strumenti/correggi_quick.mjs`.
+
+## Giri
+| Giro | Stato |
+|---|---|
+| 0. Basi | fatto |
+| 1. Prototipo | fatto, consegnato il 31 dicembre 2026 |
+| 2. Tutto il gioco, una prova per ogni regola | in corso |
+| 3. Fluidità e chiarezza | da fare |
+| 4. Bellezza (chiedere i permessi per immagini e suoni) | da fare |
+| 5. Online che non si rompe | da fare |
+| 6. Bot | da fare |
+| 7. Memoria | da fare |
+| 8. Prova generale | da fare |
+
+## Decisioni di Matteo
+- Tutti i giri, uno dopo l'altro, senza chiedere fra un giro e l'altro (31 dicembre 2026).
+- I sorgenti stanno in questo repository (31 dicembre 2026).
+
+## Non provato
+- Il link per internet (`cloudflared`): da questo ambiente non si può aprire, si prova sul PC di Matteo.
+- L'avvio con doppio clic su Windows e su Mac. Su Linux è provato.
+- Telefoni veri, Firefox e Safari: le prove usano Chrome, anche per la misura del telefono.
+
 ## Controlli del giro 0
 - `rules.cpp` 7128 controlli, 0 errori. Serie di riferimento: SM 49, ORK 78, NEC 74, DRU 50, TAU 40, CHA 50, AEL 28, TYR 38, AM 45, Player 1 50,3%.
 - Motore con le scelte: 1080 partite tra bot (15 mappe, 72 scontri, seme 5000) identiche a quello del simulatore.

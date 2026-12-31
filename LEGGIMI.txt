@@ -1,0 +1,29 @@
+UNDAUNTED 40K ONLINE, prototipo
+
+COME SI AVVIA
+  Windows   doppio clic su avvia.bat
+  Mac       doppio clic su avvia.command (la prima volta: clic destro, Apri)
+  Linux     ./avvia.sh
+  Serve Node.js 18 o più nuovo, gratis, da https://nodejs.org. Se manca, il programma apre la pagina giusta.
+  Si apre il gioco nel browser, su http://localhost:4040. Lascia aperta la finestra nera finché giocate.
+
+COME SI GIOCA CON UN AMICO
+  1. Scegli la mappa, il tuo lato e la tua fazione, poi "Crea la partita".
+  2. Nella pagina ci sono due link: uno per il tuo amico, uno per chi vuole solo guardare.
+  3. Nella stessa rete di casa i link funzionano subito. Per un amico lontano premi "Crea il link per internet":
+     la prima volta il programma scarica cloudflared (gratis, senza account), poi il link cambia da solo.
+  4. Se chiudi la pagina o cade la rete, riapri lo stesso link: torni al tuo posto.
+
+CONTRO IL BOT
+  Scegli "Il bot". Quattro livelli.
+
+DOVE STANNO LE PARTITE
+  Nella cartella "partite". Se chiudi il programma a metà, la ritrovi in "Riprendi una partita".
+
+COMANDI
+  Z annulla, Spazio lancia i dadi o salta l'animazione, Esc lascia la scelta, M apre le regole.
+  Rotella o due dita per ingrandire la mappa.
+
+Unofficial pitch prototype. Warhammer 40,000 and all faction and unit names are trademarks of Games Workshop Ltd.
+Undaunted is a trademark of Osprey Games. No affiliation or endorsement is implied.
+Caratteri: Zilla Slab e Saira Stencil One, licenza SIL Open Font 1.1. Pacchetto ws, licenza MIT.

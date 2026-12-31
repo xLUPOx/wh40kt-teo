@@ -12,13 +12,16 @@ export const tessera = (x, t) => x.sc.t[t]?.n ?? '?';
 export const datiUnita = (x, l, u, st = x.st) => ((st?.lati[l].asc >> u) & 1 ? x.f[l].uniteNere?.[u] : null) || x.f[l].unita[u];
 export function unita(x, l, u, st) { if (u >= 20) return 'il Portal'; const n = datiUnita(x, l, u, st)?.nome || '?'; return n.replace(/ #(\d)$/, (_, z) => ' (' + z + ')'); }
 export const datiCarta = (x, l, k, st = x.st) => { const c = x.f[l].carte[k]; return st && c?.u >= 0 && (st.lati[l].asc >> c.u) & 1 && x.f[l].nere ? x.f[l].nere[k] : c; };
-export function carta(x, l, k, st) { const c = datiCarta(x, l, k, st); if (!c) return 'una carta'; if (c.cat === 8) return 'Fog of War'; return c.nome.replace(/ #\d+$/, ''); }
+export function carta(x, l, k, st) { const c = datiCarta(x, l, k, st); if (!c) return 'una carta'; if (c.cat === 8) return 'Fog of War'; const v = / \(([^)]+)\)/.exec(c.nome)?.[1]; if (c.u >= 0) return unita(x, l, x.f[l].unita[c.u].slot > 1 ? x.f[l].unita[c.u].grp : c.u, st).replace(/ \(1\)$/, '') + (v ? ` (${v})` : ''); return c.nome.replace(/ #\d+$/, ''); }
 const SENZAX = new Set([K.CONTROL, K.RECON, K.PRECON, K.OATH, K.SMOKE, K.OVERWATCH, K.PORTAL, K.DESPOIL, K.PACT, K.TELEPORT, K.FORESEE, K.SURGE, K.SHADOW, K.TRENCH, K.PUTBACK, K.TORMENT, K.PLUS1]);
 export const nomeAzione = (x, k, n = 0) => k === K.HUNKER ? 'Hunker down' : k === K.READYSELF ? 'Ready' : k === K.FORESEE ? 'Foresight' : (x.dati.tipi[k] || '') + (n > 0 && !SENZAX.has(k) && !(k === K.CONCEAL && n < 2) ? ' ' + n : '');
 export const prob = (tn, dadi, facce = 10) => { const p = tn <= 1 ? 1 : tn > facce ? 1 / facce : (facce + 1 - tn) / facce; return 1 - (1 - p) ** dadi; };
 export const perc = (tn, dadi, facce) => { const p = Math.round(prob(tn, dadi, facce) * 100); return (p >= 100 ? '>99' : p) + '%'; };
 const elenco = v => v.length < 2 ? v.join('') : v.slice(0, -1).join(', ') + ' e ' + v[v.length - 1];
 export const quante = (n, uno, tanti) => n === 1 ? '1 ' + uno : n + ' ' + tanti;
+
+// "Il bot" dentro una frase: al bot, del bot, il bot
+export const bene = s => typeof s === 'string' ? s.replace(/\ba Il bot\b/g, 'al bot').replace(/\bdi Il bot\b/g, 'del bot').replace(/([a-zàèéìòù,’)] )Il bot\b/g, '$1il bot') : s;
 
 // ---- la frase che apre un'azione
 export function fraseGioca(x, e) { const l = e[1], o = e.slice(2), k = o[C.k], chi = x.nomi[l], c = carta(x, l, o[C.card]), u = o[C.u] >= 0 && o[C.u] < 20 ? unita(x, l, o[C.u]) : c, t = o[C.tt], a = o[C.tu], pend = o[C.flags] >> 2 & 1;
@@ -28,7 +31,8 @@ export function fraseGioca(x, e) { const l = e[1], o = e.slice(2), k = o[C.k], c
 
 // ---- un fatto, una frase. null: non serve dirlo
 const ZONA = ['dalla mano', 'dagli scarti', 'dal mazzo', 'con cui aveva offerto'];
-export function frase(x, e) { const [q, a, b, c, d, f] = e, N = i => x.nomi[i], U = (l, u) => unita(x, l, u), T = t => tessera(x, t);
+export const frase = (x, e) => bene(dilla(x, e));
+function dilla(x, e) { const [q, a, b, c, d, f] = e, N = i => x.nomi[i], U = (l, u) => unita(x, l, u), T = t => tessera(x, t);
   switch (q) {
     case 'gioca': return fraseGioca(x, e); case 'annullata': return `${N(a)} annulla.`; case 'round': return `Round ${a}.`; case 'primo': return `${N(a)} comincia con l’iniziativa.`;
     case 'offerte': return `Offerte: ${N(0)} ${c < 0 ? 'non ha carte' : carta(x, 0, a) + ' (' + c + ')'}, ${N(1)} ${d < 0 ? 'non ha carte' : carta(x, 1, b) + ' (' + d + ')'}.`;

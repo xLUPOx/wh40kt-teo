@@ -156,10 +156,18 @@ def tessera(sc, t):
         else: T.pietre(liscio(.66, .82, T.n2), 60, 2, 7)
     return T.finito()
 
+# Ogni scenario diventa due figure: tutte le tessere in fila, 6 per riga, nell'ordine del catalogo (web/tessere/N.webp), e la mappa intera in piccolo (web/tessere/N-mini.webp)
+COLONNE = 6
 def lavoro(a):
-    sc, t, dst = a; im = (tessera(sc, t)[..., ::-1] * 255).astype(np.uint8); os.makedirs(os.path.dirname(dst), exist_ok=True); cv2.imwrite(dst, im, [cv2.IMWRITE_WEBP_QUALITY, 80]); return os.path.getsize(dst)
+    sc, t = a; return sc, t['nome'], (tessera(sc, t)[..., ::-1] * 255).astype(np.uint8)
+def compone(sc, ordine, fatte):
+    righe = -(-len(ordine) // COLONNE); foglio = np.zeros((righe * FIN, COLONNE * FIN, 3), np.uint8)
+    for i, t in enumerate(ordine): y, x = i // COLONNE * FIN, i % COLONNE * FIN; foglio[y:y + FIN, x:x + FIN] = fatte[t['n']]
+    cv2.imwrite(f"{QUI}/web/tessere/{sc}.webp", foglio, [cv2.IMWRITE_WEBP_QUALITY, 80]); T, g = 88, 3; W, H = max(t['c'] for t in ordine) + 1, max(t['y'] for t in ordine) / 2 + 1; o = np.zeros((int(H * T), W * T, 4), np.uint8)
+    for t in ordine: y, x = int(t['y'] / 2 * T), t['c'] * T; o[y:y + T - g, x:x + T - g, :3] = cv2.resize(fatte[t['n']], (T - g, T - g), interpolation=cv2.INTER_AREA); o[y:y + T - g, x:x + T - g, 3] = 255
+    cv2.imwrite(f"{QUI}/web/tessere/{sc}-mini.webp", o, [cv2.IMWRITE_WEBP_QUALITY, 72]); return sum(os.path.getsize(f"{QUI}/web/tessere/{sc}{k}.webp") for k in ('', '-mini'))
 if __name__ == '__main__':
-    cv2.setNumThreads(1); A = [a for a in sys.argv[1:] if not a.startswith('--')]; sc = json.load(open(QUI + '/web/dati/scenari.json', encoding='utf8')); L = [(s['n'], t, f"{QUI}/web/tessere/{s['n']}/{t['nome']}.webp") for s in sc if not A or str(s['n']) in A for t in s['tessere']]
-    if '--prova' in sys.argv: L = L[::max(1, len(L) // 12)][:12]
-    with Pool(2) as p: b = p.map(lavoro, L, chunksize=2)
-    print(len(L), 'tessere,', sum(b) // 1024, 'KB')
+    cv2.setNumThreads(1); os.makedirs(QUI + '/web/tessere', exist_ok=True); A = [a for a in sys.argv[1:] if not a.startswith('--')]; TUTTI = [s for s in json.load(open(QUI + '/web/dati/scenari.json', encoding='utf8')) if not A or str(s['n']) in A]; cat = {int(s['nome'].split()[0]): s['t'] for s in json.load(open(QUI + '/web/dati/catalogo.json', encoding='utf8'))['scenari']}; fatte = {s['n']: {} for s in TUTTI}
+    with Pool(2) as p:
+        for sc, nome, im in p.imap_unordered(lavoro, [(s['n'], t) for s in TUTTI for t in s['tessere']], chunksize=2): fatte[sc][nome] = im
+    b = sum(compone(s['n'], cat[s['n']], fatte[s['n']]) for s in TUTTI); print(sum(len(v) for v in fatte.values()), 'tessere in', len(TUTTI), 'scenari,', b // 1024, 'KB')
