@@ -25,7 +25,8 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 - `node strumenti/scena.mjs file.png scenario A B 'b.ped(0,"Captain","C3")…'`: fotografa una posizione preparata a mano. `node strumenti/fotogiro.mjs CARTELLA [basso|tel|telo] [scuro] [forme]`: fotografa tutte le schermate, da guardare a fine giro.
 - `python3 strumenti/impacchetta.py` fa lo zip in `uscita/`; `node strumenti/pagina_sola.mjs` fa la pagina con la sola partita contro il bot, da pubblicare come artifact.
 - `node prove/fatti.mjs` legge tutte le frasi del gioco in partite intere; `node prove/consiglio.mjs` segue i consigli e controlla che la partita guidata si vinca. `strumenti/prendi_suoni.sh` rifà i suoni.
-- `python3 strumenti/dipingi.py [scenario]` ridipinge le tessere (una figura per scenario). `/stile` mostra tutti i pezzi insieme.
+- `python3 strumenti/dipingi.py [scenario ...] [copertina] [--intera CARTELLA]` ridipinge le mappe (servono numpy, opencv e numba; circa due minuti a mappa). `strumenti/pittura.py` ha gli attrezzi: terreni, edifici, oggetti, luce, pennello. `/stile` mostra tutti i pezzi insieme.
+- `web/dado3d.mjs` disegna i dadi, `web/effetti.mjs` gli effetti sulla mappa. `node prove/dadi.mjs` controlla che la faccia in alto sia il numero uscito.
 - Le pagine di Matteo si riprendono con lo strumento degli artifact (`read_file`), poi: `node strumenti/estrai_carte.mjs carte.html`, `python3 strumenti/estrai_scenari.py`, `node strumenti/estrai_documenti.mjs CARTELLA`, `node strumenti/correggi_quick.mjs`.
 
 ## Giri
@@ -35,8 +36,8 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 | 1. Prototipo | fatto, consegnato il 31 dicembre 2026 |
 | 2. Tutto il gioco, una prova per ogni regola | fatto, consegnato il 31 dicembre 2026 |
 | 3. Fluidità e chiarezza | fatto, consegnato il 31 dicembre 2026 |
-| 4. Bellezza (chiedere i permessi per le immagini; i suoni ci sono già) | in corso |
-| 5. Online che non si rompe | da fare |
+| 4. Bellezza | fatto, consegnato il 1 gennaio 2027. Le immagini con l'IA sono state proposte (Higgsfield, 8 immagini, 6 crediti su 6,4) e aspettano la risposta di Matteo; tutto è dipinto dal programma |
+| 5. Online che non si rompe | in corso |
 | 6. Bot | da fare |
 | 7. Memoria | da fare |
 | 8. Prova generale | da fare |
@@ -55,6 +56,20 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 - L'avvio con doppio clic su Windows e su Mac. Su Linux è provato.
 - Telefoni veri, Firefox e Safari: le prove usano Chrome, anche per la misura del telefono.
 - I suoni all'orecchio: qui si misura solo che escano.
+
+## Le dieci cose più brutte o scomode del giro 4
+1. Le tessere viste da vicino erano a quadretti, e ognuna un mondo a sé: ridipinte come un quadro solo per scenario.
+2. I dadi erano disegni che cambiavano numero da fermi: ora sono solidi che rotolano.
+3. Un attacco era una linea e una scritta: ora si vede che cosa parte e dove arriva.
+4. La casa era un titolo su un fondo vuoto: ora ha una copertina.
+5. Le colonne ai lati restavano vuote senza una carta scelta: c'è il suo posto, con l'emblema.
+6. Mazzo, scarti, riserva e fuori erano quattro caselle uguali: ora sono pile di carte.
+7. Le finestre delle carte finivano sotto la riga degli aiuti: cominciano sotto.
+8. Le prime mappe nuove avevano lo zolfo giallo limone, la frattura fucsia e il promethium arcobaleno: smorzati.
+9. Con il tavolo scuro i dadi neri si perdevano: più chiari.
+10. Fiamme, lanci e fendenti quasi non si sentivano: alzati.
+
+Resta com'è: sul telefono la mappa intera è piccola e i particolari si perdono; si vedono quando si avvicina per scegliere un bersaglio, o con due dita.
 
 ## Le dieci cose più brutte o scomode del giro 3
 Due persone finte, che potevano solo guardare lo schermo e cliccare, hanno giocato la partita guidata senza manuale. La prima, su PC, si è bloccata al round 6. Dopo le correzioni la seconda, su telefono, ha finito e vinto 21 a 2 al round 8, in 139 click.

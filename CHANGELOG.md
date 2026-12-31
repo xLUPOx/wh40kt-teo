@@ -1,5 +1,15 @@
 # Novità
 
+## 0.4.0, 1 gennaio 2027: bellezza (giro 4)
+- **Le quindici mappe sono ridipinte da capo.** Ogni scenario è un quadro solo, tagliato in tessere: strade, canali e fratture passano da una tessera all'altra. Il luogo è quello del tuo scenario book: la via dei pellegrini fra i due reliquiari, la stazione nella neve, il solco del lander nella cenere, la colonna nella gola di zolfo, la frattura nella piazza delle nove campane.
+- **Più Copertura, più rovine:** 0 campo aperto, 1 muretti, sacchi e carcasse, 2 case sfondate, 3 fortezze. Colline e tessere chiuse si riconoscono da lontano.
+- **Dadi veri:** solidi neri a dieci facce che rotolano, rimbalzano e si fermano sul numero uscito. Anche il Fate Die.
+- **Effetti sulla mappa:** colpi, granate, fiamme, fendenti, fumo, polvere. Cambiano con l'azione, e ogni fazione spara a modo suo.
+- **La casa ha una copertina** dipinta, con le pedine delle due fazioni scelte.
+- **Il tavolo:** il mazzo è un mazzo, con il suo spessore e il colore della fazione; quando nessuna carta è scelta resta segnato il suo posto.
+- **Suoni nuovi** per raffiche, granate, fiamme e spade.
+- **Corretto:** la seconda Charge del WAAAGH! non si poteva giocare, perché la pagina aspettava un click su una casella che non c'era.
+
 ## 0.3.0, 31 dicembre 2026: fluidità e chiarezza (giro 3)
 Due persone finte che non conoscevano le regole hanno provato il gioco solo guardando lo schermo, una dal PC e una dal telefono. Quasi tutto quello che segue viene da lì.
 - **Partita guidata:** un bottone in cima alla casa. Si gioca subito contro un bot che sbaglia spesso, con mani d'inizio scelte, e un aiuto spiega ogni cosa la prima volta che serve, a cominciare da come si vince.

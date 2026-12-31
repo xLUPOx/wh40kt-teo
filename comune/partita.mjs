@@ -1,7 +1,7 @@
 // Una partita: i posti, i passi, quello che ognuno puo' vedere, l'annulla, il bot, il salvataggio. Lo stesso file nel programma (Node) e nel browser.
 // Le regole le decide il motore. Qui si decide solo che cosa esce, a chi e quando: la mano nemica mai, il risultato di un lancio solo dopo il click.
 import { CAMPI, NC } from './motore.mjs';
-export const VERSIONE = '0.3.0';
+export const VERSIONE = '0.4.0';
 export const C = Object.fromEntries(CAMPI.map((c, i) => [c, i]));
 export const FASE = { PREPARA: 0, OFFERTA: 1, TURNO: 2, FINITA: 3 };
 // numeri delle azioni, nell'ordine del motore
