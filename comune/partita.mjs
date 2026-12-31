@@ -1,0 +1,102 @@
+// Una partita: i posti, i passi, quello che ognuno puo' vedere, l'annulla, il bot, il salvataggio. Lo stesso file nel programma (Node) e nel browser.
+// Le regole le decide il motore. Qui si decide solo che cosa esce, a chi e quando: la mano nemica mai, il risultato di un lancio solo dopo il click.
+import { CAMPI, NC } from './motore.mjs';
+export const VERSIONE = '0.1.0';
+export const C = Object.fromEntries(CAMPI.map((c, i) => [c, i]));
+export const FASE = { PREPARA: 0, OFFERTA: 1, TURNO: 2, FINITA: 3 };
+// numeri delle azioni, nell'ordine del motore
+export const K = Object.fromEntries('MOVE STALK SCOUT TELEPORT JUMP LEAD GUIDE CUT ATTACK MELEE CHARGE BREACH PUSHA PULL PUSHC FLAME PIERCE DEMO GRENADE BOMB SUPPRESS AREAS TILES ASSAULT REPO BACKSTEP BOLSTER SUPPORT COMMAND INSPIRE FORCE READY CONTROL CONCEAL RECON PRECON OATH SMOKE OVERWATCH MINE PORTAL DESPOIL JUICE WAAAGH TORMENT PLUS2PAIN MARKL PACT HUNKER READYSELF SKIP PLUS1 REBIRTH FORESEE PUTBACK SPAWN MUSTER GMOVE ORDER RELAY TRENCH EXPLORE SURGE SHADOW'.split(' ').map((k, i) => [k, i]));
+export const tipoReclute = o => o[C.k] === K.SPAWN ? (o[C.x2] ? K.BOLSTER : K.SUPPORT) : o[C.k] === K.MUSTER ? (o[C.ct] === 1 ? K.SUPPORT : K.BOLSTER) : o[C.k];
+export const quanteReclute = o => { const k = tipoReclute(o); return k === K.BOLSTER || k === K.SUPPORT || k === K.REBIRTH ? (o[C.k] === K.SPAWN ? 1 : o[C.x]) : 0; };
+const bit = n => { let c = 0; for (n >>>= 0; n; n &= n - 1) c++; return c; };
+const copia = x => x === undefined ? undefined : JSON.parse(JSON.stringify(x));
+const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s); };
+const da64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const somma = v => v.reduce((a, b) => a + b, 0);
+// fatti dopo i quali non si torna indietro: si e' visto qualcosa di nuovo
+const NUOVO = new Set(['dadi', 'pesca', 'mescola', 'fate', 'offerte', 'round', 'fineturno', 'fine']);
+// differenze fra due stati, per salvare ogni passo in poco spazio e rivederlo senza motore
+export function diff(a, b) { if (a === b) return undefined; if (typeof a !== 'object' || typeof b !== 'object' || !a || !b || Array.isArray(a) !== Array.isArray(b) || (Array.isArray(a) && a.length !== b.length)) return JSON.stringify(a) === JSON.stringify(b) ? undefined : { '=': b }; let r; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { const d = k in b ? diff(a[k], b[k]) : { '-': 1 }; if (d !== undefined) (r ||= {})[k] = d; } return r; }
+export function applica(a, d) { if (d === undefined || d === null) return a; if ('=' in d) return d['=']; const r = Array.isArray(a) ? a.slice() : { ...a }; for (const k of Object.keys(d)) { if (d[k] && d[k]['-']) delete r[k]; else r[k] = applica(r[k], d[k]); } return r; }
+
+export class Partita {
+  constructor(M) { this.M = M; this.suAggiorna = () => {}; }
+  // conf: {id, n (numero nel libro), sc (numero nel motore), fazioni [2], posti [{tipo:'umano'|'bot', nome, liv}], regole, obiettivo, seme [2]}
+  static crea(M, conf, dati) { const p = new Partita(M); p.dati = dati; Object.assign(p, { conf: { ...conf, versione: VERSIONE }, creata: Date.now(), blob: null, st: null, fase: 'prep', prep: [null, null], registro: [], attesa: null, offerte: [null, null], conferma: [false, false], fate: [false, false], resto: null, pila: [], modulo: null, chiusa: null, livelli: conf.posti.map(x => x.liv ?? 1) }); p.preparaTutti(); return p; }
+  umano(i) { return this.conf.posti[i].tipo === 'umano'; }
+
+  // ---- preparazione: le varianti del mazzo iniziale e l'ingresso di chi puo' scegliere
+  preparaUno(i, risposte) { const { sc, fazioni, seme } = this.conf, um = [0, 0], v = [], dom = []; um[i] = 1; for (let g = 0; g < 80; g++) { const r = this.M.nuova(sc, fazioni, seme, um, v); if (r.codice === 1) { const d = r.dom, q = risposte[v.length]; const x = d.op.includes(q) ? q : d.df; dom.push({ tipo: d.tipo, op: d.op, df: d.df, a: d.a, b: d.b, v: x }); v.push(x); continue; } if (r.codice) throw new Error(r.errore); const L = r.st.lati[i]; return { risposte: v, dom, pronto: false, mazzo: L.mazzo.map((n, k) => n + L.mano[k]), dove: L.u.map(u => u ? u[0] : -1) }; } throw new Error('preparazione senza fine'); }
+  preparaTutti() { for (let i = 0; i < 2; i++) { this.prep[i] = this.umano(i) ? this.preparaUno(i, []) : { risposte: [], dom: [], pronto: true }; if (!this.prep[i].dom.length) this.prep[i].pronto = true; } if (this.prep[0].pronto && this.prep[1].pronto) this.comincia(); }
+  comincia() { const { sc, fazioni, seme, posti } = this.conf, r = this.M.nuova(sc, fazioni, seme, posti.map(p => p.tipo === 'umano' ? 1 : 0), [...this.prep[0].risposte, ...this.prep[1].risposte]); if (r.codice) throw new Error('la partita non parte: ' + JSON.stringify(r.dom || r.errore)); this.iniziata = Date.now(); this.accetta(r, null, 'inizio'); }
+
+  // ---- il motore ha finito un comando: fatti nuovi e stato nuovo
+  accetta(r, chi, che, gia = 0) {
+    this.blob = this.M.byte(); const prima = this.st; let ev = r.ev.slice(gia); const st = r.st; this.st = st; this.attesa = null;
+    // la mano obbligata non si dice all'altro finche' non si scopre: vedi vistaEv
+    const f = ev.findIndex(e => e[0] === 'fate'); if (f >= 0) { const da = [false, false]; for (let i = 0; i < 2; i++) da[i] = this.umano(i); if (da[0] || da[1]) { this.fase = 'fate'; this.fate = da; const inizio = che === 'inizio'; const testa = ev.slice(0, f), dadi = ev.filter(e => e[0] === 'fate'), coda = ev.slice(f).filter(e => e[0] !== 'fate'); this.resto = { dadi, coda, st }; const v = copia(inizio ? st : prima); if (inizio) { v.round = 0; for (const L of v.lati) { L.mazzo = L.mazzo.map((n, k) => n + L.mano[k]); L.mano = L.mano.map(() => 0); } } else { const o = testa.find(e => e[0] === 'offerte'), w = testa.find(e => e[0] === 'iniziativa'); for (let i = 0; i < 2; i++) { const L = v.lati[i]; if (o[1 + i] >= 0) { L.mano[o[1 + i]]--; L.offerta = o[1 + i]; } L.dado = -1; L.oath = -1; L.oathb = 0; } v.init = w[1]; } for (const L of v.lati) L.dado = -1; this.stVista = v; this.scrivi(testa, chi, che, v); for (let i = 0; i < 2; i++) if (!da[i]) this.tiraFate(i, true); return; } }
+    this.fase = st.fase === FASE.OFFERTA ? 'offerta' : st.fase === FASE.TURNO ? 'turno' : 'finita'; this.stVista = st; if (this.fase === 'offerta') this.nuovaOfferta(); if (this.fase === 'finita') { this.finita = Date.now(); this.pila = []; } if (ev.some(e => NUOVO.has(e[0]))) this.pila = []; this.scrivi(ev, chi, che, st);
+  }
+  nuovaOfferta() { this.offerte = [null, null]; this.conferma = [false, false]; this.pila = []; const st = this.st; for (let i = 0; i < 2; i++) { if (somma(st.lati[i].mano) === 0) this.offerte[i] = -1, this.conferma[i] = true; else if (st.offerto[i]) this.offerte[i] = -2; } }      // -2: e' obbligata, la carta la sa il motore; chi gioca deve solo confermare
+  scrivi(ev, chi, che, st, altro = {}) { const u = this.registro.length ? this.ultimo : null, d = u ? diff(u, st) : { '=': st }; this.ultimo = copia(st); const riga = { n: this.registro.length, t: Date.now() - this.creata, chi, che, ev, d, ...altro }; this.registro.push(riga); this.suAggiorna(riga); return riga; }
+
+  // ---- comandi. Rendono null se va bene, altrimenti la frase da mostrare
+  comando(i, m) {
+    const f = this['cmd_' + m.t]; if (!f || !(i === 0 || i === 1)) return 'Comando sconosciuto.'; if (this.chiusa && m.t !== 'modulo') return 'La partita è chiusa.'; return f.call(this, i, m) || null; }
+  cmd_prep(i, m) { if (this.fase !== 'prep' || this.prep[i].pronto) return 'La preparazione è già finita.'; if (!Array.isArray(m.risposte)) return 'Scelta non valida.'; this.prep[i] = this.preparaUno(i, m.risposte.slice(0, 80).map(Number)); if (m.ok) { this.prep[i].pronto = true; if (this.prep[0].pronto && this.prep[1].pronto) { this.comincia(); return; } } this.suAggiorna(null); }
+  cmd_fate(i) { if (this.fase !== 'fate' || !this.fate[i]) return 'Non c’è un Fate Die da lanciare.'; this.tiraFate(i); }
+  tiraFate(i, bot) { const e = this.resto.dadi.find(e => e[1] === i); this.fate[i] = false; const v = copia(this.stVista); v.lati[i].dado = e[2]; this.stVista = v; this.scrivi([e], bot ? null : i, 'fate', v); if (!this.fate[0] && !this.fate[1]) { const { coda, st } = this.resto; this.resto = null; this.st = st; this.fase = st.fase === FASE.OFFERTA ? 'offerta' : st.fase === FASE.TURNO ? 'turno' : 'finita'; this.stVista = st; if (this.fase === 'offerta') this.nuovaOfferta(); if (this.fase === 'finita') this.finita = Date.now(); this.scrivi(coda, null, 'dopo', st); } }
+  cmd_offerta(i, m) { if (this.fase !== 'offerta') return 'Adesso non si offre.'; if (this.conferma[0] && this.conferma[1]) return 'Le offerte sono già scoperte.'; const st = this.st; if (this.offerte[i] === -1) return 'Non hai carte da offrire.'; if (m.carta === null) { if (this.offerte[i] === -2) return; this.offerte[i] = null; this.conferma[i] = false; this.suAggiorna(null); return; } if (this.offerte[i] !== -2) { if (!Number.isInteger(m.carta) || !st.lati[i].mano[m.carta]) return 'Questa carta non è nella tua mano.'; this.offerte[i] = m.carta; } this.conferma[i] = true; if (this.conferma[0] && this.conferma[1]) this.scopri(); else this.suAggiorna(null); }
+  scopri() { let r = null; this.M.metti(this.blob); const tutti = [0, 1].filter(i => this.offerte[i] >= 0); if (!tutti.length) r = this.M.scopri(); for (const i of tutti) { r = this.M.offerta(i, this.offerte[i]); if (r.codice) throw new Error('offerta: ' + r.errore); this.blob = this.M.byte(); } this.accetta(r, null, 'offerte'); }
+
+  opzioni(i) { if (this.fase !== 'turno' || this.st.att !== i || this.attesa || !this.umano(i)) return null; if (this.opz?.n === this.registro.length) return this.opz.v; this.M.metti(this.blob); this.opz = { n: this.registro.length, v: this.M.opzioni(i) }; return this.opz.v; }
+  reclutabili(i, o) { const kr = tipoReclute(o); this.M.metti(this.blob); return this.M.reclutabili(i, kr, o[C.sq]); }
+  cmd_azione(i, m) {
+    if (this.fase !== 'turno' || this.st.att !== i) return 'Non è il tuo turno.'; if (this.attesa) return 'Prima rispondi alla domanda.'; const ops = this.opzioni(i); const q = ops[m.op]; if (!q) return 'Questa mossa non si può più fare.'; const o = q[0].slice();
+    // a chi tocca con Lead e Ready: solo un sottoinsieme di quello che il motore ha proposto
+    if (Number.isInteger(m.mask)) { if ((m.mask & ~o[C.mask]) !== 0) return 'Queste unità non possono.'; if (o[C.k] === K.READY && (!m.mask || bit(m.mask) > Math.max(1, o[C.x]))) return 'Scegli fino a ' + o[C.x] + ' unità.'; if (o[C.k] !== K.READY && o[C.x2] >= 0 && (o[C.k] === K.LEAD) && bit(m.mask) > o[C.x2]) return 'Ne possono venire al massimo ' + o[C.x2] + '.'; o[C.mask] = m.mask; }
+    let rec = []; const nr = quanteReclute(o); if (nr) { const L = this.reclutabili(i, o), max = Object.fromEntries(L); rec = (m.rec || []).map(Number); if (rec.length > nr) return 'Puoi prenderne al massimo ' + nr + '.'; const c = {}; for (const k of rec) { c[k] = (c[k] || 0) + 1; if (!(c[k] <= (max[k] || 0))) return 'Questa carta non è nella riserva.'; } if (!rec.length && L.length) return 'Scegli almeno una carta.'; if (rec.length && this.capoTruppe(i, o, rec)) return 'O fino a quattro carte Troop, o una carta Leader.'; }
+    this.pila.push({ blob: this.blob, st: this.st, n: this.registro.length }); this.esegui({ chi: i, tipo: 'azione', campi: o, rec }, []);
+  }
+  capoTruppe(i, o, rec) { const f = this.dati?.fazioni[this.conf.fazioni[i]]; if (!f?.due || o[C.k] !== K.BOLSTER || o[C.sq] & 7) return false; const capi = rec.filter(k => f.carte[k].dk).length; return capi > 1 || (capi && rec.length > 1); }
+  cmd_fine(i) { if (this.fase !== 'turno' || this.st.att !== i) return 'Non è il tuo turno.'; if (this.attesa) return 'Prima rispondi alla domanda.'; if (this.st.lati[i].sospesi.length) return 'Prima finisci l’azione, o rinuncia.'; this.pila = []; this.esegui({ chi: i, tipo: 'fine' }, []); }
+  // un comando si rifa' da capo con le risposte raccolte; escono solo i fatti nuovi
+  esegui(cmd, risp, gia = null) {
+    this.M.metti(this.blob); const r = cmd.tipo === 'azione' ? this.M.azione(cmd.chi, cmd.campi, cmd.rec, risp) : this.M.fineTurno(cmd.chi, risp); if (r.codice === 2) { this.attesa = null; this.pila.pop(); throw new Error('il motore rifiuta: ' + r.errore); }
+    const primo = gia === null, ev = r.ev.slice(primo ? 0 : gia); if (primo && cmd.tipo === 'azione') ev.unshift(['gioca', cmd.chi, ...cmd.campi]);
+    if (r.codice === 0) { const n = primo ? 0 : gia; if (primo && cmd.tipo === 'azione') r.ev.unshift(ev[0]); this.accetta(r, cmd.chi, primo ? cmd.tipo : 'segue', primo ? 0 : n); return; }
+    if (ev.some(e => NUOVO.has(e[0]))) this.pila = []; const d = r.dom; this.attesa = { cmd, risp, n: r.ev.length, dom: d }; this.stVista = r.st; this.scrivi(ev, cmd.chi, primo ? cmd.tipo : 'segue', r.st);
+    // un click lancia tutti i dadi dello stesso attacco
+    if (d.tipo === 'dadi' && this.tirati && d.z > 0 && d.cosa === 'attacco' && this.tirati === JSON.stringify(d.att)) this.esegui(cmd, [...risp, 1], r.ev.length);
+  }
+  cmd_tira(i) { const a = this.attesa; if (!a || a.dom.tipo !== 'dadi' || a.dom.chi !== i) return 'Non ci sono dadi da lanciare.'; this.tirati = JSON.stringify(a.dom.att); const v = this.pila; this.esegui(a.cmd, [...a.risp, 1], a.n); this.tirati = null; void v; }
+  cmd_risposta(i, m) { const a = this.attesa; if (!a || a.dom.tipo === 'dadi' || a.dom.chi !== i) return 'Non c’è una scelta da fare.'; if (!a.dom.op.includes(m.v)) return 'Questa scelta non è possibile.'; if (i !== a.cmd.chi) this.pila = []; this.esegui(a.cmd, [...a.risp, m.v], a.n); }
+  puoAnnullare(i) { return (this.fase === 'turno' && this.st.att === i && this.pila.length > 0 && !(this.attesa && this.attesa.dom.chi !== i)); }
+  cmd_annulla(i) { if (!this.puoAnnullare(i)) return 'Non si può annullare: dopo i dadi, una pescata o una scelta dell’avversario non si torna indietro.'; const p = this.pila.pop(); this.attesa = null; this.blob = p.blob; this.st = p.st; this.stVista = p.st; this.scrivi([['annullata', i]], i, 'annulla', p.st, { a: p.n }); }
+
+  // ---- il bot. Un passo alla volta: chi chiama decide ogni quanto
+  toccaAlBot() { if (this.chiusa) return -1; if (this.fase === 'offerta') { for (let i = 0; i < 2; i++) if (!this.umano(i) && !this.conferma[i]) return i; } if (this.fase === 'turno' && !this.attesa && !this.umano(this.st.att)) return this.st.att; return -1; }
+  passoBot() { const i = this.toccaAlBot(); if (i < 0) return false; const liv = this.livelli[i]; this.M.metti(this.blob);
+    if (this.fase === 'offerta') { const k = this.offerte[i] === -2 ? -2 : this.M.botOfferta(i, liv); this.blob = this.M.byte(); this.offerte[i] = k === -1 ? -1 : k; this.conferma[i] = true; if (this.conferma[0] && this.conferma[1]) this.scopri(); else this.suAggiorna(null); return true; }
+    const m = this.M.botMossa(i, liv); this.blob = this.M.byte(); if (m) this.esegui({ chi: i, tipo: 'azione', campi: m.campi, rec: m.reclute.filter(k => k >= 0) }, []); else this.esegui({ chi: i, tipo: 'fine' }, []); return true; }
+
+  // ---- quello che si puo' vedere. chi: 0, 1, oppure 's' per chi guarda
+  vistaSt(st, chi) { if (!st || chi === 's' || this.fase === 'finita') return st; const v = { ...st, lati: st.lati.slice() }, j = 1 - chi, L = { ...st.lati[j] }; const due = this.dati?.fazioni[L.f]?.due, dk = this.dati?.fazioni[L.f]?.carte; L.manoN = somma(L.mano); L.mazzoN = somma(L.mazzo); if (due && dk) L.manoD = [0, 1].map(d => L.mano.reduce((a, n, k) => a + (dk[k].dk === d ? n : 0), 0)); L.coperte = L.mazzo.map((n, k) => n + L.mano[k]); L.mazzo = null; L.mano = null; L.cima = -1; v.lati[j] = L; return v; }
+  vistaEv(ev, chi) { if (chi === 's' || this.fase === 'finita') return ev; const o = []; for (const e of ev) { if (e[0] === 'obbligo' && e[1] !== chi) continue; if (e[0] === 'pesca' && e[1] !== chi && e[2] >= 0) { o.push(['pesca', e[1], -1, e[3]]); continue; } if (e[0] === 'gioca' && e[1] !== chi && e[2 + C.k] === K.PUTBACK) { const x = e.slice(); x[2 + C.x] = -1; o.push(x); continue; } o.push(e); } return o; }
+  vista(chi) {
+    const v = { n: this.registro.length, fase: this.fase, st: this.vistaSt(this.stVista, chi), dom: null, ops: null, annulla: false, fate: this.fate.slice(), offerte: { fatta: this.conferma.slice(), mia: null } }; if (this.fase === 'prep') v.prep = this.prep.map((p, i) => i === chi || chi === 's' ? p : { pronto: p.pronto });
+    if (this.fase === 'offerta') { if (chi === 's') v.offerte.tutte = this.offerte.slice(); else v.offerte.mia = this.offerte[chi]; if (chi !== 's' && this.offerte[chi] === -2) { const f = this.dati?.fazioni[this.conf.fazioni[chi]]; v.offerte.obbligo = f ? f.lm : -1; } }
+    if (this.attesa) { const d = this.attesa.dom; v.dom = d.tipo === 'dadi' || d.chi === chi || chi === 's' || this.fase === 'finita' ? d : { tipo: d.tipo, chi: d.chi, a: d.tipo === 'carta' ? d.a : undefined, altrui: true }; }
+    if (chi !== 's') { v.ops = this.opzioni(chi); v.annulla = this.puoAnnullare(chi); if (v.ops) { const r = {}; for (const [o] of v.ops) if (quanteReclute(o)) { const c = tipoReclute(o) + ':' + o[C.sq]; if (!r[c]) r[c] = this.reclutabili(chi, o); } v.rec = r; } } if (this.modulo) v.modulo = this.modulo; if (this.chiusa) v.chiusa = this.chiusa; return v;
+  }
+  // i passi gia' fatti, come li puo' vedere chi si collega adesso
+  storia(chi) { return this.registro.map(r => ({ n: r.n, t: r.t, chi: r.chi, che: r.che, a: r.a, ev: this.vistaEv(r.ev, chi) })); }
+
+  // ---- salvataggio
+  testa() { const s = { v: 1, conf: this.conf, creata: this.creata, iniziata: this.iniziata, finita: this.finita, fase: this.fase, prep: this.prep, st: this.st, stVista: this.stVista, offerte: this.offerte, conferma: this.conferma, fate: this.fate, resto: this.resto, attesa: this.attesa, modulo: this.modulo, chiusa: this.chiusa, livelli: this.livelli, nreg: this.registro.length }; s.blob = this.blob ? b64(this.blob) : null; s.pila = this.pila.map(p => ({ blob: b64(p.blob), st: p.st, n: p.n })); return s; }
+  static riprendi(M, s, registro) { const p = new Partita(M); Object.assign(p, s, { blob: s.blob ? da64(s.blob) : null, pila: s.pila.map(q => ({ ...q, blob: da64(q.blob) })), registro: registro.slice(0, s.nreg) }); let st; for (const r of p.registro) st = applica(st, r.d); p.ultimo = st; return p; }
+  // il file della partita: solo quando e' finita, perche' contiene le mani
+  archivio() { if (this.fase !== 'finita' && !this.chiusa) return null; return { gioco: 'Undaunted 40K online', formato: 1, versione: this.conf.versione, conf: this.conf, preparazione: this.prep.map(p => p.risposte), creata: this.creata, iniziata: this.iniziata, finita: this.finita, vince: this.st.vince, motivo: this.st.motivo, chiusa: this.chiusa, modulo: this.modulo, passi: this.registro }; }
+  cmd_modulo(i, m) { this.modulo ||= {}; this.modulo[i] = { ...(m.dati || {}), quando: Date.now() }; this.suAggiorna(null); }
+}
+export { diff as differenze, bit, somma, b64, da64, NC };
