@@ -21,6 +21,7 @@ export function applica(a, d) { if (d === undefined || d === null) return a; if 
 
 // quello che resta di un modulo: le prime voci le scrive il gioco, le altre la persona
 export const CAMPI_MODULO = ['nome', 'giocatori', 'data', 'versione', 'durata', 'round', 'regole', 'obiettivo', 'osservazioni', 'strategia', 'piaciuto', 'migliorare'];
+const dado = (a, b) => { let t = Math.imul(a ^ Math.imul(b + 1, 0x9E3779B1), 0x85EBCA6B); t ^= t >>> 13; t = Math.imul(t, 0xC2B2AE35); return ((t ^ t >>> 16) >>> 0) / 4294967296; };
 export class Partita {
   constructor(M) { this.M = M; this.suAggiorna = () => {}; }
   // conf: {id, n (numero nel libro), sc (numero nel motore), fazioni [2], posti [{tipo:'umano'|'bot', nome, liv}], regole, obiettivo, seme [2]}
@@ -79,7 +80,11 @@ export class Partita {
   toccaAlBot() { if (this.chiusa) return -1; if (this.fase === 'offerta') { for (let i = 0; i < 2; i++) if (!this.umano(i) && !this.conferma[i]) return i; } if (this.fase === 'turno' && !this.attesa && !this.umano(this.st.att)) return this.st.att; return -1; }
   passoBot() { const i = this.toccaAlBot(); if (i < 0) return false; const liv = this.livelli[i]; this.M.metti(this.blob);
     if (this.fase === 'offerta') { const k = this.offerte[i] === -2 ? -2 : this.M.botOfferta(i, liv); this.blob = this.M.byte(); this.offerte[i] = k === -1 ? -1 : k; this.conferma[i] = true; if (this.conferma[0] && this.conferma[1]) this.scopri(); else this.suAggiorna(null); return true; }
-    const m = this.M.botMossa(i, liv); this.blob = this.M.byte(); if (m) this.esegui({ chi: i, tipo: 'azione', campi: m.campi, rec: m.reclute.filter(k => k >= 0) }, []); else this.esegui({ chi: i, tipo: 'fine' }, []); return true; }
+    if (this.sbaglia(i)) return true; const m = this.M.botMossa(i, liv); this.blob = this.M.byte(); if (m) this.esegui({ chi: i, tipo: 'azione', campi: m.campi, rec: m.reclute.filter(k => k >= 0) }, []); else this.esegui({ chi: i, tipo: 'fine' }, []); return true; }
+
+  // un bot per chi impara: ogni tanto (posti[i].sbaglia, da 0 a 1) gioca una carta a caso fra le mosse lecite. Il caso viene dal seme e dal passo: la stessa partita si puo' rifare
+  sbaglia(i) { const q = this.conf.posti[i].sbaglia || 0, n = this.registro.length * 7, d = z => dado(this.conf.seme[0] ^ this.conf.seme[1], n + z), uno = (v, z) => v[Math.floor(d(z) * v.length)]; if (!q || this.st.lati[i].sospesi.length || d(0) >= q) return false;
+    let v = this.M.opzioni(i).map(o => o[0]).filter(o => ![K.HUNKER, K.SKIP, K.READYSELF, K.PUTBACK].includes(o[C.k]) && !quanteReclute(o)); for (const c of ['card', 'k']) { const s = [...new Set(v.map(o => o[C[c]]))]; if (!s.length) return false; const x = uno(s, C[c] + 1); v = v.filter(o => o[C[c]] === x); } this.esegui({ chi: i, tipo: 'azione', campi: uno(v, 5), rec: [] }, []); return true; }
 
   // che cosa giocherebbe il bot al posto di una persona, con quello che vede lei. Il motore lavora su una copia: la partita non cambia
   consiglio(i, liv = 1) {
