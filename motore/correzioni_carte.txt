@@ -1,0 +1,6 @@
+# Dove i dati del simulatore non dicono quello che c'e' scritto sulla carta: online vale la carta. Stesso formato di mazzi_approvati.txt
+TAU Fireblade A | a1=GUIDE,2,0,9,1; u0=WARP,1,GUIDE,3,0,9,1
+TAU Fireblade B | a1=GUIDE,2,0,9,2; u0=WARP,1,GUIDE,3,0,9,2
+ORK Big Boss (Command) | u-; u0=WRATH,2,WAAAGH,2
+TYR Termagants (Group Move) | a3-
+TYR Hormagaunts (Group Move) | a3-

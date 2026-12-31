@@ -1,0 +1,6861 @@
+[
+ {
+  "n": 1,
+  "nome": "First blood",
+  "tipo": "Deathmatch",
+  "luogo": "Sump level 9, Hive Vexillus",
+  "etichette": [
+   "16 tiles",
+   "Random initiative",
+   "Long game",
+   "Mirrored map"
+  ],
+  "durata": "Long game",
+  "storia": "Two patrols meet in the flooded service tunnels under the manufactorum. Nobody was sent here to hold anything: the level belongs to whoever is still standing when the other side breaks.",
+  "obiettivi": [
+   {
+    "chi": "Player 1",
+    "iniziativa": false,
+    "testo": "Win by a <b>Full Rout</b> of the enemy."
+   },
+   {
+    "chi": "Player 2",
+    "iniziativa": false,
+    "testo": "Win by a <b>Full Rout</b> of the enemy."
+   }
+  ],
+  "tessere": [
+   {
+    "nome": "A1",
+    "riga": 3,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "ALL"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 1,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 1,
+      "v": "SA",
+      "tipo": "ksc"
+     },
+     {
+      "lato": 1,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "A2",
+    "riga": 5,
+    "col": 1,
+    "classi": [
+     "c2",
+     "s1"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B1",
+    "riga": 2,
+    "col": 2,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B2",
+    "riga": 4,
+    "col": 2,
+    "classi": [
+     "c0",
+     "s1"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B3",
+    "riga": 6,
+    "col": 2,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C1",
+    "riga": 1,
+    "col": 3,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C2",
+    "riga": 3,
+    "col": 3,
+    "classi": [
+     "c3"
+    ],
+    "cop": 3,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C3",
+    "riga": 5,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D1",
+    "riga": 2,
+    "col": 4,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D2",
+    "riga": 4,
+    "col": 4,
+    "classi": [
+     "c3"
+    ],
+    "cop": 3,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D3",
+    "riga": 6,
+    "col": 4,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E1",
+    "riga": 1,
+    "col": 5,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E2",
+    "riga": 3,
+    "col": 5,
+    "classi": [
+     "c0",
+     "s2"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E3",
+    "riga": 5,
+    "col": 5,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F1",
+    "riga": 2,
+    "col": 6,
+    "classi": [
+     "c2",
+     "s2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F2",
+    "riga": 4,
+    "col": 6,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 2,
+      "v": "ALL"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 2,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 2,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 2,
+      "v": "SA",
+      "tipo": "ksc"
+     },
+     {
+      "lato": 2,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   }
+  ],
+  "partenze": [
+   {
+    "mazzo": "Baseline + Line",
+    "pedine": [
+     [
+      "A1",
+      [
+       "A",
+       "B",
+       "SA",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Every unit enters at A1"
+   },
+   {
+    "mazzo": "Baseline + Line",
+    "pedine": [
+     [
+      "F2",
+      [
+       "A",
+       "B",
+       "SA",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Every unit enters at F2"
+   }
+  ],
+  "speciali": [],
+  "origine": "The size and the bluntness of the first scenario of Undaunted: Normandy, on a map that looks the same from either side."
+ },
+ {
+  "n": 2,
+  "nome": "The shrine road",
+  "tipo": "Capture the flag",
+  "luogo": "Processional way of Saint Orlan, Thassal IX",
+  "etichette": [
+   "22 tiles",
+   "Random initiative",
+   "Medium game",
+   "Mirrored map"
+  ],
+  "durata": "Medium game",
+  "storia": "The pilgrim road runs between two reliquary shrines, and the crowds follow whoever holds them. Each force has one shrine at its back and the other in sight.",
+  "obiettivi": [
+   {
+    "chi": "Player 1",
+    "iniziativa": false,
+    "testo": "Control tiles worth <b>7 objective points</b>, or win by a <b>Full Rout</b> of the enemy."
+   },
+   {
+    "chi": "Player 2",
+    "iniziativa": false,
+    "testo": "Control tiles worth <b>7 objective points</b>, or win by a <b>Full Rout</b> of the enemy."
+   }
+  ],
+  "tessere": [
+   {
+    "nome": "A1",
+    "riga": 3,
+    "col": 1,
+    "classi": [
+     "c2",
+     "s1"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "A2",
+    "riga": 5,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "ALL"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 1,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 1,
+      "v": "SA",
+      "tipo": "ksc"
+     },
+     {
+      "lato": 1,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "A3",
+    "riga": 7,
+    "col": 1,
+    "classi": [
+     "c2",
+     "s1"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B1",
+    "riga": 2,
+    "col": 2,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B2",
+    "riga": 4,
+    "col": 2,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B3",
+    "riga": 6,
+    "col": 2,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B4",
+    "riga": 8,
+    "col": 2,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C1",
+    "riga": 1,
+    "col": 3,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [
+     {
+      "v": "2",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C2",
+    "riga": 3,
+    "col": 3,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C3",
+    "riga": 5,
+    "col": 3,
+    "classi": [
+     "c3"
+    ],
+    "cop": 3,
+    "ob": [
+     {
+      "v": "3",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C4",
+    "riga": 7,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D1",
+    "riga": 2,
+    "col": 4,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D2",
+    "riga": 4,
+    "col": 4,
+    "classi": [
+     "c3"
+    ],
+    "cop": 3,
+    "ob": [
+     {
+      "v": "3",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D3",
+    "riga": 6,
+    "col": 4,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D4",
+    "riga": 8,
+    "col": 4,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [
+     {
+      "v": "2",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E1",
+    "riga": 1,
+    "col": 5,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E2",
+    "riga": 3,
+    "col": 5,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E3",
+    "riga": 5,
+    "col": 5,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E4",
+    "riga": 7,
+    "col": 5,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F1",
+    "riga": 2,
+    "col": 6,
+    "classi": [
+     "c2",
+     "s2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F2",
+    "riga": 4,
+    "col": 6,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 2,
+      "v": "ALL"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 2,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 2,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 2,
+      "v": "SA",
+      "tipo": "ksc"
+     },
+     {
+      "lato": 2,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "F3",
+    "riga": 6,
+    "col": 6,
+    "classi": [
+     "c2",
+     "s2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   }
+  ],
+  "partenze": [
+   {
+    "mazzo": "Baseline",
+    "pedine": [
+     [
+      "A2",
+      [
+       "A",
+       "B",
+       "SA",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Every unit enters at A2"
+   },
+   {
+    "mazzo": "Baseline",
+    "pedine": [
+     [
+      "F2",
+      [
+       "A",
+       "B",
+       "SA",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Every unit enters at F2"
+   }
+  ],
+  "speciali": [],
+  "origine": "A mirrored map with a stronghold on each side, like the last scenario of Undaunted: Normandy."
+ },
+ {
+  "n": 3,
+  "nome": "The bastion",
+  "tipo": "Hold the position",
+  "luogo": "Bastion Gamma, the Marrek line",
+  "etichette": [
+   "22 tiles",
+   "Short game"
+  ],
+  "durata": "Short game",
+  "storia": "The relief column is hours away. The outpost and the strongpoints on the ridge stand empty, and the garrison runs to man them: every hour a position holds is an hour gained. The attackers are already coming out of the dead ground.",
+  "obiettivi": [
+   {
+    "chi": "Player 1, the attacker",
+    "iniziativa": true,
+    "testo": "Take control of <b>2 of the 3 objectives</b>, or win by a <b>Full Rout</b> of the defender."
+   },
+   {
+    "chi": "Player 2, the defender",
+    "iniziativa": false,
+    "testo": "Reach <b>15 points</b>. At the end of each round, score 1 point for each objective tile that you control and that has at least one of your units on it, not suppressed and not routed. A tile scores once, however many units stand on it. Or win by a <b>Full Rout</b> of the attacker."
+   }
+  ],
+  "tessere": [
+   {
+    "nome": "A1",
+    "riga": 2,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "A"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 1,
+      "v": "HW",
+      "tipo": "khw"
+     },
+     {
+      "lato": 1,
+      "v": "SA",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "A2",
+    "riga": 4,
+    "col": 1,
+    "classi": [
+     "c0",
+     "s1"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "A3",
+    "riga": 6,
+    "col": 1,
+    "classi": [
+     "c0",
+     "s1"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "A4",
+    "riga": 8,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "B"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "B",
+      "tipo": "kas"
+     }
+    ]
+   },
+   {
+    "nome": "B1",
+    "riga": 1,
+    "col": 2,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B2",
+    "riga": 3,
+    "col": 2,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B3",
+    "riga": 5,
+    "col": 2,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B4",
+    "riga": 7,
+    "col": 2,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "B5",
+    "riga": 9,
+    "col": 2,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C1",
+    "riga": 2,
+    "col": 3,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C2",
+    "riga": 4,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C3",
+    "riga": 6,
+    "col": 3,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C4",
+    "riga": 8,
+    "col": 3,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D1",
+    "riga": 1,
+    "col": 4,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D2",
+    "riga": 3,
+    "col": 4,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D3",
+    "riga": 5,
+    "col": 4,
+    "classi": [
+     "c2",
+     "s2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D4",
+    "riga": 7,
+    "col": 4,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D5",
+    "riga": 9,
+    "col": 4,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E1",
+    "riga": 2,
+    "col": 5,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E2",
+    "riga": 4,
+    "col": 5,
+    "classi": [
+     "c2",
+     "s2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 2,
+      "v": "ALL"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 2,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 2,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 2,
+      "v": "SA",
+      "tipo": "ksc"
+     },
+     {
+      "lato": 2,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "E3",
+    "riga": 6,
+    "col": 5,
+    "classi": [
+     "c2",
+     "s2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E4",
+    "riga": 8,
+    "col": 5,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   }
+  ],
+  "partenze": [
+   {
+    "mazzo": "Baseline + Line + Fire support",
+    "pedine": [
+     [
+      "A1",
+      [
+       "A",
+       "HW",
+       "SA"
+      ]
+     ],
+     [
+      "A4",
+      [
+       "B"
+      ]
+     ],
+     [
+      "B4",
+      [
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Squad A enters at A1<br>Squad B enters at A4"
+   },
+   {
+    "mazzo": "Baseline",
+    "pedine": [
+     [
+      "E2",
+      [
+       "A",
+       "B",
+       "SA",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Every unit enters at E2"
+   }
+  ],
+  "speciali": [
+   [
+    "Objectives",
+    "An objective that Player 1 takes cannot be taken back."
+   ],
+   [
+    "Score",
+    "Take your points in stars and keep them in front of you: <i class=\"stella\"></i> a small star is 1 point, <i class=\"stella grande\"></i> a large star is 6. At most 3 points a round."
+   ]
+  ],
+  "origine": "An attacker with two entry tiles against a defender with one, and three objectives worth 1 point, as in scenario 2 of Undaunted: Normandy; the score of the positions held is ours."
+ },
+ {
+  "n": 4,
+  "nome": "The astropathic relay",
+  "tipo": "The beacon",
+  "luogo": "Relay station Epsilon, Orrin’s Reach",
+  "etichette": [
+   "23 tiles",
+   "Short game"
+  ],
+  "durata": "Short game",
+  "storia": "The astropathic choir is still alive in its cradle, and each rite the keepers complete makes the signal stronger. The raiders close in from two sides: they only need to silence enough of the station.",
+  "obiettivi": [
+   {
+    "chi": "Player 1",
+    "iniziativa": false,
+    "testo": "Control tiles worth <b>8 objective points</b>, or win by a <b>Full Rout</b> of the enemy. While you control the beacon, at B3, each further Control action there adds a star <i class=\"stella\"></i> to its tile, worth 1 point."
+   },
+   {
+    "chi": "Player 2",
+    "iniziativa": true,
+    "testo": "Control tiles worth <b>4 objective points</b>, or win by a <b>Full Rout</b> of the enemy. If you take the beacon, you take its stars too."
+   }
+  ],
+  "tessere": [
+   {
+    "nome": "A1",
+    "riga": 2,
+    "col": 1,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "A2",
+    "riga": 4,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "ALL"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 1,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 1,
+      "v": "SA",
+      "tipo": "ksc"
+     },
+     {
+      "lato": 1,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "A3",
+    "riga": 6,
+    "col": 1,
+    "classi": [
+     "c0",
+     "s1"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "A4",
+    "riga": 8,
+    "col": 1,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B1",
+    "riga": 1,
+    "col": 2,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B2",
+    "riga": 3,
+    "col": 2,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B3",
+    "riga": 5,
+    "col": 2,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [
+     {
+      "tag": "svg",
+      "cl": [
+       "an"
+      ],
+      "aria": "beacon",
+      "v": ""
+     }
+    ],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B4",
+    "riga": 7,
+    "col": 2,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B5",
+    "riga": 9,
+    "col": 2,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C1",
+    "riga": 2,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C2",
+    "riga": 4,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C3",
+    "riga": 6,
+    "col": 3,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C4",
+    "riga": 8,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C5",
+    "riga": 10,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D1",
+    "riga": 1,
+    "col": 4,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D2",
+    "riga": 3,
+    "col": 4,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D3",
+    "riga": 5,
+    "col": 4,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [
+     {
+      "v": "2",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D4",
+    "riga": 7,
+    "col": 4,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D5",
+    "riga": 9,
+    "col": 4,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E1",
+    "riga": 2,
+    "col": 5,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 2,
+      "v": "A"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 2,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 2,
+      "v": "SA",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "E2",
+    "riga": 4,
+    "col": 5,
+    "classi": [
+     "c2",
+     "s2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E3",
+    "riga": 6,
+    "col": 5,
+    "classi": [
+     "c2",
+     "s2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E4",
+    "riga": 8,
+    "col": 5,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 2,
+      "v": "B"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 2,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 2,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   }
+  ],
+  "partenze": [
+   {
+    "mazzo": "Baseline",
+    "pedine": [
+     [
+      "A2",
+      [
+       "A",
+       "B",
+       "SA",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Every unit enters at A2"
+   },
+   {
+    "mazzo": "Baseline",
+    "pedine": [
+     [
+      "E1",
+      [
+       "A",
+       "SA"
+      ]
+     ],
+     [
+      "E4",
+      [
+       "B",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Squad A enters at E1<br>Squad B enters at E4"
+   }
+  ],
+  "speciali": [
+   [
+    "Beacon",
+    "Its stars stay on the tile: each is 1 point more than the number on the flag. Whoever controls the tile has them all."
+   ]
+  ],
+  "origine": "The radio of scenario 10 of Undaunted: Normandy, on a new map."
+ },
+ {
+  "n": 5,
+  "nome": "The fallen lander",
+  "tipo": "Salvage",
+  "luogo": "Ash wastes of Meridian Secundus",
+  "etichette": [
+   "22 tiles",
+   "Short game"
+  ],
+  "durata": "Short game",
+  "storia": "A lander went down in the ash with its sealed stasis caskets. One force saw it fall and already has scouts in the wreckage; the other is closer to where most of the caskets landed. A casket that is carried off is gone for good.",
+  "obiettivi": [
+   {
+    "chi": "Player 1",
+    "iniziativa": true,
+    "testo": "Secure <b>4 relics</b>."
+   },
+   {
+    "chi": "Player 2",
+    "iniziativa": false,
+    "testo": "Secure <b>4 relics</b>."
+   }
+  ],
+  "tessere": [
+   {
+    "nome": "A1",
+    "riga": 2,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "A"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "A",
+      "tipo": "kin"
+     }
+    ]
+   },
+   {
+    "nome": "A2",
+    "riga": 4,
+    "col": 1,
+    "classi": [
+     "c2",
+     "s1"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "A3",
+    "riga": 6,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "B"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "B",
+      "tipo": "kas"
+     }
+    ]
+   },
+   {
+    "nome": "A4",
+    "riga": 8,
+    "col": 1,
+    "classi": [
+     "c2",
+     "s1"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B1",
+    "riga": 1,
+    "col": 2,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [
+     {
+      "tag": "svg",
+      "cl": [
+       "rl"
+      ],
+      "aria": "relic",
+      "v": ""
+     }
+    ],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B2",
+    "riga": 3,
+    "col": 2,
+    "classi": [
+     "c0",
+     "s1"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "SA",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "B3",
+    "riga": 5,
+    "col": 2,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [
+     {
+      "tag": "svg",
+      "cl": [
+       "rl"
+      ],
+      "aria": "relic",
+      "v": ""
+     }
+    ],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B4",
+    "riga": 7,
+    "col": 2,
+    "classi": [
+     "c0",
+     "s1"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "C1",
+    "riga": 2,
+    "col": 3,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C2",
+    "riga": 4,
+    "col": 3,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [
+     {
+      "tag": "svg",
+      "cl": [
+       "rl"
+      ],
+      "aria": "relic",
+      "v": ""
+     }
+    ],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C3",
+    "riga": 6,
+    "col": 3,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C4",
+    "riga": 8,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C5",
+    "riga": 10,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [
+     {
+      "tag": "svg",
+      "cl": [
+       "rl"
+      ],
+      "aria": "relic",
+      "v": ""
+     }
+    ],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C6",
+    "riga": 12,
+    "col": 3,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [
+     {
+      "tag": "svg",
+      "cl": [
+       "rl"
+      ],
+      "aria": "relic",
+      "v": ""
+     }
+    ],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D1",
+    "riga": 1,
+    "col": 4,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [
+     {
+      "tag": "svg",
+      "cl": [
+       "rl"
+      ],
+      "aria": "relic",
+      "v": ""
+     }
+    ],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D2",
+    "riga": 3,
+    "col": 4,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D3",
+    "riga": 5,
+    "col": 4,
+    "classi": [
+     "c3"
+    ],
+    "cop": 3,
+    "ob": [],
+    "altri": [
+     {
+      "tag": "svg",
+      "cl": [
+       "rl"
+      ],
+      "aria": "relic",
+      "v": ""
+     }
+    ],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D4",
+    "riga": 7,
+    "col": 4,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E1",
+    "riga": 2,
+    "col": 5,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E2",
+    "riga": 4,
+    "col": 5,
+    "classi": [
+     "c2",
+     "s2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 2,
+      "v": "ALL"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 2,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 2,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 2,
+      "v": "SA",
+      "tipo": "ksc"
+     },
+     {
+      "lato": 2,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "E3",
+    "riga": 6,
+    "col": 5,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E4",
+    "riga": 8,
+    "col": 5,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   }
+  ],
+  "partenze": [
+   {
+    "mazzo": "Baseline",
+    "pedine": [
+     [
+      "A1",
+      [
+       "A"
+      ]
+     ],
+     [
+      "A3",
+      [
+       "B"
+      ]
+     ],
+     [
+      "B2",
+      [
+       "SA"
+      ]
+     ],
+     [
+      "B4",
+      [
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Squad A enters at A1<br>Squad B enters at A3"
+   },
+   {
+    "mazzo": "Baseline",
+    "pedine": [
+     [
+      "E2",
+      [
+       "A",
+       "B",
+       "SA",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Every unit enters at E2"
+   }
+  ],
+  "speciali": [
+   [
+    "Relics",
+    "You secure a relic by taking control of its tile; from then on the enemy cannot take control of that tile."
+   ],
+   [
+    "Full Rout",
+    "It does not end the game."
+   ]
+  ],
+  "origine": "Small objectives scattered over the map, as in scenario 7 of Undaunted: Normandy; relics that cannot be retaken are ours."
+ },
+ {
+  "n": 6,
+  "nome": "The pincer",
+  "tipo": "Deathmatch",
+  "luogo": "Sulphur ravine, Port Maw approaches",
+  "etichette": [
+   "18 tiles",
+   "Random initiative",
+   "Medium game"
+  ],
+  "durata": "Medium game",
+  "storia": "A column is caught in the open between the walls of a ravine, with only its own wrecks for shelter. The ambushers have the heavy weapons, but they hold the two ends and cannot join up.",
+  "obiettivi": [
+   {
+    "chi": "Player 1",
+    "iniziativa": false,
+    "testo": "Win by a <b>Full Rout</b> of the enemy."
+   },
+   {
+    "chi": "Player 2",
+    "iniziativa": false,
+    "testo": "Win by a <b>Full Rout</b> of the enemy."
+   }
+  ],
+  "tessere": [
+   {
+    "nome": "A1",
+    "riga": 2,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "A2",
+    "riga": 4,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 2,
+      "v": "A"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 2,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 2,
+      "v": "HW",
+      "tipo": "khw"
+     },
+     {
+      "lato": 2,
+      "v": "SA",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "A3",
+    "riga": 6,
+    "col": 1,
+    "classi": [
+     "c2",
+     "s2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B1",
+    "riga": 1,
+    "col": 2,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B2",
+    "riga": 3,
+    "col": 2,
+    "classi": [
+     "c0",
+     "s1"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B3",
+    "riga": 5,
+    "col": 2,
+    "classi": [
+     "c0",
+     "s1"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B4",
+    "riga": 7,
+    "col": 2,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C1",
+    "riga": 2,
+    "col": 3,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C2",
+    "riga": 4,
+    "col": 3,
+    "classi": [
+     "c2",
+     "s1"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "ALL"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 1,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 1,
+      "v": "SA",
+      "tipo": "ksc"
+     },
+     {
+      "lato": 1,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "C3",
+    "riga": 6,
+    "col": 3,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C4",
+    "riga": 8,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D1",
+    "riga": 1,
+    "col": 4,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D2",
+    "riga": 3,
+    "col": 4,
+    "classi": [
+     "c0",
+     "s1"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D3",
+    "riga": 5,
+    "col": 4,
+    "classi": [
+     "c0",
+     "s1"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D4",
+    "riga": 7,
+    "col": 4,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E1",
+    "riga": 2,
+    "col": 5,
+    "classi": [
+     "c2",
+     "s2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E2",
+    "riga": 4,
+    "col": 5,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 2,
+      "v": "B"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 2,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 2,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "E3",
+    "riga": 6,
+    "col": 5,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   }
+  ],
+  "partenze": [
+   {
+    "mazzo": "Baseline + Line",
+    "pedine": [
+     [
+      "C2",
+      [
+       "A",
+       "B",
+       "SA",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Every unit enters at C2"
+   },
+   {
+    "mazzo": "Baseline + Line + Fire support",
+    "pedine": [
+     [
+      "A2",
+      [
+       "A",
+       "HW",
+       "SA"
+      ]
+     ],
+     [
+      "E2",
+      [
+       "B",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Squad A enters at A2<br>Squad B enters at E2"
+   }
+  ],
+  "speciali": [],
+  "origine": "A force in the middle attacked from more than one side, as in the bonus scenario Entrapment of Undaunted: Normandy."
+ },
+ {
+  "n": 7,
+  "nome": "Raid on the promethium depot",
+  "tipo": "Capture the flag",
+  "luogo": "Promethium depot 7, Kessel delta",
+  "etichette": [
+   "23 tiles",
+   "Short game"
+  ],
+  "durata": "Short game",
+  "storia": "A canal of spilled promethium cuts the depot in two, and nothing gives cover there. The raiders strike first, with scouts already on their bank. The garrison sits beside the pumping station and has to clear the canal.",
+  "obiettivi": [
+   {
+    "chi": "Player 1",
+    "iniziativa": true,
+    "testo": "Control tiles worth <b>5 objective points</b>, or win by a <b>Full Rout</b> of the enemy."
+   },
+   {
+    "chi": "Player 2",
+    "iniziativa": false,
+    "testo": "Control tiles worth <b>6 objective points</b>, or win by a <b>Full Rout</b> of the enemy."
+   }
+  ],
+  "tessere": [
+   {
+    "nome": "A1",
+    "riga": 7,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "A2",
+    "riga": 9,
+    "col": 1,
+    "classi": [
+     "c2",
+     "s1"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "B"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "B",
+      "tipo": "kas"
+     }
+    ]
+   },
+   {
+    "nome": "B1",
+    "riga": 2,
+    "col": 2,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B2",
+    "riga": 4,
+    "col": 2,
+    "classi": [
+     "c2",
+     "s1"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "A"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "A",
+      "tipo": "kin"
+     }
+    ]
+   },
+   {
+    "nome": "B3",
+    "riga": 6,
+    "col": 2,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B4",
+    "riga": 8,
+    "col": 2,
+    "classi": [
+     "c2",
+     "s1"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "C1",
+    "riga": 1,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "2",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C2",
+    "riga": 3,
+    "col": 3,
+    "classi": [
+     "c0",
+     "s1"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "SA",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "C3",
+    "riga": 5,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "2",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C4",
+    "riga": 7,
+    "col": 3,
+    "classi": [
+     "c2",
+     "s1"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D1",
+    "riga": 2,
+    "col": 4,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D2",
+    "riga": 4,
+    "col": 4,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D3",
+    "riga": 6,
+    "col": 4,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E1",
+    "riga": 3,
+    "col": 5,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E2",
+    "riga": 5,
+    "col": 5,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E3",
+    "riga": 7,
+    "col": 5,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F1",
+    "riga": 2,
+    "col": 6,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F2",
+    "riga": 4,
+    "col": 6,
+    "classi": [
+     "c3",
+     "s2"
+    ],
+    "cop": 3,
+    "ob": [
+     {
+      "v": "3",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F3",
+    "riga": 6,
+    "col": 6,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F4",
+    "riga": 8,
+    "col": 6,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "G1",
+    "riga": 1,
+    "col": 7,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "G2",
+    "riga": 3,
+    "col": 7,
+    "classi": [
+     "c2",
+     "s2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 2,
+      "v": "ALL"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 2,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 2,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 2,
+      "v": "SA",
+      "tipo": "ksc"
+     },
+     {
+      "lato": 2,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "G3",
+    "riga": 5,
+    "col": 7,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   }
+  ],
+  "partenze": [
+   {
+    "mazzo": "Baseline",
+    "pedine": [
+     [
+      "B2",
+      [
+       "A"
+      ]
+     ],
+     [
+      "A2",
+      [
+       "B"
+      ]
+     ],
+     [
+      "C2",
+      [
+       "SA"
+      ]
+     ],
+     [
+      "B4",
+      [
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Squad A enters at B2<br>Squad B enters at A2"
+   },
+   {
+    "mazzo": "Baseline",
+    "pedine": [
+     [
+      "G2",
+      [
+       "A",
+       "B",
+       "SA",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Every unit enters at G2"
+   }
+  ],
+  "speciali": [],
+  "origine": "A line of open tiles across the map, as in scenario 3 of Undaunted: Normandy, Raid Across the Canal."
+ },
+ {
+  "n": 8,
+  "nome": "The shield generators",
+  "tipo": "Supremacy",
+  "luogo": "Void shield array, Hive Ignatius",
+  "etichette": [
+   "19 tiles",
+   "Random initiative",
+   "Short game",
+   "Mirrored map"
+  ],
+  "durata": "Short game",
+  "storia": "The generators of the array feed the void shield of the hive. Taking one is not enough: what counts is how long each side keeps the shield under its own control.",
+  "obiettivi": [
+   {
+    "chi": "Player 1",
+    "iniziativa": false,
+    "testo": "Reach <b>18 victory points</b>."
+   },
+   {
+    "chi": "Player 2",
+    "iniziativa": false,
+    "testo": "Reach <b>18 victory points</b>."
+   }
+  ],
+  "tessere": [
+   {
+    "nome": "A1",
+    "riga": 4,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "A"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 1,
+      "v": "SA",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "A2",
+    "riga": 6,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "B"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 1,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "B1",
+    "riga": 5,
+    "col": 2,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [
+     {
+      "tag": "svg",
+      "cl": [
+       "an"
+      ],
+      "aria": "generator",
+      "v": ""
+     }
+    ],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C1",
+    "riga": 2,
+    "col": 3,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C2",
+    "riga": 4,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C3",
+    "riga": 6,
+    "col": 3,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C4",
+    "riga": 8,
+    "col": 3,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D1",
+    "riga": 1,
+    "col": 4,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [
+     {
+      "tag": "svg",
+      "cl": [
+       "an"
+      ],
+      "aria": "generator",
+      "v": ""
+     }
+    ],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D2",
+    "riga": 3,
+    "col": 4,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D3",
+    "riga": 5,
+    "col": 4,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [
+     {
+      "v": "3",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [
+     {
+      "tag": "svg",
+      "cl": [
+       "an"
+      ],
+      "aria": "generator",
+      "v": ""
+     }
+    ],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D4",
+    "riga": 7,
+    "col": 4,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D5",
+    "riga": 9,
+    "col": 4,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [
+     {
+      "tag": "svg",
+      "cl": [
+       "an"
+      ],
+      "aria": "generator",
+      "v": ""
+     }
+    ],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E1",
+    "riga": 2,
+    "col": 5,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E2",
+    "riga": 4,
+    "col": 5,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E3",
+    "riga": 6,
+    "col": 5,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E4",
+    "riga": 8,
+    "col": 5,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F1",
+    "riga": 5,
+    "col": 6,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [
+     {
+      "tag": "svg",
+      "cl": [
+       "an"
+      ],
+      "aria": "generator",
+      "v": ""
+     }
+    ],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "G1",
+    "riga": 4,
+    "col": 7,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 2,
+      "v": "B"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 2,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 2,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "G2",
+    "riga": 6,
+    "col": 7,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 2,
+      "v": "A"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 2,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 2,
+      "v": "SA",
+      "tipo": "ksc"
+     }
+    ]
+   }
+  ],
+  "partenze": [
+   {
+    "mazzo": "Baseline",
+    "pedine": [
+     [
+      "A1",
+      [
+       "A",
+       "SA"
+      ]
+     ],
+     [
+      "A2",
+      [
+       "B",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Squad A enters at A1<br>Squad B enters at A2"
+   },
+   {
+    "mazzo": "Baseline",
+    "pedine": [
+     [
+      "G2",
+      [
+       "A",
+       "SA"
+      ]
+     ],
+     [
+      "G1",
+      [
+       "B",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Squad A enters at G2<br>Squad B enters at G1"
+   }
+  ],
+  "speciali": [
+   [
+    "Scoring",
+    "At the end of each round, each player scores the objective points of the tiles they control. Take your points in stars and keep them in front of you: <i class=\"stella\"></i> a small star is 1 point, <i class=\"stella grande\"></i> a large star is 6."
+   ],
+   [
+    "Both reach the goal",
+    "The player with more victory points wins. If tied, the one with the initiative wins."
+   ],
+   [
+    "Full Rout",
+    "It does not end the game."
+   ]
+  ],
+  "origine": "The diamond-shaped map of scenario 5 of Undaunted: Normandy; scoring at the end of every round is ours, after the way missions are scored in Warhammer 40,000."
+ },
+ {
+  "n": 9,
+  "nome": "Evacuation of Landing Pad Sigma",
+  "tipo": "Hold the position",
+  "luogo": "Landing Pad Sigma, Tarsis Hive spaceport",
+  "etichette": [
+   "20 tiles",
+   "Medium game"
+  ],
+  "durata": "Medium game",
+  "storia": "The last transports are still coming down. A rearguard with no scouts left holds the forward pad and the gates until it can board them. The attackers have to break in first, and the forward pad is the weakest point.",
+  "obiettivi": [
+   {
+    "chi": "Player 1, the attacker",
+    "iniziativa": true,
+    "testo": "Control <b>2 of the 3 objectives</b>."
+   },
+   {
+    "chi": "Player 2, the defender",
+    "iniziativa": false,
+    "testo": "Evacuate <b>8 cards</b>, or win by a <b>Full Rout</b> of the attacker."
+   }
+  ],
+  "tessere": [
+   {
+    "nome": "A1",
+    "riga": 1,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "A"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 1,
+      "v": "HW",
+      "tipo": "khw"
+     },
+     {
+      "lato": 1,
+      "v": "SA",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "A2",
+    "riga": 3,
+    "col": 1,
+    "classi": [
+     "c0",
+     "s1"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "A3",
+    "riga": 7,
+    "col": 1,
+    "classi": [
+     "c0",
+     "s1"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "A4",
+    "riga": 9,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "B"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 1,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "B1",
+    "riga": 2,
+    "col": 2,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B2",
+    "riga": 4,
+    "col": 2,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B3",
+    "riga": 6,
+    "col": 2,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B4",
+    "riga": 8,
+    "col": 2,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B5",
+    "riga": 10,
+    "col": 2,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C1",
+    "riga": 3,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C2",
+    "riga": 5,
+    "col": 3,
+    "classi": [
+     "c0",
+     "s2"
+    ],
+    "cop": 0,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [
+       "k2"
+      ],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C3",
+    "riga": 7,
+    "col": 3,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C4",
+    "riga": 9,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D1",
+    "riga": 2,
+    "col": 4,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D2",
+    "riga": 4,
+    "col": 4,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [
+       "k2"
+      ],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D3",
+    "riga": 6,
+    "col": 4,
+    "classi": [
+     "c2",
+     "s2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D4",
+    "riga": 8,
+    "col": 4,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [
+       "k2"
+      ],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D5",
+    "riga": 10,
+    "col": 4,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E1",
+    "riga": 3,
+    "col": 5,
+    "classi": [
+     "c2",
+     "s2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E2",
+    "riga": 5,
+    "col": 5,
+    "classi": [
+     "c3",
+     "s2"
+    ],
+    "cop": 3,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 2,
+      "v": "ALL"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 2,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 2,
+      "v": "B",
+      "tipo": "kas"
+     }
+    ]
+   }
+  ],
+  "partenze": [
+   {
+    "mazzo": "Baseline + Line + Fire support",
+    "pedine": [
+     [
+      "A1",
+      [
+       "A",
+       "HW",
+       "SA"
+      ]
+     ],
+     [
+      "A4",
+      [
+       "B",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Squad A enters at A1<br>Squad B enters at A4"
+   },
+   {
+    "mazzo": "Baseline + Line. The scout cards start in the supply",
+    "pedine": [
+     [
+      "E2",
+      [
+       "A",
+       "B"
+      ]
+     ]
+    ],
+    "ingresso": "Every unit enters at E2"
+   }
+  ],
+  "speciali": [
+   [
+    "Evacuation",
+    "The first transport lands in round 4. From then on, at the end of each round, if Player 2 controls the Pad, they may choose one of their units on it, not suppressed and not routed. Remove 1 card of that unit from the game: from the discard pile or, if there is none, from the deck, which is then shuffled. Mark it with a star <i class=\"stella\"></i>. If the unit has no card left in the deck and discard pile, remove its counter too."
+   ],
+   [
+    "Outnumbered",
+    "Player 1 can take control of an objective even with enemy units on it, if they have more units there than Player 2. Routed and Fallen units do not count."
+   ],
+   [
+    "Landing zone",
+    "C2, marked Pad on the map. While Player 2 controls it, their recruits may enter there too."
+   ],
+   [
+    "Full Rout",
+    "A Full Rout of the defender does not end the game."
+   ]
+  ],
+  "origine": "A defender that wins by lasting, as in the withdrawal scenarios of Undaunted: Normandy; the evacuation is ours."
+ },
+ {
+  "n": 10,
+  "nome": "The rift",
+  "tipo": "The beacon",
+  "luogo": "Plaza of the Nine Bells, Carrow’s World",
+  "etichette": [
+   "21 tiles + 2 impassable",
+   "Short game"
+  ],
+  "durata": "Short game",
+  "storia": "A rift has opened in the middle of the plaza, and nothing on foot crosses it. The ritual node on its north rim grows stronger with every rite; the force that came to close it has to go around the chasm, north or south.",
+  "obiettivi": [
+   {
+    "chi": "Player 1",
+    "iniziativa": false,
+    "testo": "Control tiles worth <b>8 objective points</b>, or win by a <b>Full Rout</b> of the enemy. While you control the beacon, at C2, each further Control action there adds a star <i class=\"stella\"></i> to its tile, worth 1 point."
+   },
+   {
+    "chi": "Player 2",
+    "iniziativa": true,
+    "testo": "Control tiles worth <b>4 objective points</b>, or win by a <b>Full Rout</b> of the enemy. If you take the beacon, you take its stars too."
+   }
+  ],
+  "tessere": [
+   {
+    "nome": "A1",
+    "riga": 3,
+    "col": 1,
+    "classi": [
+     "c2",
+     "s1"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "A"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 1,
+      "v": "SA",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "A2",
+    "riga": 5,
+    "col": 1,
+    "classi": [
+     "c2",
+     "s1"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "B"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 1,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "A3",
+    "riga": 7,
+    "col": 1,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B1",
+    "riga": 2,
+    "col": 2,
+    "classi": [
+     "c0",
+     "s1"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B2",
+    "riga": 4,
+    "col": 2,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B3",
+    "riga": 6,
+    "col": 2,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B4",
+    "riga": 8,
+    "col": 2,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C1",
+    "riga": 1,
+    "col": 3,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C2",
+    "riga": 3,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [
+     {
+      "tag": "svg",
+      "cl": [
+       "an"
+      ],
+      "aria": "beacon",
+      "v": ""
+     }
+    ],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C3",
+    "riga": 5,
+    "col": 3,
+    "classi": [
+     "x"
+    ],
+    "cop": null,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C4",
+    "riga": 7,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C5",
+    "riga": 9,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D1",
+    "riga": 2,
+    "col": 4,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [
+     {
+      "v": "2",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D2",
+    "riga": 4,
+    "col": 4,
+    "classi": [
+     "x"
+    ],
+    "cop": null,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D3",
+    "riga": 6,
+    "col": 4,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D4",
+    "riga": 8,
+    "col": 4,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E1",
+    "riga": 1,
+    "col": 5,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E2",
+    "riga": 3,
+    "col": 5,
+    "classi": [
+     "c0",
+     "s2"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E3",
+    "riga": 5,
+    "col": 5,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E4",
+    "riga": 7,
+    "col": 5,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F1",
+    "riga": 2,
+    "col": 6,
+    "classi": [
+     "c2",
+     "s2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F2",
+    "riga": 4,
+    "col": 6,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 2,
+      "v": "ALL"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 2,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 2,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 2,
+      "v": "SA",
+      "tipo": "ksc"
+     },
+     {
+      "lato": 2,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "F3",
+    "riga": 6,
+    "col": 6,
+    "classi": [
+     "c2",
+     "s2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   }
+  ],
+  "partenze": [
+   {
+    "mazzo": "Baseline",
+    "pedine": [
+     [
+      "A1",
+      [
+       "A",
+       "SA"
+      ]
+     ],
+     [
+      "A2",
+      [
+       "B",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Squad A enters at A1<br>Squad B enters at A2"
+   },
+   {
+    "mazzo": "Baseline",
+    "pedine": [
+     [
+      "F2",
+      [
+       "A",
+       "B",
+       "SA",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Every unit enters at F2"
+   }
+  ],
+  "speciali": [
+   [
+    "Beacon",
+    "Its stars stay on the tile: each is 1 point more than the number on the flag. Whoever controls the tile has them all."
+   ],
+   [
+    "Impassable tiles",
+    "C3 and D2: the chasm. No unit enters them or stops on them, and no unit can be pushed, pulled or routed onto them. They count 1 of distance like any other tile, so you can attack across them. A Jump may fly over one: it counts as one tile of the Jump, and the unit cannot end there. A unit with Flying may do the same with any action that moves it."
+   ]
+  ],
+  "origine": "The radio of scenario 10 of Undaunted: Normandy again, around an obstacle in the middle of the map."
+ },
+ {
+  "n": 11,
+  "nome": "The drifting hulk",
+  "tipo": "Salvage",
+  "luogo": "Space hulk Ruin of Aeons, cargo decks",
+  "etichette": [
+   "26 tiles + 2 impassable",
+   "Random initiative",
+   "Medium game",
+   "Mirrored map"
+  ],
+  "durata": "Medium game",
+  "storia": "Two boarding parties cut their way in from opposite sides of the hulk. The relics lie scattered on the cargo decks, and the richest hold is in the middle, between two breaches open to the void.",
+  "obiettivi": [
+   {
+    "chi": "Player 1",
+    "iniziativa": false,
+    "testo": "Secure <b>5 relics</b>, or win by a <b>Full Rout</b> of the enemy."
+   },
+   {
+    "chi": "Player 2",
+    "iniziativa": false,
+    "testo": "Secure <b>5 relics</b>, or win by a <b>Full Rout</b> of the enemy."
+   }
+  ],
+  "tessere": [
+   {
+    "nome": "A1",
+    "riga": 3,
+    "col": 1,
+    "classi": [
+     "c2",
+     "s1"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "A"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 1,
+      "v": "SA",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "A2",
+    "riga": 5,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "A3",
+    "riga": 7,
+    "col": 1,
+    "classi": [
+     "c2",
+     "s1"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "B"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 1,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "B1",
+    "riga": 2,
+    "col": 2,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B2",
+    "riga": 4,
+    "col": 2,
+    "classi": [
+     "c0",
+     "s1"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B3",
+    "riga": 6,
+    "col": 2,
+    "classi": [
+     "c2",
+     "s1"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B4",
+    "riga": 8,
+    "col": 2,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C1",
+    "riga": 1,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C2",
+    "riga": 3,
+    "col": 3,
+    "classi": [
+     "x"
+    ],
+    "cop": null,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C3",
+    "riga": 5,
+    "col": 3,
+    "classi": [
+     "c3"
+    ],
+    "cop": 3,
+    "ob": [],
+    "altri": [
+     {
+      "tag": "svg",
+      "cl": [
+       "rl"
+      ],
+      "aria": "relic",
+      "v": ""
+     }
+    ],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C4",
+    "riga": 7,
+    "col": 3,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C5",
+    "riga": 9,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [
+     {
+      "tag": "svg",
+      "cl": [
+       "rl"
+      ],
+      "aria": "relic",
+      "v": ""
+     }
+    ],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D1",
+    "riga": 2,
+    "col": 4,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D2",
+    "riga": 4,
+    "col": 4,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [
+     {
+      "tag": "svg",
+      "cl": [
+       "rl"
+      ],
+      "aria": "relic",
+      "v": ""
+     },
+     {
+      "tag": "svg",
+      "cl": [
+       "rl",
+       "r2"
+      ],
+      "aria": "relic",
+      "v": ""
+     }
+    ],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D3",
+    "riga": 6,
+    "col": 4,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [
+     {
+      "tag": "svg",
+      "cl": [
+       "rl"
+      ],
+      "aria": "relic",
+      "v": ""
+     },
+     {
+      "tag": "svg",
+      "cl": [
+       "rl",
+       "r2"
+      ],
+      "aria": "relic",
+      "v": ""
+     }
+    ],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D4",
+    "riga": 8,
+    "col": 4,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E1",
+    "riga": 1,
+    "col": 5,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [
+     {
+      "tag": "svg",
+      "cl": [
+       "rl"
+      ],
+      "aria": "relic",
+      "v": ""
+     }
+    ],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E2",
+    "riga": 3,
+    "col": 5,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E3",
+    "riga": 5,
+    "col": 5,
+    "classi": [
+     "c3"
+    ],
+    "cop": 3,
+    "ob": [],
+    "altri": [
+     {
+      "tag": "svg",
+      "cl": [
+       "rl"
+      ],
+      "aria": "relic",
+      "v": ""
+     }
+    ],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E4",
+    "riga": 7,
+    "col": 5,
+    "classi": [
+     "x"
+    ],
+    "cop": null,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E5",
+    "riga": 9,
+    "col": 5,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F1",
+    "riga": 2,
+    "col": 6,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F2",
+    "riga": 4,
+    "col": 6,
+    "classi": [
+     "c2",
+     "s2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F3",
+    "riga": 6,
+    "col": 6,
+    "classi": [
+     "c0",
+     "s2"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F4",
+    "riga": 8,
+    "col": 6,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "G1",
+    "riga": 3,
+    "col": 7,
+    "classi": [
+     "c2",
+     "s2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 2,
+      "v": "B"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 2,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 2,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "G2",
+    "riga": 5,
+    "col": 7,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "G3",
+    "riga": 7,
+    "col": 7,
+    "classi": [
+     "c2",
+     "s2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 2,
+      "v": "A"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 2,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 2,
+      "v": "SA",
+      "tipo": "ksc"
+     }
+    ]
+   }
+  ],
+  "partenze": [
+   {
+    "mazzo": "Baseline",
+    "pedine": [
+     [
+      "A1",
+      [
+       "A",
+       "SA"
+      ]
+     ],
+     [
+      "A3",
+      [
+       "B",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Squad A enters at A1<br>Squad B enters at A3"
+   },
+   {
+    "mazzo": "Baseline",
+    "pedine": [
+     [
+      "G3",
+      [
+       "A",
+       "SA"
+      ]
+     ],
+     [
+      "G1",
+      [
+       "B",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Squad A enters at G3<br>Squad B enters at G1"
+   }
+  ],
+  "speciali": [
+   [
+    "Relics",
+    "You secure every relic on a tile by taking control of it; from then on the enemy cannot take control of that tile."
+   ],
+   [
+    "All relics secured",
+    "If each player has 4, the one with the initiative wins."
+   ],
+   [
+    "Impassable tiles",
+    "C2 and E4: the hull breaches. No unit enters them or stops on them, and no unit can be pushed, pulled or routed onto them. They count 1 of distance like any other tile, so you can attack across them. A Jump may fly over one: it counts as one tile of the Jump, and the unit cannot end there. A unit with Flying may do the same with any action that moves it."
+   ]
+  ],
+  "origine": "Many small objectives, as in scenario 7 of Undaunted: Normandy, on a map that looks the same from either side."
+ },
+ {
+  "n": 12,
+  "nome": "The spire gates",
+  "tipo": "Capture the flag",
+  "luogo": "Spire gates, Hive Tertius Magna",
+  "etichette": [
+   "24 tiles",
+   "Random initiative",
+   "Long game",
+   "Mirrored map"
+  ],
+  "durata": "Long game",
+  "storia": "Two full forces fight for the gates of the spire across a district of collapsed hab-blocks. Whoever holds the gatehouses and the high rubble beside them holds the way up.",
+  "obiettivi": [
+   {
+    "chi": "Player 1",
+    "iniziativa": false,
+    "testo": "Control tiles worth <b>9 objective points</b>, or win by a <b>Full Rout</b> of the enemy."
+   },
+   {
+    "chi": "Player 2",
+    "iniziativa": false,
+    "testo": "Control tiles worth <b>9 objective points</b>, or win by a <b>Full Rout</b> of the enemy."
+   }
+  ],
+  "tessere": [
+   {
+    "nome": "A1",
+    "riga": 5,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "A"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 1,
+      "v": "SA",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "A2",
+    "riga": 7,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "B"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 1,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "B1",
+    "riga": 2,
+    "col": 2,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B2",
+    "riga": 4,
+    "col": 2,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B3",
+    "riga": 6,
+    "col": 2,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B4",
+    "riga": 8,
+    "col": 2,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C1",
+    "riga": 3,
+    "col": 3,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C2",
+    "riga": 5,
+    "col": 3,
+    "classi": [
+     "c3"
+    ],
+    "cop": 3,
+    "ob": [
+     {
+      "v": "3",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C3",
+    "riga": 7,
+    "col": 3,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C4",
+    "riga": 9,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D1",
+    "riga": 2,
+    "col": 4,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D2",
+    "riga": 4,
+    "col": 4,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "2",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D3",
+    "riga": 6,
+    "col": 4,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "2",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D4",
+    "riga": 8,
+    "col": 4,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E1",
+    "riga": 1,
+    "col": 5,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E2",
+    "riga": 3,
+    "col": 5,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E3",
+    "riga": 5,
+    "col": 5,
+    "classi": [
+     "c3"
+    ],
+    "cop": 3,
+    "ob": [
+     {
+      "v": "3",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E4",
+    "riga": 7,
+    "col": 5,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F1",
+    "riga": 2,
+    "col": 6,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F2",
+    "riga": 4,
+    "col": 6,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F3",
+    "riga": 6,
+    "col": 6,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F4",
+    "riga": 8,
+    "col": 6,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "G1",
+    "riga": 3,
+    "col": 7,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 2,
+      "v": "B"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 2,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 2,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "G2",
+    "riga": 5,
+    "col": 7,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 2,
+      "v": "A"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 2,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 2,
+      "v": "SA",
+      "tipo": "ksc"
+     }
+    ]
+   }
+  ],
+  "partenze": [
+   {
+    "mazzo": "Baseline",
+    "pedine": [
+     [
+      "A1",
+      [
+       "A",
+       "SA"
+      ]
+     ],
+     [
+      "A2",
+      [
+       "B",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Squad A enters at A1<br>Squad B enters at A2"
+   },
+   {
+    "mazzo": "Baseline",
+    "pedine": [
+     [
+      "G2",
+      [
+       "A",
+       "SA"
+      ]
+     ],
+     [
+      "G1",
+      [
+       "B",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Squad A enters at G2<br>Squad B enters at G1"
+   }
+  ],
+  "speciali": [
+   [
+    "Hills",
+    "C2 and E3, with the light shield. When a unit on a hill attacks a unit on another hill, the Cover of the target’s tile does not count: only the Defense and the distance do. From anywhere else the Cover counts in full."
+   ]
+  ],
+  "origine": "The mirrored layout of the last scenario of Undaunted: Normandy, and its hills."
+ },
+ {
+  "n": 13,
+  "nome": "The twin heights",
+  "tipo": "Capture the flag",
+  "luogo": "The Twin Heights, Agri-world Solace",
+  "etichette": [
+   "22 tiles",
+   "Random initiative",
+   "Medium game",
+   "Mirrored map"
+  ],
+  "durata": "Medium game",
+  "storia": "Two rocky heights face each other across a dry valley, each crowned by a relay mast. From one height a gun reaches the other as if nothing stood between them; from the valley floor every shot climbs. Both commanders came in person.",
+  "obiettivi": [
+   {
+    "chi": "Player 1",
+    "iniziativa": false,
+    "testo": "Control tiles worth <b>7 objective points</b>, or win by a <b>Full Rout</b> of the enemy."
+   },
+   {
+    "chi": "Player 2",
+    "iniziativa": false,
+    "testo": "Control tiles worth <b>7 objective points</b>, or win by a <b>Full Rout</b> of the enemy."
+   }
+  ],
+  "tessere": [
+   {
+    "nome": "A1",
+    "riga": 3,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "A2",
+    "riga": 5,
+    "col": 1,
+    "classi": [
+     "c2",
+     "s1"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "ALL"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 1,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 1,
+      "v": "H",
+      "tipo": "khr"
+     },
+     {
+      "lato": 1,
+      "v": "SA",
+      "tipo": "ksc"
+     },
+     {
+      "lato": 1,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "A3",
+    "riga": 7,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B1",
+    "riga": 2,
+    "col": 2,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B2",
+    "riga": 4,
+    "col": 2,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B3",
+    "riga": 6,
+    "col": 2,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B4",
+    "riga": 8,
+    "col": 2,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C1",
+    "riga": 1,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C2",
+    "riga": 3,
+    "col": 3,
+    "classi": [
+     "c3"
+    ],
+    "cop": 3,
+    "ob": [
+     {
+      "v": "2",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C3",
+    "riga": 5,
+    "col": 3,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C4",
+    "riga": 7,
+    "col": 3,
+    "classi": [
+     "c3"
+    ],
+    "cop": 3,
+    "ob": [
+     {
+      "v": "2",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D1",
+    "riga": 2,
+    "col": 4,
+    "classi": [
+     "c3"
+    ],
+    "cop": 3,
+    "ob": [
+     {
+      "v": "2",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D2",
+    "riga": 4,
+    "col": 4,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D3",
+    "riga": 6,
+    "col": 4,
+    "classi": [
+     "c3"
+    ],
+    "cop": 3,
+    "ob": [
+     {
+      "v": "2",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D4",
+    "riga": 8,
+    "col": 4,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E1",
+    "riga": 1,
+    "col": 5,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E2",
+    "riga": 3,
+    "col": 5,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E3",
+    "riga": 5,
+    "col": 5,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E4",
+    "riga": 7,
+    "col": 5,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F1",
+    "riga": 2,
+    "col": 6,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F2",
+    "riga": 4,
+    "col": 6,
+    "classi": [
+     "c2",
+     "s2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 2,
+      "v": "ALL"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 2,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 2,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 2,
+      "v": "H",
+      "tipo": "khr"
+     },
+     {
+      "lato": 2,
+      "v": "SA",
+      "tipo": "ksc"
+     },
+     {
+      "lato": 2,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "F3",
+    "riga": 6,
+    "col": 6,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   }
+  ],
+  "partenze": [
+   {
+    "mazzo": "Baseline + Hero",
+    "pedine": [
+     [
+      "A2",
+      [
+       "A",
+       "B",
+       "H",
+       "SA",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Every unit enters at A2"
+   },
+   {
+    "mazzo": "Baseline + Hero",
+    "pedine": [
+     [
+      "F2",
+      [
+       "A",
+       "B",
+       "H",
+       "SA",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Every unit enters at F2"
+   }
+  ],
+  "speciali": [
+   [
+    "Hills",
+    "C2, C4, D1, D3, with the light shield. When a unit on a hill attacks a unit on another hill, the Cover of the target’s tile does not count: only the Defense and the distance do. From anywhere else the Cover counts in full."
+   ]
+  ],
+  "origine": "The hills of Undaunted: Normandy: from one hill to another the Cover of the tile does not count."
+ },
+ {
+  "n": 14,
+  "nome": "Duel on the ridge",
+  "tipo": "Deathmatch",
+  "luogo": "Blackglass Ridge, Death world Karnak",
+  "etichette": [
+   "18 tiles",
+   "Random initiative",
+   "Long game",
+   "Mirrored map"
+  ],
+  "durata": "Long game",
+  "storia": "Two warbands meet on a ridge of volcanic glass, each led by its champion. There is nothing to hold up here: the ridge only decides who shoots down at whom.",
+  "obiettivi": [
+   {
+    "chi": "Player 1",
+    "iniziativa": false,
+    "testo": "Win by a <b>Full Rout</b> of the enemy."
+   },
+   {
+    "chi": "Player 2",
+    "iniziativa": false,
+    "testo": "Win by a <b>Full Rout</b> of the enemy."
+   }
+  ],
+  "tessere": [
+   {
+    "nome": "A1",
+    "riga": 3,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "A2",
+    "riga": 5,
+    "col": 1,
+    "classi": [
+     "c2",
+     "s1"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "ALL"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 1,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 1,
+      "v": "H",
+      "tipo": "khr"
+     },
+     {
+      "lato": 1,
+      "v": "SA",
+      "tipo": "ksc"
+     },
+     {
+      "lato": 1,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "B1",
+    "riga": 2,
+    "col": 2,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B2",
+    "riga": 4,
+    "col": 2,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B3",
+    "riga": 6,
+    "col": 2,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C1",
+    "riga": 1,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C2",
+    "riga": 3,
+    "col": 3,
+    "classi": [
+     "c3"
+    ],
+    "cop": 3,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C3",
+    "riga": 5,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C4",
+    "riga": 7,
+    "col": 3,
+    "classi": [
+     "c3"
+    ],
+    "cop": 3,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D1",
+    "riga": 2,
+    "col": 4,
+    "classi": [
+     "c3"
+    ],
+    "cop": 3,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D2",
+    "riga": 4,
+    "col": 4,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D3",
+    "riga": 6,
+    "col": 4,
+    "classi": [
+     "c3"
+    ],
+    "cop": 3,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D4",
+    "riga": 8,
+    "col": 4,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E1",
+    "riga": 3,
+    "col": 5,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E2",
+    "riga": 5,
+    "col": 5,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E3",
+    "riga": 7,
+    "col": 5,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F1",
+    "riga": 4,
+    "col": 6,
+    "classi": [
+     "c2",
+     "s2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 2,
+      "v": "ALL"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 2,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 2,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 2,
+      "v": "H",
+      "tipo": "khr"
+     },
+     {
+      "lato": 2,
+      "v": "SA",
+      "tipo": "ksc"
+     },
+     {
+      "lato": 2,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "F2",
+    "riga": 6,
+    "col": 6,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   }
+  ],
+  "partenze": [
+   {
+    "mazzo": "Baseline + Line + Hero",
+    "pedine": [
+     [
+      "A2",
+      [
+       "A",
+       "B",
+       "H",
+       "SA",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Every unit enters at A2"
+   },
+   {
+    "mazzo": "Baseline + Line + Hero",
+    "pedine": [
+     [
+      "F1",
+      [
+       "A",
+       "B",
+       "H",
+       "SA",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Every unit enters at F1"
+   }
+  ],
+  "speciali": [
+   [
+    "Hills",
+    "C2, C4, D1, D3, with the light shield. When a unit on a hill attacks a unit on another hill, the Cover of the target’s tile does not count: only the Defense and the distance do. From anywhere else the Cover counts in full."
+   ]
+  ],
+  "origine": "A deathmatch like the first scenario of Undaunted: Normandy, moved onto its hills."
+ },
+ {
+  "n": 15,
+  "nome": "The high ground",
+  "tipo": "Hold the position",
+  "luogo": "Signal Hill 12, the Verran salient",
+  "etichette": [
+   "19 tiles",
+   "Short game"
+  ],
+  "durata": "Short game",
+  "storia": "A ridge cuts the salient in two, and from its top the observers can bring the guns down on anything that moves. The enemy already has both ends and closes on the middle.",
+  "obiettivi": [
+   {
+    "chi": "Player 1, the attacker",
+    "iniziativa": false,
+    "testo": "Control <b>all 3 hills</b>, or win by a <b>Full Rout</b> of the defender."
+   },
+   {
+    "chi": "Player 2, the defender",
+    "iniziativa": true,
+    "testo": "Call <b>5 strikes</b>, or win by a <b>Full Rout</b> of the attacker."
+   }
+  ],
+  "tessere": [
+   {
+    "nome": "A1",
+    "riga": 3,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "A"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 1,
+      "v": "HW",
+      "tipo": "khw"
+     },
+     {
+      "lato": 1,
+      "v": "H",
+      "tipo": "khr"
+     },
+     {
+      "lato": 1,
+      "v": "SA",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "A2",
+    "riga": 5,
+    "col": 1,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B1",
+    "riga": 2,
+    "col": 2,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B2",
+    "riga": 4,
+    "col": 2,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "B3",
+    "riga": 6,
+    "col": 2,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C1",
+    "riga": 3,
+    "col": 3,
+    "classi": [
+     "c3",
+     "s1",
+     "s2"
+    ],
+    "cop": 3,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [
+       "k1"
+      ],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C2",
+    "riga": 5,
+    "col": 3,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "C3",
+    "riga": 7,
+    "col": 3,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D1",
+    "riga": 2,
+    "col": 4,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 2,
+      "v": "A"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 2,
+      "v": "A",
+      "tipo": "kin"
+     },
+     {
+      "lato": 2,
+      "v": "SA",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "D2",
+    "riga": 4,
+    "col": 4,
+    "classi": [
+     "c3",
+     "s2"
+    ],
+    "cop": 3,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "D3",
+    "riga": 6,
+    "col": 4,
+    "classi": [
+     "c1",
+     "s2"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 2,
+      "v": "B"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 2,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 2,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   },
+   {
+    "nome": "E1",
+    "riga": 1,
+    "col": 5,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E2",
+    "riga": 3,
+    "col": 5,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "E3",
+    "riga": 5,
+    "col": 5,
+    "classi": [
+     "c3",
+     "s1",
+     "s2"
+    ],
+    "cop": 3,
+    "ob": [
+     {
+      "v": "1",
+      "cl": [
+       "k1"
+      ],
+      "aria": null
+     }
+    ],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F1",
+    "riga": 2,
+    "col": 6,
+    "classi": [
+     "c2"
+    ],
+    "cop": 2,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F2",
+    "riga": 4,
+    "col": 6,
+    "classi": [
+     "c0"
+    ],
+    "cop": 0,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "F3",
+    "riga": 6,
+    "col": 6,
+    "classi": [
+     "c1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "G1",
+    "riga": 3,
+    "col": 7,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [],
+    "pedine": []
+   },
+   {
+    "nome": "G2",
+    "riga": 5,
+    "col": 7,
+    "classi": [
+     "c1",
+     "s1"
+    ],
+    "cop": 1,
+    "ob": [],
+    "altri": [],
+    "ingressi": [
+     {
+      "lato": 1,
+      "v": "B"
+     }
+    ],
+    "pedine": [
+     {
+      "lato": 1,
+      "v": "B",
+      "tipo": "kas"
+     },
+     {
+      "lato": 1,
+      "v": "SB",
+      "tipo": "ksc"
+     }
+    ]
+   }
+  ],
+  "partenze": [
+   {
+    "mazzo": "Baseline + Line + Fire support + Hero",
+    "pedine": [
+     [
+      "A1",
+      [
+       "A",
+       "HW",
+       "H",
+       "SA"
+      ]
+     ],
+     [
+      "G2",
+      [
+       "B",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Squad A enters at A1<br>Squad B enters at G2"
+   },
+   {
+    "mazzo": "Baseline",
+    "pedine": [
+     [
+      "D1",
+      [
+       "A",
+       "SA"
+      ]
+     ],
+     [
+      "D3",
+      [
+       "B",
+       "SB"
+      ]
+     ]
+    ],
+    "ingresso": "Squad A enters at D1<br>Squad B enters at D3"
+   }
+  ],
+  "speciali": [
+   [
+    "Strikes",
+    "At the end of each round, if Player 1 controls fewer than 2 hills, Player 2 attacks any one enemy unit that is not on a hill, with 2 dice. Defense and Cover count, the distance does not. Then they take a star <i class=\"stella\"></i>, even if there was no target."
+   ],
+   [
+    "Control of Player 2",
+    "Player 2 never controls a hill. Their Control action there only removes the marker of Player 1: nobody controls the hill, until Player 1 takes it again."
+   ],
+   [
+    "Hills",
+    "C1, D2, E3, with the light shield. When a unit on a hill attacks a unit on another hill, the Cover of the target’s tile does not count: only the Defense and the distance do. From anywhere else the Cover counts in full."
+   ]
+  ],
+  "origine": "The hills of Undaunted: Normandy; the strikes are ours."
+ }
+]

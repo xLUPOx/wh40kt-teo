@@ -1,0 +1,10 @@
+{
+  "name": "undaunted-40k-online",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Versione online del gioco da tavolo di Matteo (prototipo non ufficiale)",
+  "scripts": { "start": "node server/server.mjs", "prove": "node prove/tutte.mjs" },
+  "dependencies": { "ws": "^8.18.0" },
+  "devDependencies": { "@fontsource/saira-stencil-one": "^5.0.0", "@fontsource/zilla-slab": "^5.0.0" }
+}
