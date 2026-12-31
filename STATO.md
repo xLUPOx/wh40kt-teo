@@ -24,6 +24,7 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 - `node prove/regole.mjs [parola]`: una prova per ogni voce del rulebook e dello scenario book; se una voce resta senza prova, fallisce. Le regole si scrivono in `prove/regole/*.mjs` con il banco (`prove/banco.mjs`): pedine, carte e dadi messi a mano, per nome.
 - `node strumenti/scena.mjs file.png scenario A B 'b.ped(0,"Captain","C3")…'`: fotografa una posizione preparata a mano. `node strumenti/fotogiro.mjs CARTELLA [basso|tel|telo] [scuro] [forme]`: fotografa tutte le schermate, da guardare a fine giro.
 - `python3 strumenti/impacchetta.py` fa lo zip in `uscita/`; `node strumenti/pagina_sola.mjs` fa la pagina con la sola partita contro il bot, da pubblicare come artifact.
+- `node prove/fatti.mjs` legge tutte le frasi del gioco in partite intere; `node prove/consiglio.mjs` segue i consigli e controlla che la partita guidata si vinca. `strumenti/prendi_suoni.sh` rifà i suoni.
 - `python3 strumenti/dipingi.py [scenario]` ridipinge le tessere (una figura per scenario). `/stile` mostra tutti i pezzi insieme.
 - Le pagine di Matteo si riprendono con lo strumento degli artifact (`read_file`), poi: `node strumenti/estrai_carte.mjs carte.html`, `python3 strumenti/estrai_scenari.py`, `node strumenti/estrai_documenti.mjs CARTELLA`, `node strumenti/correggi_quick.mjs`.
 
@@ -33,8 +34,8 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 | 0. Basi | fatto |
 | 1. Prototipo | fatto, consegnato il 31 dicembre 2026 |
 | 2. Tutto il gioco, una prova per ogni regola | fatto, consegnato il 31 dicembre 2026 |
-| 3. Fluidità e chiarezza | in corso |
-| 4. Bellezza (chiedere i permessi per immagini e suoni) | da fare |
+| 3. Fluidità e chiarezza | fatto, consegnato il 31 dicembre 2026 |
+| 4. Bellezza (chiedere i permessi per le immagini; i suoni ci sono già) | in corso |
 | 5. Online che non si rompe | da fare |
 | 6. Bot | da fare |
 | 7. Memoria | da fare |
@@ -42,6 +43,7 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 
 ## Decisioni di Matteo
 - Tutti i giri, uno dopo l'altro, senza chiedere fra un giro e l'altro (31 dicembre 2026).
+- Il simulatore si corregge nei sei punti dove non seguiva i libri (31 dicembre 2026, 22:07: "Aggiusta il motore, mi fido di te"). Fatto: `rule.libro=1` di base, `rule.libro=0` come prima. Le prove `prove/motore_uguale.mjs` confrontano con il simulatore corretto.
 - I sorgenti stanno in questo repository (31 dicembre 2026).
 
 ## Dove si gioca
@@ -52,6 +54,22 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 - Il link per internet (`cloudflared`): da questo ambiente non si può aprire, si prova sul PC di Matteo.
 - L'avvio con doppio clic su Windows e su Mac. Su Linux è provato.
 - Telefoni veri, Firefox e Safari: le prove usano Chrome, anche per la misura del telefono.
+- I suoni all'orecchio: qui si misura solo che escano.
+
+## Le dieci cose più brutte o scomode del giro 3
+Due persone finte, che potevano solo guardare lo schermo e cliccare, hanno giocato la partita guidata senza manuale. La prima, su PC, si è bloccata al round 6. Dopo le correzioni la seconda, su telefono, ha finito e vinto 21 a 2 al round 8, in 139 click.
+1. "Hai ancora carte da giocare, passi lo stesso?" spariva dopo quattro secondi, e "Fine turno" sembrava rotto: ora resta, con due bottoni. Era il blocco della prima prova.
+2. Come si vince si capiva tardi: è il primo aiuto, e dice anche quali unità prendono gli obiettivi.
+3. Il risultato di un tiro passava e non si ritrovava più: resta scritto sotto l'istruzione.
+4. Il bot attaccava senza dire chi e perché: ora si legge, e le sue mosse restano disegnate finché non tocco qualcosa.
+5. I punti di fine round salivano in silenzio: ogni obiettivo mostra quanto rende e a chi.
+6. La carta alzata copriva le vicine, e passare da una all'altra era una lotta: rifatta la mano.
+7. Le spiegazioni restavano sulla mappa dopo un click: spariscono.
+8. Sul telefono l'aiuto copriva i bersagli: va in fondo allo schermo mentre si sceglie.
+9. Sul telefono la carta da ripetere con Inspire era minuscola e la finestra delle reclute si chiudeva da sola: rifatte.
+10. La cronaca era al contrario e alla fine mancava il punteggio: in ordine, aperta in fondo, e il punteggio c'è.
+
+Resta aperto: il bot Facile batte ancora chi comincia (nella partita guidata sbaglia apposta il 40% delle mosse). Si rifà nel giro 6.
 
 ## Le dieci cose più brutte o scomode del giro 2
 1. Con Order il telefono copriva la mano con la carta del Commissar: ora si sceglie dalla mano.

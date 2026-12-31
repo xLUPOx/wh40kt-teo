@@ -14,8 +14,11 @@ COME SI GIOCA CON UN AMICO
      la prima volta il programma scarica cloudflared (gratis, senza account), poi il link cambia da solo.
   4. Se chiudi la pagina o cade la rete, riapri lo stesso link: torni al tuo posto.
 
+LA PRIMA VOLTA
+  In cima alla casa premi "Partita guidata": si gioca subito contro un bot che sbaglia spesso, e un aiuto spiega ogni cosa quando serve.
+
 CONTRO IL BOT
-  Scegli "Il bot". Quattro livelli.
+  Scegli "Il bot". Quattro livelli. La lampadina ti dà un consiglio.
 
 DOVE STANNO LE PARTITE
   Nella cartella "partite". Se chiudi il programma a metà, la ritrovi in "Riprendi una partita".
@@ -27,3 +30,4 @@ COMANDI
 Unofficial pitch prototype. Warhammer 40,000 and all faction and unit names are trademarks of Games Workshop Ltd.
 Undaunted is a trademark of Osprey Games. No affiliation or endorsement is implied.
 Caratteri: Zilla Slab e Saira Stencil One, licenza SIL Open Font 1.1. Pacchetto ws, licenza MIT.
+Suoni di carte, dadi e pedine: Casino Audio di Kenney (www.kenney.nl), licenza CC0.

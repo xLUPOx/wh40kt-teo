@@ -3,7 +3,7 @@ export const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document)
 export const el = (h, r) => { const t = document.createElement('template'); t.innerHTML = h.trim(); const e = t.content.firstElementChild; r?.append(e); return e; };
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 // su uno schermo da toccare non si clicca
-const DITA = globalThis.matchMedia?.('(pointer:coarse)').matches; export const dita = t => DITA ? t.replace(/\bclicca/g, 'tocca').replace(/\bClicca/g, 'Tocca') : t;
+export const DITA = globalThis.matchMedia?.('(pointer:coarse)').matches; export const dita = t => DITA ? t.replace(/\bclicca/g, 'tocca').replace(/\bClicca/g, 'Tocca') : t;
 export const attendi = ms => new Promise(r => setTimeout(r, ms));
 export const memoria = { leggi(k, d = null) { try { const v = localStorage.getItem('u40k.' + k); return v === null ? d : JSON.parse(v); } catch { return d; } }, scrivi(k, v) { try { localStorage.setItem('u40k.' + k, JSON.stringify(v)); } catch { /* la pagina funziona anche senza ricordare */ } } };
 const I = (d, x = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${x}>${d}</svg>`;

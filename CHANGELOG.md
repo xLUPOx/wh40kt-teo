@@ -11,6 +11,10 @@ Due persone finte che non conoscevano le regole hanno provato il gioco solo guar
 - **La mano:** carte più grandi, e si passa da una all'altra senza che quella alzata copra le vicine. Sul telefono quattro carte ci stanno intere.
 - **"Hai ancora 4 carte da giocare. Passi lo stesso?"** resta finché non rispondi.
 - **Il "?"** accanto alla riga spiega l'azione scelta in italiano, e da lì si va alla voce del rulebook.
+- **Sul telefono:** l'aiuto si sposta in fondo mentre scegli il bersaglio, la mappa si avvicina ai bersagli, quando sono fitti ci sono anche i bottoni con il nome, e tenendo premuta un'azione leggi che cosa fa.
+- **Inspire e simili:** la carta da ripetere si sceglie in una finestra, a grandezza leggibile.
+- **Suoni:** carte, dadi e pedine sono registrazioni di Kenney (CC0), il resto è fatto dal programma. Si spengono o si abbassano da Aspetto.
+- **Alla fine** la finestra dice anche il punteggio.
 - **Una partita senza preparazione non si riprendeva** dopo aver chiuso il programma: corretto.
 - **Il motore è quello del simulatore corretto:** le stesse partite, mossa per mossa.
 
