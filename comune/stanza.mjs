@@ -33,6 +33,8 @@ export class Stanza {
     if (c.ruolo === 's') { if (m.t === 'modulo') { this.partita?.cmd_modulo('s:' + (testo(m.io, 16) || codice(6)), { dati: { ...m.dati, nome: c.nome || 'Spettatore' } }); return; } c.manda({ t: 'no', testo: 'Stai solo guardando.' }); return; }
     if (m.t === 'fazione') { if (this.partita) return c.manda({ t: 'no', testo: 'La partita è già cominciata.' }); const f = m.f === -1 ? Math.floor(Math.random() * this.amb.dati.fazioni.length) : m.f; if (!Number.isInteger(f) || f < 0 || f >= this.amb.dati.fazioni.length) return; const p = this.sala.posti[c.ruolo]; p.f = f; if (m.nome) p.nome = testo(m.nome, 24); this.forse(); this.salva(null); this.sale(); this.muovi(); return; }
     if (!this.partita) return; if (Number.isInteger(m.n) && m.n !== this.partita.registro.length && m.t !== 'modulo') { c.manda({ t: 'no', testo: '', vecchio: true, v: this.partita.vista(c.ruolo) }); return; }      // la pagina era indietro: riceve lo stato e riprova
+    // il consiglio c'e' solo contro il bot: in due sarebbe un aiuto che l'altro non vede
+    if (m.t === 'consiglio') { const p = this.partita; let r = null; if (p.conf.posti.some(x => x.tipo === 'bot')) try { r = p.consiglio(c.ruolo); } catch (x) { console.error(this.id, 'consiglio', x); } c.manda({ t: 'consiglio', n: p.registro.length, ...(r || { niente: true }) }); return; }
     let e; try { e = this.partita.comando(c.ruolo, m); } catch (x) { console.error(this.id, x); e = 'Qualcosa non ha funzionato: ' + x.message; } if (e) c.manda({ t: 'no', testo: e, v: this.partita.vista(c.ruolo) }); this.muovi(); }
   sale() { for (const c of this.clienti) this.tutto(c); }
   // il bot gioca un passo per volta, cosi' le altre stanze non aspettano

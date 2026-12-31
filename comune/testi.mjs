@@ -14,7 +14,7 @@ export function unita(x, l, u, st) { if (u >= 20) return 'il Portal'; const n = 
 export const datiCarta = (x, l, k, st = x.st) => { const c = x.f[l].carte[k]; return st && c?.u >= 0 && (st.lati[l].asc >> c.u) & 1 && x.f[l].nere ? x.f[l].nere[k] : c; };
 export function carta(x, l, k, st) { const c = datiCarta(x, l, k, st); if (!c) return 'una carta'; if (c.cat === 8) return 'Fog of War'; const v = / \(([^)]+)\)/.exec(c.nome)?.[1]; if (c.u >= 0) return unita(x, l, x.f[l].unita[c.u].slot > 1 ? x.f[l].unita[c.u].grp : c.u, st).replace(/ \(1\)$/, '') + (v ? ` (${v})` : ''); return c.nome.replace(/ #\d+$/, ''); }
 const SENZAX = new Set([K.CONTROL, K.RECON, K.PRECON, K.OATH, K.SMOKE, K.OVERWATCH, K.PORTAL, K.DESPOIL, K.PACT, K.TELEPORT, K.FORESEE, K.SURGE, K.SHADOW, K.TRENCH, K.PUTBACK, K.TORMENT, K.PLUS1]);
-export const nomeAzione = (x, k, n = 0) => k === K.HUNKER ? 'Hunker down' : k === K.READYSELF ? 'Ready' : k === K.FORESEE ? 'Foresight' : (x.dati.tipi[k] || '') + (n > 0 && !SENZAX.has(k) && !(k === K.CONCEAL && n < 2) ? ' ' + n : '');
+export const nomeAzione = (x, k, n = 0) => k === K.HUNKER ? 'Hunker down' : k === K.READYSELF ? 'Ready' : k === K.FORESEE ? 'Foresight' : k === K.OATH ? 'Oath of Moment' : (x.dati.tipi[k] || '') + (n > 0 && !SENZAX.has(k) && !(k === K.CONCEAL && n < 2) ? ' ' + n : '');
 export const prob = (tn, dadi, facce = 10) => { const p = tn <= 1 ? 1 : tn > facce ? 1 / facce : (facce + 1 - tn) / facce; return 1 - (1 - p) ** dadi; };
 export const perc = (tn, dadi, facce) => { const p = Math.round(prob(tn, dadi, facce) * 100); return (p >= 100 ? '>99' : p) + '%'; };
 const elenco = v => v.length < 2 ? v.join('') : v.slice(0, -1).join(', ') + ' e ' + v[v.length - 1];

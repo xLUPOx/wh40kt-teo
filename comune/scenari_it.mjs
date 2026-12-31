@@ -20,3 +20,9 @@ export const SCENARI_IT = {
 export const FULL_ROUT = 'Full Rout: nessuna unità Control del nemico può più agire sulla mappa. Sono tutte in rotta, Fallen o fuori.';
 // mette l'italiano al posto dell'inglese in quello che mostrano la casa e il tavolo
 export function inItaliano(scenari) { for (const c of scenari) { const t = SCENARI_IT[c.n]; if (!t) continue; c.obiettivi.forEach((o, i) => { o.testo = t.ob[i]; o.chi = t.chi?.[i] || 'Player ' + (i + 1); }); c.speciali = t.sp || []; } return scenari; }
+// lo stesso obiettivo detto a chi gioca: "Vinci se controlli..."
+const TU = [['Vince se controlla', 'Vinci se controlli'], ['Vince se prende', 'Vinci se prendi'], ['Vince se arriva', 'Vinci se arrivi'], ['Vince se mette', 'Vinci se metti'], ['Vince se evacua', 'Vinci se evacui'], ['Vince se chiama', 'Vinci se chiami'], ['Vince con', 'Vinci con'], ['Finché controlla', 'Finché controlli'], ['Se prende il faro, prende', 'Se prendi il faro, prendi'], ['round fa 1 punto', 'round fai 1 punto'], ['che controlla e su cui ha', 'che controlli e su cui hai']];
+export const inSeconda = t => TU.reduce((a, [x, y]) => a.replaceAll(x, y), t);
+// quello che serve sapere in piu' la prima volta che si gioca lo scenario, per ognuno dei due lati
+const RO = 'Full Rout vuol dire che nessuna unità Control del nemico può più agire: la sua fanteria è tutta in rotta o fuori.', RS = 'Una reliquia è al sicuro quando prendi il controllo della sua tessera con Control.', PV = 'Alla fine di ogni round segni i punti delle tessere che controlli.';
+export const IN_PIU = { 1: [RO, RO], 5: [RS, RS], 6: [RO, RO], 8: [PV, PV], 9: ['', 'Dal round 4, alla fine di ogni round, se controlli il Pad in C2 e hai lì un’unità pronta, puoi mettere in salvo una sua carta.'], 11: [RS, RS], 14: [RO, RO], 15: ['', 'Un colpo parte alla fine di ogni round in cui il Player 1 controlla meno di 2 colline.'] };

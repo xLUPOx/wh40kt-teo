@@ -5,7 +5,7 @@ import { tessera, unita, carta, nomeAzione, prob, datiCarta } from '../comune/te
 const T = (n, t, x = {}) => ({ n, v: 't' + t, tipo: 'tessera', t, ...x }), U = (n, l, u, x = {}) => ({ n, v: 'u' + l + '-' + u, tipo: 'unita', l, u, ...x }), W = (n, v, testo, x = {}) => ({ n, v: 'w' + v, tipo: 'testo', testo, ...x }), Q = (n, k, x = {}) => ({ n, v: 'k' + k, tipo: 'carta', k, ...x });
 const TESSERA = new Set([K.GRENADE, K.BOMB, K.AREAS, K.TILES]);
 // due tessere si toccano? Una strada che salta fra due che non si toccano passa da un Portal: non e' un pericolo, ma va detto
-const vicine = (x, a, b) => { const p = x.sc.t[a], q = x.sc.t[b]; return (p.c === q.c && Math.abs(p.y - q.y) === 2) || (Math.abs(p.c - q.c) === 1 && Math.abs(p.y - q.y) <= 1); };
+export const vicine = (x, a, b) => { const p = x.sc.t[a], q = x.sc.t[b]; return (p.c === q.c && Math.abs(p.y - q.y) === 2) || (Math.abs(p.c - q.c) === 1 && Math.abs(p.y - q.y) <= 1); };
 const salti = (x, da, via) => via.reduce((n, t, i) => n + !vicine(x, i ? via[i - 1] : da, t), 0);
 
 export class Scelta {

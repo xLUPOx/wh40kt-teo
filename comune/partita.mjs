@@ -81,6 +81,13 @@ export class Partita {
     if (this.fase === 'offerta') { const k = this.offerte[i] === -2 ? -2 : this.M.botOfferta(i, liv); this.blob = this.M.byte(); this.offerte[i] = k === -1 ? -1 : k; this.conferma[i] = true; if (this.conferma[0] && this.conferma[1]) this.scopri(); else this.suAggiorna(null); return true; }
     const m = this.M.botMossa(i, liv); this.blob = this.M.byte(); if (m) this.esegui({ chi: i, tipo: 'azione', campi: m.campi, rec: m.reclute.filter(k => k >= 0) }, []); else this.esegui({ chi: i, tipo: 'fine' }, []); return true; }
 
+  // che cosa giocherebbe il bot al posto di una persona, con quello che vede lei. Il motore lavora su una copia: la partita non cambia
+  consiglio(i, liv = 1) {
+    if (this.fase === 'offerta' && !this.conferma[i] && this.umano(i)) { if (this.offerte[i] === -2) return null; this.M.metti(this.blob); const k = this.M.botOfferta(i, liv); return this.st.lati[i].mano[k] ? { offerta: k } : null; }
+    const ops = this.opzioni(i); if (!ops?.length) return null; this.M.metti(this.blob); const m = this.M.botMossa(i, liv); if (!m) { const z = ops.findIndex(q => q[0][C.k] === K.SKIP); return this.st.lati[i].sospesi.length ? z >= 0 ? { op: z, rec: [] } : null : { fine: true }; }
+    const b = m.campi, arrivo = o => o[C.np] ? o[C.p0 + o[C.np] - 1] : -1; let best = -1, punti = -1; ops.forEach(([o], z) => { let s = 0; if (o[C.card] === b[C.card]) s += 50; if (o[C.k] === b[C.k]) s += 40; if (o[C.ai] === b[C.ai]) s += 10; if ((o[C.flags] & 1) === (b[C.flags] & 1)) s += 6; for (const c of ['u', 'tu', 'tt', 'ct', 'place', 'k2', 'cost', 'x']) if (o[C[c]] === b[C[c]]) s += 5; if (arrivo(o) === arrivo(b)) s += 8; if (s > punti) punti = s, best = z; });
+    return { op: best, rec: m.reclute.filter(k => k >= 0) }; }
+
   // ---- quello che si puo' vedere. chi: 0, 1, oppure 's' per chi guarda
   vistaSt(st, chi) { if (!st || chi === 's' || this.fase === 'finita') return st; const v = { ...st, lati: st.lati.slice() }, j = 1 - chi, L = { ...st.lati[j] }; const due = this.dati?.fazioni[L.f]?.due, dk = this.dati?.fazioni[L.f]?.carte; L.manoN = somma(L.mano); L.mazzoN = somma(L.mazzo); if (due && dk) L.manoD = [0, 1].map(d => L.mano.reduce((a, n, k) => a + (dk[k].dk === d ? n : 0), 0)); L.coperte = L.mazzo.map((n, k) => n + L.mano[k]); L.mazzo = null; L.mano = null; L.cima = -1; v.lati[j] = L; return v; }
   vistaEv(ev, chi) { if (chi === 's' || this.fase === 'finita') return ev; const o = []; for (const e of ev) { if (e[0] === 'obbligo' && e[1] !== chi) continue; if (e[0] === 'pesca' && e[1] !== chi && e[2] >= 0) { o.push(['pesca', e[1], -1, e[3]]); continue; } if (e[0] === 'gioca' && e[1] !== chi && e[2 + C.k] === K.PUTBACK) { const x = e.slice(); x[2 + C.x] = -1; o.push(x); continue; } o.push(e); } return o; }
