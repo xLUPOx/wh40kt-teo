@@ -9,7 +9,7 @@ const MUOVE = new Set([K.MOVE, K.LEAD, K.GMOVE, K.GUIDE, K.CUT]), TESTI = {
   fate: 'Il Fate Die mostra un simbolo. Una carta con lo stesso simbolo ha un’azione più forte: puoi usarlo su una carta per turno, finché l’iniziativa non cambia mano.',
   offerta: 'Conta il numero in alto a sinistra: chi offre il più alto gioca per primo in questo round. La carta offerta non agisce, quindi offri quella che ti serve meno.',
   fog: 'Fog of War non ha azioni: puoi offrirla per l’iniziativa, o toglierla dal gioco con Recon.',
-  turno: (tel, bot) => `Ogni carta fa agire la pedina con lo stesso nome. ${tel ? 'Toccala per vederla grande, poi tocca un’azione con il bordo colorato: una sola per carta.' : 'Passaci sopra per vederla grande e passa sulle azioni per sapere che cosa fanno. Clicca quella che vuoi: una sola per carta.'}${bot ? ` Se non sai che cosa fare, c’è ${tel ? 'la lampadina' : 'Consiglio'}.` : ''}`,
+  turno: (tel, bot) => `Ogni carta fa agire la pedina con lo stesso nome. ${tel ? 'Toccala per vederla grande, poi tocca un’azione con il bordo colorato: una sola per carta. Se la tieni premuta leggi che cosa fa.' : 'Passaci sopra per vederla grande e passa sulle azioni per sapere che cosa fanno. Clicca quella che vuoi: una sola per carta.'}${bot ? ` Se non sai che cosa fare, c’è ${tel ? 'la lampadina' : 'Consiglio'}.` : ''}`,
   mossa: 'Si entra solo nelle tessere che hai già esplorato, quelle con il binocolo del tuo colore. Per esplorarne altre serve Scout.',
   scout: 'Una tessera esplorata resta aperta a tutte le tue unità. In cambio prendi una carta Fog of War, che occupa un posto in mano.',
   bersaglio: 'Il numero da fare è la Difesa del bersaglio, più la Copertura della sua tessera, più la distanza. Da vicino si colpisce meglio.',

@@ -1,5 +1,19 @@
 # Novità
 
+## 0.3.0, 31 dicembre 2026: fluidità e chiarezza (giro 3)
+Due persone finte che non conoscevano le regole hanno provato il gioco solo guardando lo schermo, una dal PC e una dal telefono. Quasi tutto quello che segue viene da lì.
+- **Partita guidata:** un bottone in cima alla casa. Si gioca subito contro un bot che sbaglia spesso, con mani d'inizio scelte, e un aiuto spiega ogni cosa la prima volta che serve, a cominciare da come si vince.
+- **Consiglio:** contro il bot, la lampadina dice che cosa giocherebbe lui al tuo posto, perché, e lo fa per te se vuoi. Non guarda le carte del nemico.
+- **Che cosa è appena successo:** sotto la riga di che cosa fare resta scritto l'ultimo tiro, che cosa ha combinato l'altro nel suo turno, chi comincia e perché. Quando perdi una carta leggi chi ti ha colpito e con quali dadi.
+- **Il turno dell'altro si rilegge:** sotto ogni carta che ha giocato c'è l'azione e com'è andata; passandoci sopra la mossa si ridisegna sulla mappa.
+- **Fine del round:** ogni obiettivo mostra quanto ha reso e a chi, poi salgono i punti.
+- **Meno clic e meno attese:** le pescate sono tre volte più veloci, si può scegliere la carta dopo mentre la pedina si muove, il turno senza altre mosse finisce da solo, la strada si sceglie toccando la tessera da cui passare.
+- **La mano:** carte più grandi, e si passa da una all'altra senza che quella alzata copra le vicine. Sul telefono quattro carte ci stanno intere.
+- **"Hai ancora 4 carte da giocare. Passi lo stesso?"** resta finché non rispondi.
+- **Il "?"** accanto alla riga spiega l'azione scelta in italiano, e da lì si va alla voce del rulebook.
+- **Una partita senza preparazione non si riprendeva** dopo aver chiuso il programma: corretto.
+- **Il motore è quello del simulatore corretto:** le stesse partite, mossa per mossa.
+
 ## 0.2.0, 31 dicembre 2026: tutto il gioco (giro 2)
 - **Nove fazioni e quindici scenari provati uno per uno:** 209 regole del rulebook e dello scenario book hanno la loro prova automatica.
 - **Sei regole corrette** dove il simulatore non seguiva i libri (l'elenco è in `DOMANDE.md`, punto 16).

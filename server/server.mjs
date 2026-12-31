@@ -15,7 +15,7 @@ import { racconto, NOME, NOTA } from '../comune/testi.mjs';
 import { Archivio } from './archivio.mjs';
 import { Tunnel } from './tunnel.mjs';
 const QUI = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), WEB = path.join(QUI, 'web');
-const TIPI = { '.html': 'text/html; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.wasm': 'application/wasm', '.ogg': 'audio/ogg', '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json' };
+const TIPI = { '.html': 'text/html; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.wasm': 'application/wasm', '.ogg': 'audio/ogg', '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json' };
 
 export async function avvia({ porta = +process.env.PORTA || 4040, partite = process.env.PARTITE || path.join(QUI, 'partite'), apri = false, zitto = false } = {}) {
   const M = await apriMotore(fs.readFileSync(path.join(QUI, 'motore/motore.wasm'))), leggiJson = f => JSON.parse(fs.readFileSync(path.join(WEB, f), 'utf8')), dati = leggiJson('dati/catalogo.json'), scenari = leggiJson('dati/scenari.json'), arch = new Archivio(partite), stanze = new Map(), tunnel = new Tunnel();
