@@ -47,8 +47,9 @@ struct Tav : Tavolo {
     if (t == E_ATTACCO) { nb = 0; at[0] = a; at[1] = b_; at[2] = c_; at[3] = d; at[4] = e; } if (t == E_BERSAGLIO && nb < 24) b[nb++] = {a, b_, c_, d, e & 255, (e >> 8) & 255, e >> 16, false};
     dico(EN[t], {a, b_, c_, d, e}); }
   // risposta gia' data, o domanda
+  int guarda() const override { return !fermo && i < n ? IN[da + i] : -1; }      // la prossima risposta, senza prenderla
   int scegli(const Game& g, int tipo, int chi, const int* op, int m, int df, int a, int b_) override { if (fermo || !Q.um[chi]) return df;
-    if (i < n) { const int v = IN[da + i++]; for (int z = 0; z < m; z++) if (op[z] == v) { dico("scelta", {tipo, chi, v}); return v; } errore = 1; fermo = true; return df; }
+    if (i < n) { const int v = IN[da + i++]; for (int z = 0; z < m; z++) if (op[z] == v || (tipo == D_GRUPPO && v >= 0 && op[z] >= 0 && (op[z] & Game::GRUPPO_V) == (v & Game::GRUPPO_V))) { dico("scelta", {tipo, chi, op[z]}); return op[z]; } errore = 1; fermo = true; return df; }
     fermo = true; string tieni; tieni.swap(OUT); OUT = "{"; kt("tipo", DN[tipo]); kv("chi", chi); lista("op", op, m); kv("df", df); kv("a", a); kv("b", b_); OUT += '}'; dom = OUT; OUT.clear(); statoJson(Q); st = OUT; OUT.swap(tieni); (void)g; return df; }
   // da che cosa e' fatto il numero da raggiungere: Difesa, Trincea, Copertura, Fumo, Distanza, Insieme, Veleno, Oath, altri bonus
   void parti(const Game& g, int j, int u, int tn, int* v) const { for (int z = 0; z < 9; z++) v[z] = 0; if (j < 0) { if (cosa[0] == 'm') v[0] = g.ui(c[0], c[1]).df; else { const int y = cosa[0] == 'o' ? 1 - c[0] : 0, w = cosa[0] == 'o' ? c[2] : c[1]; mis(g, 1 - y, y, w, cosa[0] == 'o' ? g.dist(g.s[c[0]].u[c[1]].t, c[3]) : 0, false, cosa[0] == 'o' ? g.s[c[0]].u[c[1]].t : -1, v); } }
@@ -136,6 +137,7 @@ static bool inesperto(Player& p, const Game& g, int i, Mano q, Opt& o) { vector<
     if (az.empty() || az[0][0]->v < -.05) continue; size_t y = 0; while (y + 1 < az.size() && az[y + 1][0]->v > -2 && p.rng.below(1000) < q.errore) y++; size_t x = 0; while (x + 1 < az[y].size() && x < 3 && p.rng.below(1000) < q.errore) x++; if (az[y][x]->v < -2) x = 0; o = az[y][x]->o; return true; }
   for (auto& z : sc) if (z.v > -.05) { o = z.o; return true; } return false; }
 // quanto vale per il bot ogni mossa che puo' fare adesso, da sola: [[campi, valore in millesimi], ...]. Solo per capire perche' sceglie
+FUORI(opzioni_tutte) int opzioni_tutte(int i) { TUTTE = true; const int n = opzioni(i); TUTTE = false; return n; }      // con ogni strada, anche quelle che valgono uguale: per controllare quella disegnata a mano
 FUORI(valori) int valori(int i, int liv) { puntatori(P); tabelle(P.g.s[0].f); tabelle(P.g.s[1].f); Game g = nascosta(P, i); Player p(vero(g.s[i].f, g.sc, liv), 1); p.rng = P.rb[i]; p.resalt(); p.prep(g, i); vector<Player::Sc> sc; p.scored(g, i, sc); OUT = "["; for (size_t z = 0; z < sc.size(); z++) { if (z) OUT += ','; int32_t w[CAMPI]; metti(sc[z].o, w); OUT += "[["; for (int y = 0; y < CAMPI; y++) { if (y) OUT += ','; num(w[y]); } OUT += "],"; num((int)std::lround(sc[z].v * 1000)); OUT += ']'; } OUT += ']'; return OUT.size(); }
 FUORI(prova_mano) void prova_mano(int ordine, int errore) { PROVA_MANO = {ordine, errore}; }
 FUORI(prova_due) void prova_due(int centesimi, int lock, int op) { PROVA_DUE = centesimi / 100.0; PROVA_LOCK = lock; PROVA_OP = op; }

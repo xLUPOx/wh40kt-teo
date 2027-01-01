@@ -75,5 +75,5 @@ textarea{resize:vertical;min-height:74px}
 .pz .sq-A text,.pz .sq-B text,.pz .sq-C text{fill:currentColor}
 .fd-wrath{color:#b3261e} .fd-strat{color:#96650a} .fd-warp{color:#6b3fa0}
 @keyframes batte{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-@keyframes appare{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes appare{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes dall-alto{from{opacity:0;transform:translateY(-110%)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

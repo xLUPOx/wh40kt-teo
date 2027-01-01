@@ -12,10 +12,12 @@ export function percheNemico(x, st, l, o, da, u) {
   if (d && N.cond?.[u] & 4) return `${chi} ha Stealth: si colpisce solo dalla sua tessera.`; if (d < lo) return `${n} è troppo vicina: ${nome} colpisce da ${lo} ${lo === 1 ? 'tessera' : 'tessere'} di distanza in su.`; if (d > hi) return hi ? `${n} è a ${d} tessere: ${nome} arriva al massimo a ${hi}.` : `${nome} colpisce solo nella tua tessera.`;
   return k === K.SUPPRESS ? `${chi} non può essere soppressa.` : `${chi} non si può colpire con questa azione.`; }
 // perche' un'unita' non puo' finire in una tessera col movimento scelto. o: una mossa di quell'azione; da: dov'e' adesso
-const MUOVE = new Set([K.MOVE, K.SCOUT, K.STALK]), LIBERO = new Set([K.SCOUT, K.STALK, K.EXPLORE, K.JUMP]);
+const MUOVE = new Set([K.MOVE, K.SCOUT, K.STALK]); export const LIBERO = new Set([K.SCOUT, K.STALK, K.EXPLORE, K.JUMP]);
+// il movimento che c'e' dentro un'azione, e di quante tessere: Move 2 per un Assault di una carta con Move 2
+export function movimento(x, st, l, o) { if (!COMBO.has(o[C.k])) return [o[C.k], o[C.x]]; const az = datiCarta(x, l, o[C.card], st).a, bk = az.find(a => a[0] === K.BACKSTEP); return o[C.k] === K.BACKSTEP && bk?.[1] > 0 ? [K.MOVE, 1] : az.find(a => o[C.k] === K.REPO && a[0] === K.TELEPORT) || az.find(a => MUOVE.has(a[0])) || [K.MOVE, 1]; }
 export function percheTessera(x, st, l, o, da, t) {
-  const L = st.lati[l], n = tessera(x, t), az = COMBO.has(o[C.k]) ? datiCarta(x, l, o[C.card], st).a : null, bk = az?.find(a => a[0] === K.BACKSTEP), [k, passi] = !az ? [o[C.k], o[C.x]] : o[C.k] === K.BACKSTEP && bk?.[1] > 0 ? [K.MOVE, 1] : az.find(a => o[C.k] === K.REPO && a[0] === K.TELEPORT) || az.find(a => MUOVE.has(a[0])) || [K.MOVE, 1];
-  const mossa = nomeAzione(x, k, passi), nome = az ? `${nomeAzione(x, o[C.k])} (${mossa})` : mossa;
+  const L = st.lati[l], n = tessera(x, t), [k, passi] = movimento(x, st, l, o);
+  const mossa = nomeAzione(x, k, passi), nome = COMBO.has(o[C.k]) ? `${nomeAzione(x, o[C.k])} (${mossa})` : mossa;
   if (x.sc.t[t].x) return `${n} non si può attraversare.`; if (L.u.filter(q => q && q[0] === t).length >= 5) return `In ${n} ci sono già 5 tue pedine: non c’è posto.`;
   if (k === K.TELEPORT) return `${nome} va solo in una tessera esplorata che non sia un obiettivo.`; if (!L.mk[t] && !LIBERO.has(k)) return `${n} non è esplorata: ${nome} va solo su tessere esplorate o controllate. Prima serve Scout.`;
   const u = o[C.u], chi = x.f[l].unita[u]; if (chi?.syn === 1 && L.cond && !(L.cond[u] & 1)) return `${unita(x, l, u)}: fuori da Synapse può solo avvicinarsi a chi glielo dà, e ${n} non è più vicina.`;

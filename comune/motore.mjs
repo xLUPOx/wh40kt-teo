@@ -35,6 +35,7 @@ export async function apriMotore(bytes) {
     fineTurno(chi, risp = []) { entra([0, ...risp]); const c = X.comando(3, chi, risp.length); return { codice: c, ...JSON.parse(esce()) }; },
     scopri() { entra([0]); const c = X.comando(4, 0, 0); return { codice: c, ...JSON.parse(esce()) }; },
     opzioni(chi) { X.opzioni(chi); return JSON.parse(esce()); },
+    opzioniTutte(chi) { X.opzioni_tutte(chi); return JSON.parse(esce()); },
     reclutabili(chi, tipo, sq) { X.reclutabili(chi, tipo, sq); return JSON.parse(esce()); },
     botOfferta: (chi, liv) => X.bot_offerta(chi, liv),
     botMossa(chi, liv) { if (!X.bot_mossa(chi, liv)) return null; const v = legge(NC + 5); return { campi: v.slice(0, NC), reclute: v.slice(NC + 1, NC + 1 + v[NC]) }; },
