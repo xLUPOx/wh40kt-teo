@@ -42,7 +42,7 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 | 5. Online che non si rompe | fatto, consegnato il 1 gennaio 2027 |
 | 5 bis. Correzioni dalla partita di Matteo (0.5.1) | fatto, consegnato il 1 gennaio 2027 alle 03:33 |
 | 6. Bot | cominciato e messo da parte in `git stash` (livelli e ritmo): si riprende adesso |
-| 7. Memoria (0.6.0) | fatto, chiesto da Matteo prima del giro 6: partite salvate, rivederle, rapporto, numeri e appunti |
+| 7. Memoria (0.6.0) | fatto, consegnato il 1 gennaio 2027 alle 04:20, chiesto da Matteo prima del giro 6: partite salvate, rivederle, rapporto, numeri e appunti |
 | 8. Prova generale | da fare |
 
 ## Decisioni di Matteo
@@ -59,7 +59,7 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
   - Il simulatore nel Project (`undaunted40k_project/sim40k_bilanciamento/`) ha ancora le regole di prima per scenario 15, Bolster e rotta.
 
 ## Dove si gioca
-- Partita contro il bot, da provare subito: artifact `deb5d0f5-803b-42fc-986e-bc58df6e5985` (https://claude.ai/artifact/UW54aUbLWouFZSKTDAxSg4), privato di Matteo. Si aggiorna con `publish_files`, stesso slug.
+- Partita contro il bot, da provare subito: artifact `deb5d0f5-803b-42fc-986e-bc58df6e5985` (https://claude.ai/artifact/UW54aUbLWouFZSKTDAxSg4), privato di Matteo. Si aggiorna con `publish_files`, stesso slug. Versione 0.6.0: `1798773377-d5ee`.
 - In due: lo zip fatto da `strumenti/impacchetta.py`.
 
 ## Non provato
