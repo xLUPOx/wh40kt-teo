@@ -2,14 +2,14 @@
 import { el, $, $$, esc, ICONE, memoria } from './dom.mjs';
 import { stileFazione } from './carte.mjs';
 import * as P from './pezzi.mjs';
-import { contesto, punteggio, durata, MOTIVO } from '../comune/testi.mjs';
+import { contesto, punteggio, durata, comeFinita } from '../comune/testi.mjs';
 const FILTRI = [['tutte', 'Tutte'], ['finite', 'Finite'], ['aperte', 'Da finire']], giorno = t => { const d = new Date(t), o = new Date(), ieri = new Date(o - 864e5), g = x => x.toDateString(); return g(d) === g(o) ? 'Oggi' : g(d) === g(ieri) ? 'Ieri' : d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', ...(d.getFullYear() !== o.getFullYear() ? { year: 'numeric' } : {}) }); }, ora = t => new Date(t).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
 const sta = { tutte: () => true, finite: x => x.stato === 'finita', aperte: x => x.stato !== 'finita' };
 
 // com'e' finita, detto a chi guarda l'elenco: a me si da' del tu
 export function esito(x, dati) {
   if (x.stato === 'sala') return 'Aspetta ancora un giocatore'; if (x.stato !== 'finita') return `Da finire, round ${Math.max(1, x.round)}`; const sc = dati.scenari.find(s => parseInt(s.nome) === x.n), c = contesto(dati, { sc: sc.id, n: x.n, fazioni: x.posti.map(p => p.f), posti: x.posti }), pt = punteggio(c, x.punti, x.vince);
-  return (x.vince < 0 ? 'Nessun vincitore' : x.vince === x.io ? MOTIVO[x.motivo].replace(/^ha /, 'Hai ').replace(/^l’avversario/, 'Hai vinto: l’avversario') : `${c.nomi[x.vince]} ${MOTIVO[x.motivo]}`) + (pt ? `, ${pt}` : ''); }
+  return (x.vince < 0 ? 'Nessun vincitore' : comeFinita(c.nomi, x.vince, x.motivo, x.io)) + (pt ? `, ${pt}` : ''); }
 
 export class Partite {
   // casa: la pagina di casa. o: { elenco(), apri(x), scarica(x, tipo), togli(x), riprendi(x), rivedi(arch) }

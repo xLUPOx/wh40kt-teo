@@ -27,7 +27,9 @@ export const elenco = v => v.length < 2 ? v.join('') : v.slice(0, -1).join(', ')
 export const quante = (n, uno, tanti) => n === 1 ? '1 ' + uno : n + ' ' + tanti;
 
 // "Il bot" dentro una frase: al bot, del bot, il bot
-export const bene = s => typeof s === 'string' ? s.replace(/\ba Il bot\b/g, 'al bot').replace(/\bdi Il bot\b/g, 'del bot').replace(/\bda Il bot\b/g, 'dal bot').replace(/([a-zàèéìòù,’)] )Il bot\b/g, '$1il bot') : s;
+export const bene = s => typeof s === 'string' ? s.replace(/\ba Il bot\b/g, 'al bot').replace(/\bdi Il bot\b/g, 'del bot').replace(/\bda Il bot\b/g, 'dal bot').replace(/([a-zàèéìòù,:’)] )Il bot\b/g, '$1il bot') : s;
+// com'e' finita, in una frase senza punto. io: il lato di chi legge, se giocava: a lui si da' del tu. corta: sotto un titolo che dice gia' chi ha vinto
+export const comeFinita = (nomi, w, motivo, io = -1, corta = false) => { if (w < 0) return 'La partita finisce senza vincitore'; if (motivo === 4) { const perche = io === 1 - w ? 'non hai più carte unità' : `${nomi[1 - w]} non ha più carte unità`; return bene(corta ? perche[0].toUpperCase() + perche.slice(1) : `${w === io ? 'Hai vinto' : nomi[w] + ' vince'}: ${perche}`); } const t = MOTIVO[motivo] || 'ha vinto'; return bene(w === io ? t.replace(/^ha /, 'Hai ') : `${nomi[w]} ${t}`); };
 
 // ---- la frase che apre un'azione
 export function fraseGioca(x, e) { const l = e[1], o = e.slice(2), k = o[C.k], chi = x.nomi[l], c = carta(x, l, o[C.card]), u = o[C.u] >= 0 && o[C.u] < 20 ? unita(x, l, o[C.u]) : c, t = o[C.tt], a = o[C.tu], pend = o[C.flags] >> 2 & 1;
@@ -55,8 +57,9 @@ function dilla(x, e) { const [q, a, b, c, d, f] = e, N = i => x.nomi[i], U = (l,
 
 // a che punto e' l'obiettivo di un lato: quanto ha, quanto gli serve, che cosa sono. rout: quanto manca al Full Rout
 export function meta(x, W, l) { const s = x.sc, L = W.lati[l], N = W.lati[1 - l], g = s.goal[l] || s.target, F = x.f[1 - l], piedi = F.unita.filter((u, i) => u.control && N.u?.[i] && !N.u[i][2]).length, quanti = piedi === 1 ? 'anca 1 unità Control' : `ancano ${piedi} unità Control`, rout = s.rout[l] ? (s.kind === 2 ? 'M' : 'Full Rout: m') + quanti : ''; const m = { 0: s.lock ? [L.punti, g, 'reliquie'] : [L.punti, g, 'punti obiettivo'], 2: null, 3: l ? [L.score, s.target, 'punti'] : [L.punti, s.goal[0], 'obiettivi'], 5: [L.score, s.target, 'punti vittoria'], 6: l ? [L.score, s.target, 'carte in salvo'] : [L.punti, s.goal[0], 'obiettivi'], 7: l ? [L.score, s.target, 'stelle', W.vince < 0 && N.punti < 2 ? '+1 a fine round' : ''] : [L.punti, 3, 'colline'] }[s.kind]; return { m, rout, piedi }; }
-// il punteggio di una partita in una riga: "4 a 1 reliquie", o ognuno il suo se contano cose diverse. punti: [[sulla mappa, segnati], ...]; primo: di chi si dice per primo
-export function punteggio(x, punti, primo = 0) { if (!punti) return ''; const m = (primo === 1 ? [1, 0] : [0, 1]).map(l => meta(x, { lati: punti.map(([a, b]) => ({ punti: a, score: b })), vince: 0 }, l).m); return !m[0] ? '' : m[0][2] === m[1][2] ? `${m[0][0]} a ${m[1][0]} ${m[0][2]}` : `${m[0][0]} ${m[0][2]} contro ${m[1][0]} ${m[1][2]}`; }
+// il punteggio di una partita in una riga: "4 reliquie a 1", o ognuno il suo se contano cose diverse. punti: [[sulla mappa, segnati], ...]; primo: di chi si dice per primo
+const UNO = { reliquie: 'reliquia', 'punti obiettivo': 'punto obiettivo', punti: 'punto', obiettivi: 'obiettivo', 'punti vittoria': 'punto vittoria', 'carte in salvo': 'carta in salvo', stelle: 'stella', colline: 'collina' };
+export function punteggio(x, punti, primo = 0) { if (!punti) return ''; const m = (primo === 1 ? [1, 0] : [0, 1]).map(l => meta(x, { lati: punti.map(([a, b]) => ({ punti: a, score: b })), vince: 0 }, l).m), d = q => quante(q[0], UNO[q[2]] || q[2], q[2]); return !m[0] ? '' : m[0][2] === m[1][2] ? `${d(m[0])} a ${m[1][0]}` : `${d(m[0])} contro ${d(m[1])}`; }
 // ---- il racconto della partita, da mandare o da rileggere
 const ora = ms => { const m = Math.round(ms / 60000); return m < 60 ? quante(m, 'minuto', 'minuti') : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
 export const durata = ora;

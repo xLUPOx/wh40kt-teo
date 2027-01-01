@@ -1,6 +1,6 @@
 // Rivedere una partita salvata: dal file alle mosse, una per una. Non serve il motore, perche' ogni passo porta i suoi fatti e la differenza con lo stato di prima.
 import { applica, somma, C, K } from './partita.mjs';
-import { contesto, frase, carta, elenco, quante, unita, MOTIVO } from './testi.mjs';
+import { bene, contesto, frase, carta, elenco, quante, unita, comeFinita } from './testi.mjs';
 import { Fatti } from './fatti.mjs';
 const INIZI = new Set(['inizio', 'offerte', 'scopri', 'azione', 'fine']), CHE = new Set([...INIZI, 'fate', 'dopo', 'segue', 'annulla', 'perso']);
 
@@ -22,7 +22,7 @@ export function controlla(a, dati) {
 export function mosse(a, dati) {
   const x = contesto(dati, a.conf), F = new Fatti(x), via = new Set(), M = []; for (const p of a.passi) if (p.che === 'annulla') for (let n = p.a; n <= p.n; n++) via.add(n);
   let st, prima = null; for (const p of a.passi) { st = applica(st, p.d); if (via.has(p.n)) continue; const r = { n: p.n, t: p.t, chi: p.chi ?? null, che: p.che, ev: p.ev, st }, u = M.at(-1); if (!u || INIZI.has(p.che) || u.che === 'inizio' && u.righe.length === 1 && p.che === 'fate') M.push({ che: INIZI.has(p.che) ? p.che : 'fate', chi: r.chi, righe: [r], da: prima || st }); else u.righe.push(r); prima = st; }
-  M.forEach((m, i) => { m.i = i; m.st = m.righe.at(-1).st; m.round = Math.max(1, (m.che === 'fine' ? m.da : m.st).round || 0); for (const r of m.righe) for (const e of r.ev) F.prendi(e, r.n); Object.assign(m, racconta(m, x, F)); }); return { x, M }; }
+  M.forEach((m, i) => { m.i = i; m.st = m.righe.at(-1).st; m.round = Math.max(1, (m.che === 'fine' ? m.da : m.st).round || 0); for (const r of m.righe) for (const e of r.ev) F.prendi(e, r.n); const q = racconta(m, x, F); Object.assign(m, q, { titolo: bene(q.titolo), esito: bene(q.esito) }); }); return { x, M }; }
 
 // che cosa si dice di una mossa: il titolo, com'e' finita, e di chi e' (-1: di tutti e due)
 function racconta(m, x, F) {
@@ -35,7 +35,7 @@ function racconta(m, x, F) {
 function effetti(x, ev, l, dove) { const c = (q, f = () => true) => ev.filter(e => e[0] === q && f(e)), conta = v => { const m = new Map(); for (const k of v) m.set(k, (m.get(k) || 0) + 1); return elenco([...m].map(([k, n]) => (n > 1 ? n + ' ' : '') + carta(x, l, k))); }, p = [dove], via = c('tolta', e => e[1] === l).length, pesca = c('pesca', e => e[1] === l && e[2] >= 0).map(e => e[2]), rec = c('recluta', e => e[1] === l), fog = c('fog', e => e[1] === l).length, suoi = c('fog', e => e[1] !== l).length, su = c('rialza', e => e[1] === l).map(e => unita(x, l, e[2]));
   if (via) p.push('Toglie 1 Fog of War dal gioco.'); if (pesca.length) p.push(`Pesca ${conta(pesca)}.`); if (rec.length) p.push(`Recluta ${conta(rec.map(e => e[2]))}${rec.some(e => e[3]) ? ', in mano' : ''}.`); if (fog) p.push(`Prende ${quante(fog, 'Fog of War', 'Fog of War')}.`); if (suoi) p.push(`${x.nomi[1 - l]} prende ${quante(suoi, 'Fog of War', 'Fog of War')}.`); if (su.length) p.push(`${elenco(su)} ${su.length > 1 ? 'si rialzano' : 'si rialza'}.`); return p.filter(Boolean).join(' '); }
 const maiuscola = s => s ? s[0].toUpperCase() + s.slice(1) + '.' : '';
-export const esitoFinale = (x, st) => st.vince < 0 ? 'La partita finisce senza vincitore.' : `${x.nomi[st.vince]} ${MOTIVO[st.motivo] || 'ha vinto'}.`;
+export const esitoFinale = (x, st) => comeFinita(x.nomi, st.vince, st.motivo) + '.';
 
 // quello che vede chi guarda dopo la mossa i: le due mani scoperte, perche' la partita e' finita
 export function vista(M, i, finita) { const m = M[i], poi = M[i + 1]; return { n: m.righe.at(-1).n + 1, fase: poi ? (poi.che === 'offerte' || poi.che === 'scopri' ? 'offerta' : 'turno') : finita ? 'finita' : 'turno', st: m.st, dom: null, ops: null, annulla: false, fate: [false, false], offerte: { fatta: [false, false], mia: null, tutte: [null, null] } }; }

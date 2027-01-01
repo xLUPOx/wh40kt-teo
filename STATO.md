@@ -68,6 +68,20 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 - Telefoni veri, Firefox e Safari: le prove usano Chrome, anche per la misura del telefono.
 - I suoni all'orecchio: qui si misura solo che escano.
 
+## Le dieci cose più brutte o scomode del giro 7
+1. Rivedendo una partita col telefono di traverso la striscia del tempo era larga zero e la mappa finiva sotto il titolo e sotto i comandi.
+2. Nella finestra bassa la carta offerta finiva sotto la mano.
+3. Con tante carte nell'ultimo turno le righe sotto le carte uscivano tagliate: ora le carte si stringono, e quando non bastano diventano un elenco ("Deathmarks Attack 2, −1 carta").
+4. "Il bot l'avversario non ha più carte unità": la frase era storta nell'elenco, nel rivedere e nella finestra di fine partita.
+5. "Comincia Il bot", "1 colline", "4 a 1 reliquie".
+6. Sul telefono la X per togliere una partita stava da sola su una riga.
+7. I numeri dei round sotto la striscia si toccavano nelle partite lunghe.
+8. Premendo avanti tante volte di fila si andava avanti di una mossa sola.
+9. Un'animazione rotta fermava il tavolo per sempre: ora il tavolo salta alla posizione giusta.
+10. Sul telefono una frase di tre righe copriva la prima riga della mappa.
+
+Le prime, la 3, la 7 e la 10 le misura adesso `prove/scaffale.mjs`: cinque misure di finestra, tre mappe (la più alta, la più larga e lo scenario 15), ventiquattro momenti ciascuna.
+
 ## Le dieci cose più brutte o scomode del giro 5
 1. Una mossa mandata mentre il collegamento cadeva si perdeva in silenzio: adesso aspetta la conferma e riparte.
 2. A ogni ritorno la scelta a metà si cancellava: adesso resta, e quello che è successo intanto si vede succedere.
