@@ -66,10 +66,12 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
   - Il bot può sapere gli scarti, la riserva e la somma di mano e mazzo dell'altro, mai come sono divisi (08:27). Era già così: `nascosta` in `motore/api.cpp`, prova `prove/bot.mjs nascosto`.
   - Low Morale e Lost Synapse si offrono da sole.
   - Le carte usate restano sul tavolo fino a fine turno (il motore era già così: è cambiato come si vede).
-  - Il simulatore nel Project (`undaunted40k_project/sim40k_bilanciamento/`) segue le stesse regole dalle 04:20 del 1 gennaio.
+  - Il simulatore nel Project (`undaunted40k_project/sim40k_bilanciamento/`) segue le stesse regole dalle 04:20 del 1 gennaio. Il bot che prende le reliquie lì è un'opzione in un file a parte, `bot_reliquie.patch`.
+- Alle 09:07 del 1 gennaio 2027: sì alle migliorie 2, 3 e 4 proposte con la 0.8.0 (numeri degli scenari 5 e 11, rulebook in italiano, mappe larghe sul telefono). La 1, una partita vera con un amico, la fa lui.
+- Alle 10:27 ha chiesto se può ospitare dal suo PC senza un server: sì, è già così.
 
 ## Dove si gioca
-- Partita contro il bot, da provare subito: artifact `deb5d0f5-803b-42fc-986e-bc58df6e5985` (https://claude.ai/artifact/UW54aUbLWouFZSKTDAxSg4), privato di Matteo. Si aggiorna con `publish_files`, stesso slug. Versione 0.8.0: `1798790189-dad9` (la 0.7.0 era `1798778335-38c0`).
+- Partita contro il bot, da provare subito: artifact `deb5d0f5-803b-42fc-986e-bc58df6e5985` (https://claude.ai/artifact/UW54aUbLWouFZSKTDAxSg4), privato di Matteo. Si aggiorna con `publish_files`, stesso slug. Versione 0.9.0: `1798797762-8778` (la 0.8.0 era `1798790189-dad9`).
 - In due: lo zip fatto da `strumenti/impacchetta.py`.
 
 ## Non provato
