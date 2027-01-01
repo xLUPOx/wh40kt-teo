@@ -7,6 +7,8 @@
 - **La cronaca** si legge per mosse, con com'è finita ognuna. Anche da lì si salta.
 - **Alla fine della partita** c'è il bottone Rivedi la partita. Vale anche per l'amico e per chi guardava.
 - **Apri un file:** rivede una partita scaricata prima, anche quelle delle versioni vecchie.
+- **Il rapporto di una partita:** iniziativa, carte giocate, tiri a segno e quanti ce n'erano da aspettarsi, carte tolte, tessere, reclute. Poi l'andamento round per round, le carte più giocate e gli appunti di chi c'era.
+- **Numeri,** la terza pagina della casa: tutte le partite finite insieme, per fazione e per scenario, e gli appunti dei moduli raccolti per domanda. Si possono guardare solo quelle fra persone o solo quelle contro il bot.
 - **Nella pagina contro il bot** le partite si salvano nel browser e nello spazio privato del tuo account Claude: le ritrovi anche dal telefono. Prima restava solo l'ultima.
 - Una partita tolta dall'elenco, nel programma, finisce nella cartella `partite/tolte` e non si cancella.
 
