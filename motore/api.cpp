@@ -33,7 +33,7 @@ static void statoJson(const Stato& q) { const Game& g = q.g; OUT += '{'; kv("sc"
     { int v[UN]; for (int u = 0; u < nu; u++) v[u] = !g.on(i, u) ? 0 : (g.inSyn(i, u) ? 1 : 0) | (g.inVox(i, u) ? 2 : 0) | (g.stealthy(i, u) ? 4 : 0) | (g.together(i, u) >= 2 ? 8 : 0) | (g.nosup(i, u) ? 16 : 0); lista("cond", v, nu); }
     OUT += '}'; } OUT += "]}"; }
 
-static const char* EN[] = {"passo", "entra", "lascia", "mina", "minavia", "overwatch", "bersaglio", "persa", "assorbe", "rotta", "caduta", "ritorno", "eliminata", "eroe", "soppressa", "spostata", "esplora", "fog", "controllo", "chiuso", "pesca", "mescola", "recluta", "rialza", "ascesa", "evacua", "strike", "punti", "morale", "indietro", "pedina", "juice", "overload", "fuorirotta", "attacco"};
+static const char* EN[] = {"passo", "entra", "lascia", "mina", "minavia", "overwatch", "bersaglio", "persa", "assorbe", "rotta", "caduta", "ritorno", "eliminata", "eroe", "soppressa", "spostata", "esplora", "fog", "controllo", "chiuso", "pesca", "mescola", "recluta", "rialza", "ascesa", "evacua", "strike", "punti", "morale", "indietro", "pedina", "juice", "overload", "fuorirotta", "attacco", "tolta"};
 static const char* DN[] = {"dadi", "carta", "guardia", "sposta", "gruppo", "ascesa", "evacua", "strike", "variante", "ingresso"};
 
 struct Tav : Tavolo {

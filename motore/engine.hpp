@@ -77,7 +77,7 @@ static const char* RN[] = {"none", "objectives", "full rout", "held objectives",
 // ---- Online (31 December 2026): the choices of a person and the events to show. In the simulator, and while a simulated player plans, TAV is null: every choice is the default one and nothing is told.
 // D_: questions. E_: events, with the numbers that follow the kind
 enum { D_DADI, D_CARTA, D_GUARDIA, D_SPOSTA, D_GRUPPO, D_ASCESA, D_EVACUA, D_STRIKE, D_VARIANTE, D_INGRESSO };      // D_STRIKE and E_STRIKE: only in the games saved before 1 January 2027
-enum { E_PASSO, E_ENTRA, E_LASCIA, E_MINA, E_MINAVIA, E_OVERWATCH, E_BERSAGLIO, E_PERSA, E_ASSORBE, E_ROTTA, E_CADUTA, E_RITORNO, E_ELIMINATA, E_EROE, E_SOPPRESSA, E_SPOSTATA, E_ESPLORA, E_FOG, E_CONTROLLO, E_CHIUSO, E_PESCA, E_MESCOLA, E_RECLUTA, E_RIALZA, E_ASCESA, E_EVACUA, E_STRIKE, E_PUNTI, E_MORALE, E_INDIETRO, E_PEDINA, E_JUICE, E_OVERLOAD, E_FUORIROTTA, E_ATTACCO };
+enum { E_PASSO, E_ENTRA, E_LASCIA, E_MINA, E_MINAVIA, E_OVERWATCH, E_BERSAGLIO, E_PERSA, E_ASSORBE, E_ROTTA, E_CADUTA, E_RITORNO, E_ELIMINATA, E_EROE, E_SOPPRESSA, E_SPOSTATA, E_ESPLORA, E_FOG, E_CONTROLLO, E_CHIUSO, E_PESCA, E_MESCOLA, E_RECLUTA, E_RIALZA, E_ASCESA, E_EVACUA, E_STRIKE, E_PUNTI, E_MORALE, E_INDIETRO, E_PEDINA, E_JUICE, E_OVERLOAD, E_FUORIROTTA, E_ATTACCO, E_TOLTA };
 struct Game; struct Tavolo { virtual int scegli(const Game&, int, int, const int*, int, int df, int = 0, int = 0) { return df; } virtual bool umano(int) const { return false; } virtual void ev(const Game&, int, int = 0, int = 0, int = 0, int = 0, int = 0) {} virtual void tiro(const Game&, int, int, int, int, int) {} virtual void dadi(const Game&, int, int, int, int, const int8_t*, bool) {} };
 static Tavolo* TAV = nullptr;
 static bool UMANO = false;      // the options are being listed for a person: every legal choice, not only the ones a simulated player would look at
@@ -482,7 +482,7 @@ struct Game {
     switch (k) {
       case READYSELF: a.u[o.u].sup = a.u[o.u].rout = 0; if (TAV) TAV->ev(*this, E_RIALZA, i, o.u); break;
       case MOVE: case STALK: walk(i, o.u, o.path, o.np); if ((o.extra == 1 || o.extra == 11) && on(i, o.u)) a.u[o.u].armor = o.extra == 1 ? 1 : 2; break;
-      case EXPLORE: if (a.hand[fog(i)]) { a.hand[fog(i)]--; a.gone[fog(i)]++; if (!f) draw(i, 1); note(i, "Explore with a Recon"); } [[fallthrough]];
+      case EXPLORE: if (a.hand[fog(i)]) { a.hand[fog(i)]--; a.gone[fog(i)]++; if (TAV) TAV->ev(*this, E_TOLTA, i, fog(i)); if (!f) draw(i, 1); note(i, "Explore with a Recon"); } [[fallthrough]];
       case SCOUT: { a.u[o.u].watch = -1; int safe = here; for (int q = 0; q < o.np && on(i, o.u); q++) { int t = o.path[q]; if (!a.mk[t] && !((SC[sc].xx >> t) & 1)) { a.mk[t] = 1; if (TAV) TAV->ev(*this, E_ESPLORA, i, t); giveFog(i); } if (!hop(i, o.u, t, false, false, safe)) break; } if (o.extra == 7 && on(i, o.u)) { int t = a.u[o.u].t; if (!((a.portals >> t) & 1) && __builtin_popcount(a.portals) < 3) { a.portals |= 1u << t; note(i, "Portals opened"); } } break; }
       case TELEPORT: { int8_t t = o.tt; walk(i, o.tu, &t, 1, true); if (o.extra == 1 && on(i, o.tu)) a.u[o.tu].armor = 1; break; }
       case LEAD: walk(i, o.u, o.path, o.np); for (int u = 0; u < nu(i); u++) if ((o.mask >> u) & 1) walk(i, u, o.path, o.np); break;
@@ -501,7 +501,7 @@ struct Game {
       case REBIRTH: for (int q = 0; q < npick && q < o.x; q++) { int c = pick[q]; if (a.gone[c]) { a.gone[c]--; (RULES.reb_disc == 2 ? a.hand : RULES.reb_disc ? a.disc : a.supply)[c]++; note(i, "reborn|" + cd(i, c).name); note(i, "cards back by Rebirth"); } } break;
       case COMMAND: if (!f) { int c = draw(i, o.x); note(i, "cards drawn in the turn", o.x); if (src && a.f == ORK && c >= 0 && cd(i, c).u >= 0) a.cmdin |= 1 << cd(i, c).u; } break;
       case CONCEAL: for (int q = 0; q < std::max<int>(1, o.x); q++) giveFog(1 - i); break;
-      case RECON: case PRECON: a.hand[fog(i)]--; a.gone[fog(i)]++; if (!f) draw(i, 1); if (k == PRECON) e.u[o.tu].poison++; break;
+      case RECON: case PRECON: a.hand[fog(i)]--; a.gone[fog(i)]++; if (TAV) TAV->ev(*this, E_TOLTA, i, fog(i)); if (!f) draw(i, 1); if (k == PRECON) e.u[o.tu].poison++; break;
       case INSPIRE: case FORCE: { int ty = k == FORCE ? P_FORCE : P_INSP; int8_t bon = k == FORCE ? fromCommissar(i, o.card) : o.extra == 9 ? 16 : o.extra == 3; if (o.tt >= 0) a.p[a.np++] = {(int8_t)ty, o.tt, bon}; a.p[a.np++] = {(int8_t)ty, o.tu, (int8_t)(bon ? bon : o.extra == 8)}; break; }
       case FORESEE: if (!f) { draw(i, 2); note(i, "cards drawn in the turn", 2); if (total(a.hand, nk(i))) a.p[a.np++] = {P_FORE, o.card, 0}; } break;
       case PUTBACK: a.hand[(int)o.x]--; a.deck[(int)o.x]++; a.top = o.x; break;

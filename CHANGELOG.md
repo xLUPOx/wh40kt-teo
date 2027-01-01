@@ -15,6 +15,8 @@ Il gioco:
 - **Overwatch si vede:** segnalino grande e tessera tratteggiata nel colore di chi la tiene sotto tiro.
 - **Low Morale e Lost Synapse** si offrono da sole.
 - **Command e Relay** non si possono più giocare a vuoto: se il mazzo e gli scarti sono vuoti lo dicono. Se peschi meno carte del previsto, leggi perché.
+- **Recon ed Explore** dicono che cosa fanno: la Fog of War che togli vola fuori dal gioco, e se non ne hai in mano leggi che Explore è solo uno Scout.
+- **I numeri degli obiettivi** sulle bandierine sono più grandi.
 - **Il bot** non spreca più colpi su un'unità in rotta che non ha più carte da perdere.
 - **Gli aiuti** non coprono più la fila alta della mappa.
 
