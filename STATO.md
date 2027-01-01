@@ -30,6 +30,8 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 - I livelli del bot sono in `motore/api.cpp` (`inesperto`, `mano_libera`, `avanti`) e i nomi in `comune/partita.mjs` (`LIVELLI`; `livelloOra` traduce quelli delle partite di prima della 0.7.0). `node prove/bot.mjs nascosto|scala|uguale|tempo` controlla che non guardi la mano altrui, che ogni livello batta quello sotto, che la stessa partita si ripeta e che non faccia aspettare. `node strumenti/livelli.mjs` misura un livello contro l'altro su tutte le mappe; `node strumenti/bilancio.mjs MAPPA PESO` misura lati e fazioni su una mappa, con lo stesso bot dalle due parti.
 - Il ritmo è in `web/tavolo.mjs` (`ritmo`, `pensa`), con `dettaMossa` di `comune/rivedi.mjs` per la frase. Prova: `node prove/ritmo.mjs pause|passi`.
 - `node strumenti/mano.mjs PORTA bot|amico scenario fazione fazione livello pc|basso|tel|telo [scuro] [forme]`: apre una partita vera e la comanda da fuori con `curl` (foto, clic, passa, tasto). Serve a giocare guardando le fotografie, senza leggere il codice.
+- `web/abilita.mjs` spiega le schede Pain, WAAAGH! e Dark Gods (`foglio`) e ogni segno del tavolo (`segno`: attributi `data-sp`). `web/trascina.mjs` è la pedina trascinata: la pagina manda `via`, `Partita.strada` la cerca fra tutte quelle che il motore ammette (`opzioniTutte`).
+- Prove del giro 8: `segni.mjs` (i segni spiegati), `perche.mjs` (il motivo per cui non ci arrivi è quello vero), `strade.mjs` e `trascina.mjs` (le strade disegnate a mano, nel motore e nel browser), `telefono.mjs [aiuti]` (ogni bersaglio si tocca, gli aiuti non coprono la mappa), `rivincita.mjs`.
 - `web/dado3d.mjs` disegna i dadi, `web/effetti.mjs` gli effetti sulla mappa. `node prove/dadi.mjs` controlla che la faccia in alto sia il numero uscito.
 - `prove/guasti.mjs` è una rete cattiva da mettere in mezzo: ritarda, si blocca, cade. `node prove/rete.mjs ws|lungo|lenta [secondi] [seme]` la usa con il filo vero della pagina e il programma ucciso a metà partita; `node prove/finestre.mjs tre tutta guasti` gioca partite intere nel browser. `node prove/schede.mjs` controlla che cosa vede una persona, `node prove/archivio.mjs` i salvataggi rovinati, `node prove/sicurezza.mjs` che cosa può fare chi ha solo il link.
 - Le pagine di Matteo si riprendono con lo strumento degli artifact (`read_file`), poi: `node strumenti/estrai_carte.mjs carte.html`, `python3 strumenti/estrai_scenari.py`, `node strumenti/estrai_documenti.mjs CARTELLA`, `node strumenti/correggi_quick.mjs`.
@@ -46,7 +48,7 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 | 5 bis. Correzioni dalla partita di Matteo (0.5.1) | fatto, consegnato il 1 gennaio 2027 alle 03:33 |
 | 6. Bot (0.7.0) | fatto, consegnato il 1 gennaio 2027 |
 | 7. Memoria (0.6.0) | fatto, consegnato il 1 gennaio 2027 alle 04:20, chiesto da Matteo prima del giro 6: partite salvate, rivederle, rapporto, numeri e appunti |
-| 8. Prova generale | da fare |
+| 8. Prova generale (0.8.0) | fatto, consegnato il 1 gennaio 2027 |
 
 ## Decisioni di Matteo
 - Tutti i giri, uno dopo l'altro, senza chiedere fra un giro e l'altro (31 dicembre 2026).
@@ -72,6 +74,22 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 - L'avvio con doppio clic su Windows e su Mac. Su Linux è provato.
 - Telefoni veri, Firefox e Safari: le prove usano Chrome, anche per la misura del telefono.
 - I suoni all'orecchio: qui si misura solo che escano.
+
+## Le dieci cose più brutte o scomode del giro 8
+1. Il turno a volte si chiudeva da solo e a volte no, e non si capiva perché: ora lo finisce solo chi gioca.
+2. Reposition chiedeva dove andare prima di tirare i dadi: il rulebook dice il contrario.
+3. Il bot passava accanto alle reliquie libere senza prenderle, tre volte su quattro.
+4. Che cosa fanno Pain, WAAAGH! e Dark Gods non era scritto da nessuna parte, e così i gettoni piccoli sul tavolo.
+5. Deciso il primo passo di un'azione, sulla mappa non ne restava traccia.
+6. Group Move passava sulle mine e sotto Overwatch senza dirlo, anche quando poteva girarci intorno.
+7. Sul telefono gli aiuti coprivano la prima fila della mappa, con sopra le pedine. Con le barre del browser succedeva su quattordici mappe su quindici.
+8. "Troppo lontana, o la strada passa da tessere non esplorate": non diceva quale delle due, e con Scout era sbagliato.
+9. Nella scelta del mazzo si sceglieva fra due varianti senza sapere che cosa fanno.
+10. Finita una partita si tornava all'inizio e si rifaceva tutto da capo.
+
+Le misurano `ritmo.mjs`, `regole.mjs`, `bot.mjs`, `segni.mjs`, `strade.mjs`, `telefono.mjs aiuti`, `perche.mjs` e `rivincita.mjs`.
+
+Resta com'è: i documenti sono in inglese, come le pagine; sulle pedine molto piccole il nome non ci sta, c'è quando ci passi sopra; sul telefono dritto le mappe larghe restano piccole finché non si sceglie un'azione.
 
 ## Le dieci cose più brutte o scomode del giro 6
 1. I livelli di prima erano due nomi per quasi la stessa cosa: il "Facile" perdeva poco più del "Normale", e il "Normale" era già il bot delle prove di bilanciamento. Ora sono quattro e si sentono.

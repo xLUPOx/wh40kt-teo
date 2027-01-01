@@ -1,5 +1,41 @@
 # Novità
 
+## 0.8.0, 1 gennaio 2027: la prova generale (giro 8)
+Ho giocato partite intere su tutte e quindici le mappe, da ogni posto, e ne ho fatte giocare altre a un altro agente che non conosceva il gioco e poteva solo guardare lo schermo e cliccare. Questo è quello che dava fastidio, corretto.
+
+Giocare:
+- **Reposition in due tempi,** come sul tavolo: prima il tiro, poi guardi com'è andata e scegli dove spostarti, o se restare lì.
+- **Il turno lo finisci solo tu.** Prima si chiudeva da solo quando non restava niente da fare.
+- **Quello che hai deciso resta sulla mappa:** se l'azione ha due passi vedi la pedina trasparente dove andrà, e i bersagli già scelti. Mentre i dadi aspettano il tuo click una freccia dice chi colpisce chi.
+- **Che cosa ha fatto la tua azione** si legge sempre, anche senza dadi: "ha −1 Difesa in questo turno", "ha messo 1 Fog of War nei suoi scarti".
+- **Trascina la pedina** lungo le tessere, in ordine, e lasciala dove deve arrivare: passa proprio da lì. I click restano: clicchi l'arrivo, e solo se le strade sono diverse anche una tessera da cui passare.
+- **Group Move** dice i pericoli prima, come gli altri movimenti, e gira intorno alle mine se può. Se ogni strada ne ha uno, la scegli tu. Prima prendeva la più corta senza dire niente.
+- **La rivincita:** a fine partita un click e si ricomincia, con gli stessi lati o scambiati. Con un amico non serve un link nuovo: al tavolo nuovo ci arriva da solo, e la rivincita la può chiedere anche lui.
+- **Il bot prende le reliquie e gli obiettivi liberi.** Prima ci passava accanto senza raccoglierli. Vale solo nel gioco: il simulatore del bilanciamento non l'ho toccato.
+
+Capire:
+- **Pain, WAAAGH! e Dark Gods** aprono una scheda grande: ogni abilità è spiegata, con il costo e perché adesso non si può usare.
+- **Ogni segno sul tavolo si spiega:** passaci sopra, o tieni premuto sul telefono. Vale per i gettoni, le pile, i simboli sulle tessere, il Fate Die, i bonus del turno.
+- **Nella scelta del mazzo** ogni azione della carta è spiegata accanto, e fra due varianti leggi che cosa cambia.
+- **Sulla pagina iniziale** ogni fazione ha una riga che dice come gioca.
+- **Le legende di scenario book e rulebook** sono complete, con i simboli disegnati, e la ricerca trova anche quelle voci.
+- **Le frasi** che si capivano male sono riscritte: Group Move, lo scudo delle Bodyguards, le carte pescate tutte insieme.
+- **Se in una tessera non ci arrivi** leggi il motivo vero: quanto è lontana, che non l'hai esplorata, che è piena, o che da lì non c'è nessuno da colpire.
+- **"Nell'ultimo turno"** dice quali azioni venivano da Inspire o da Order.
+
+Vedere:
+- **La mappa sta ferma:** il posto per gli aiuti c'è dal principio, e non si stringe né si allarga più.
+- **Le percentuali** stanno sotto le pedine e non le coprono.
+- **Le carte usate** si leggono tutte anche quando sono tante.
+- **Sul telefono:** gli aiuti arrivano dall'alto come un avviso e non coprono più la mappa, la spiegazione sta sopra il dito, i bersagli vicini si toccano tutti, la mappa intera sta in basso e i dadi sopra.
+- **Esc** chiude pile, schede e carte grandi.
+- **Il modulo di fine partita** ha due uscite chiare, "Salva ed esci" ed "Esci senza rispondere". Nel rapporto le reliquie si contano da sole.
+
+Deciso da te il 1 gennaio:
+- **Rulebook, voce "Eliminated":** un'unità già in rotta colpita di nuovo si sposta e basta. È anche nel quick corretto.
+- **Explore** resta com'è: senza Fog of War in mano non si pesca.
+- **Il bot** conosce i tuoi scarti, la tua riserva e la somma di mano e mazzo, mai come sono divisi. Era già così: l'ho riprovato su 10.406 scelte.
+
 ## 0.7.0, 1 gennaio 2027: il bot (giro 6)
 - **Quattro livelli che si sentono.** Ognuno vince da sette a otto volte su dieci contro quello sotto:
   - Facile: gioca le carte come gli capitano e spesso non sceglie l'azione migliore;
