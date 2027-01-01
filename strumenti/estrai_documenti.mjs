@@ -22,4 +22,4 @@ const zona = (tit, fine = '<div class="fc') => { const i = qui.indexOf(tit); if 
 fs.writeFileSync('/tmp/quick_estratto.html', qui); globalThis.qui = qui; globalThis.corr = corr;
 await import('./correggi_quick.mjs').then(m => { qui = m.correggi(qui, segna, corr); }).catch(e => { console.log('correzioni:', e.message); });
 fs.writeFileSync(Q + 'web/documenti/manuale.html', man); fs.writeFileSync(Q + 'web/documenti/scenari.html', sce); fs.writeFileSync(Q + 'web/documenti/quick.html', qui); fs.writeFileSync(Q + 'web/documenti/correzioni_quick.json', JSON.stringify(corr, null, 1));
-console.log('manuale', man.length >> 10, 'KB; scenari', sce.length >> 10, 'KB; quick', qui.length >> 10, 'KB;', corr.length, 'correzioni'); void zona; void dopo;
+(await import('./traduci_manuale.mjs')).scrivi(); console.log('manuale', man.length >> 10, 'KB; scenari', sce.length >> 10, 'KB; quick', qui.length >> 10, 'KB;', corr.length, 'correzioni'); void zona; void dopo;
