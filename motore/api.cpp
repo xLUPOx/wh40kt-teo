@@ -30,7 +30,7 @@ static void statoJson(const Stato& q) { const Game& g = q.g; OUT += '{'; kv("sc"
     lista("mazzo", a.deck, nk); lista("scarti", a.disc, nk); lista("mano", a.hand, nk); lista("giocate", a.play, nk); lista("riserva", a.supply, nk); lista("fuori", a.gone, nk);
     if (g.fa(i).two) { const int v[2] = {g.deckTotal(i, a.deck, 0), g.deckTotal(i, a.deck, 1)}; lista("mazzi", v, 2); }
     // condizioni che la tessera mostra: Synapse, Vox, Stealth, Insieme
-    { int v[UN]; for (int u = 0; u < nu; u++) v[u] = !g.on(i, u) ? 0 : (g.inSyn(i, u) ? 1 : 0) | (g.inVox(i, u) ? 2 : 0) | (g.stealthy(i, u) ? 4 : 0) | (g.together(i, u) >= 2 ? 8 : 0) | (g.nosup(i, u) ? 16 : 0); lista("cond", v, nu); }
+    { int v[UN]; for (int u = 0; u < nu; u++) v[u] = !g.on(i, u) ? 0 : (g.inSyn(i, u) ? 1 : 0) | (g.inVox(i, u) ? 2 : 0) | (g.stealthy(i, u) ? 4 : 0) | (g.together(i, u) >= 2 ? 8 : 0) | (g.nosup(i, u) ? 16 : 0) | (g.tdie(i, u) ? 32 : 0); lista("cond", v, nu); }
     OUT += '}'; } OUT += "]}"; }
 
 static const char* EN[] = {"passo", "entra", "lascia", "mina", "minavia", "overwatch", "bersaglio", "persa", "assorbe", "rotta", "caduta", "ritorno", "eliminata", "eroe", "soppressa", "spostata", "esplora", "fog", "controllo", "chiuso", "pesca", "mescola", "recluta", "rialza", "ascesa", "evacua", "strike", "punti", "morale", "indietro", "pedina", "juice", "overload", "fuorirotta", "attacco", "tolta"};

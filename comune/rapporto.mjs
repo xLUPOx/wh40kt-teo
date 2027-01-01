@@ -1,13 +1,13 @@
 // I numeri di una partita finita, e quelli di tutte insieme. Solo cose contate nei passi salvati: sono da leggere, non cambiano niente nel gioco.
 import { C, K, somma, LIVELLI } from './partita.mjs';
 import { mosse } from './rivedi.mjs';
-import { meta, carta, nomeAzione, stampata } from './testi.mjs';
+import { meta, carta, nomeAzione, stampata, reliquie } from './testi.mjs';
 // la probabilita' di colpire con n dadi: basta un dado, e il 10 colpisce sempre
 export const probabilita = (tn, n) => 1 - ((Math.max(2, Math.min(10, tn)) - 1) / 10) ** n;
 const FUORI = new Set(['rotta', 'caduta', 'eliminata', 'eroe', 'ritorno']), piu = (m, k, n = 1) => m.set(k, (m.get(k) || 0) + n), ordina = m => [...m].sort((a, b) => b[1] - a[1]);
 
 export function rapporto(a, dati) {
-  const { x, M } = mosse(a, dati), S = [0, 1].map(() => ({ iniz: 0, turni: 0, carte: 0, ripetute: 0, fate: 0, tiri: 0, dadi: 0, segno: 0, atteso: 0, tolte: 0, fermate: 0, soppresse: 0, esplorate: 0, fogPrese: 0, fogTolte: 0, reclutate: 0, pescate: 0, hunker: 0, prese: 0, avanzate: 0, tipi: new Map(), usate: new Map() })), punto = (round, m) => ({ round, i: m.i, punti: [0, 1].map(l => meta(x, m.st, l).m?.[0] ?? null), forza: [0, 1].map(l => forza(x, m.st, l)) }), giri = [];
+  const { x, M } = mosse(a, dati), S = [0, 1].map(() => ({ iniz: 0, turni: 0, carte: 0, ripetute: 0, fate: 0, tiri: 0, dadi: 0, segno: 0, atteso: 0, tolte: 0, fermate: 0, soppresse: 0, esplorate: 0, fogPrese: 0, fogTolte: 0, reclutate: 0, pescate: 0, hunker: 0, prese: 0, reliquie: 0, avanzate: 0, tipi: new Map(), usate: new Map() })), punto = (round, m) => ({ round, i: m.i, punti: [0, 1].map(l => meta(x, m.st, l).m?.[0] ?? null), forza: [0, 1].map(l => forza(x, m.st, l)) }), giri = [];
   for (const m of M) {
     const azione = m.che === 'azione'; if (m.che === 'fine') { const L = m.da.lati[m.chi]; S[m.chi].turni++; S[m.chi].avanzate += somma(L.mano); }
     for (const r of m.righe) for (const e of r.ev) { const [q, l, b] = e; switch (q) {
@@ -15,7 +15,7 @@ export function rapporto(a, dati) {
       case 'gioca': { const o = e.slice(2), k = o[C.k], s = S[l]; if (k === K.SKIP || k === K.PUTBACK) break; if (k === K.HUNKER) { s.hunker++; break; } piu(s.tipi, nomeAzione(x, stampata(x, l, o[C.u], k))); if (o[C.flags] >> 2 & 1) s.ripetute++; else { s.carte++; piu(s.usate, o[C.card]); } if (o[C.flags] & 1) s.fate++; break; }
       // chi tira: l'altro lato rispetto a chi e' sotto tiro; le mine sono di chi le ha messe
       case 'dadi': { const su = e[3] >= 0 ? e[3] : e[2] === 'mina' ? e[9]?.[0] : e[2] === 'overwatch' ? 1 - e[9]?.[0] : -1; if (su !== 0 && su !== 1) break; const s = S[1 - su]; s.tiri++; s.dadi += e[7].length; s.segno += !!e[6]; s.atteso += probabilita(e[5], e[7].length); break; }
-      case 'persa': S[1 - l].tolte++; break; case 'soppressa': if (azione && m.chi !== l) S[1 - l].soppresse++; break; case 'esplora': S[l].esplorate++; break; case 'fog': S[l].fogPrese++; break; case 'tolta': S[l].fogTolte++; break; case 'recluta': S[l].reclutate++; break; case 'pesca': if (azione) S[l].pescate++; break; case 'controllo': if (e[3] !== 2) S[l].prese++; break;
+      case 'persa': S[1 - l].tolte++; break; case 'soppressa': if (azione && m.chi !== l) S[1 - l].soppresse++; break; case 'esplora': S[l].esplorate++; break; case 'fog': S[l].fogPrese++; break; case 'tolta': S[l].fogTolte++; break; case 'recluta': S[l].reclutate++; break; case 'pesca': if (azione) S[l].pescate++; break; case 'controllo': if (e[3] !== 2) { S[l].prese++; if (reliquie(x)) S[l].reliquie += x.sc.t[e[2]].pt || 0; } break;
       default: if (FUORI.has(q)) S[1 - l].fermate++; } void b; }
     if (m.fine || m === M.at(-1)) giri.push(punto(m.round, m)); }
   const g = giri.filter((r, i) => !i || r.round !== giri[i - 1].round || i === giri.length - 1); for (let i = g.length - 2; i >= 0; i--) if (g[i].round === g[i + 1].round) g.splice(i, 1); g.unshift(punto(0, M[0]));

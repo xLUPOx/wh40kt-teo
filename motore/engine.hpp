@@ -55,7 +55,7 @@ struct Rng { uint64_t s; uint32_t next() { s ^= s << 13; s ^= s >> 7; s ^= s << 
 
 struct Unit { int8_t t = -1; uint8_t sup = 0, rout = 0, armor = 0, juice = 0, pb = 0; int8_t poison = 0, watch = -1; uint8_t smoke = 0, force = 0, marks = 0, ml = 0, hit = 0, trench = 0; };   // marks: Chaos; ml: Markerlight on the unit; hit: hit this turn (several counters); trench: Trench token
 struct Pend { int8_t type, card, x; };      // type 0 repeated card (x = +1, or 16 for 1 more die), 1 forced card (x = 1: from a Commissar), 2 WAAAGH! uses left, 3 second Charge, 4 second Portal (x = first tile), 5 Foresight: a card to put back, 6 Order: units still to order, 7 Synaptic Surge: a sergeant to move
-enum { P_INSP, P_FORCE, P_WAAAGH, P_CHARGE, P_PORTAL, P_FORE, P_ORDER, P_SURGE };
+enum { P_INSP, P_FORCE, P_WAAAGH, P_CHARGE, P_PORTAL, P_FORE, P_ORDER, P_SURGE, P_REPO };      // P_REPO, online and for a person only: the movement of a Reposition is chosen after the dice of its attack (x = the unit, + 32 if it is forced and has to be suppressed after moving)
 struct Side {
   uint8_t deck[K] = {0}, disc[K] = {0}, hand[K] = {0}, play[K] = {0}, supply[K] = {0}, gone[K] = {0};
   Unit u[UN]; uint8_t mk[TN] = {0};          // markers: 0 none, 1 scouted, 2 controlled
@@ -391,7 +391,7 @@ struct Game {
         for (auto& q : list) if (a.k == BACKSTEP ? q.k == ATTACK : q.k >= ATTACK && q.k <= SUPPRESS && !charges(q.k) && !onTile(q.k)) for (int t = 0; t < N(); t++) if (t == here || p[t].n) { vector<Opt> v; Opt o = b; o.src = -1; combat(i, q, o, t, v);
               for (auto& z : v) { int et = z.port ? z.tt : e.u[z.tu].t; if (a.k == ASSAULT ? dist(t, et) > dist(here, et) : dist(t, et) < dist(here, et)) continue; z.k2 = z.k; z.x2 = z.x; z.k = a.k; if (UMANO && t != here) { for (auto& w : vv) if (w.p[w.n - 1] == t) { Opt o2 = z; setVia(o2, w); out.push_back(o2); } continue; } if (t != here) setPath(z, p[t]); out.push_back(z); } } break; }
       case REPO: { int mv = 0; bool tp = false, stk = false; for (auto& q : c.a) { if (q.k == MOVE) mv = q.x; if (q.k == STALK) mv = q.x, stk = true; tp |= q.k == TELEPORT; } for (auto& q : c.a) if (q.k >= ATTACK && q.k <= SUPPRESS) { vector<Opt> v; combat(i, q, b, here, v);
-            for (auto& z : v) { int from = z.ct >= 0 ? z.ct : here; z.k2 = z.k; z.x2 = z.x; z.k = REPO; out.push_back(z); if (tp) { for (int t = 0; t < N(); t++) if (t != from && me_.mk[t] && !pts(t) && room(i, t)) { Opt o = z; o.path[0] = t; o.np = 1; out.push_back(o); } continue; } if (UMANO) { vector<Via> v2; vie(i, from, mv, stk, v2, me_.f != AEL || web(i, b), flies(i, b.u)); for (auto& w : v2) { Opt o = z; setVia(o, w); out.push_back(o); } continue; } paths(i, from, mv, stk, p, me_.f != AEL || web(i, b), flies(i, b.u)); for (int t = 0; t < N(); t++) if (p[t].n) { Opt o = z; setPath(o, p[t]); out.push_back(o); } } } break; }
+            for (auto& z : v) { int from = z.ct >= 0 ? z.ct : here; z.k2 = z.k; z.x2 = z.x; z.k = REPO; out.push_back(z); if (UMANO) continue; if (tp) { for (int t = 0; t < N(); t++) if (t != from && me_.mk[t] && !pts(t) && room(i, t)) { Opt o = z; o.path[0] = t; o.np = 1; out.push_back(o); } continue; } paths(i, from, mv, stk, p, me_.f != AEL || web(i, b), flies(i, b.u)); for (int t = 0; t < N(); t++) if (p[t].n) { Opt o = z; setPath(o, p[t]); out.push_back(o); } } } break; }
       case BOLSTER: case SUPPORT: recruit(a.k, a.x, a.sq & 7, b, out); break;
       case MARKL: { b.k = MARKL; int c[UN], n = 0; for (int u = 0; u < nu(1 - i); u++) if (targetable(1 - i, u) && me_.mk[e.u[u].t] && !e.u[u].ml) c[n++] = u; if (a.x == 1 || n == 1 || UMANO) { for (int z = 0; z < n; z++) { Opt o = b; o.tu = c[z]; out.push_back(o); } } if (a.x > 1 && n > 1) for (int z = 0; z < n; z++) for (int w = z + 1; w < n; w++) { Opt o = b; o.tu = c[z]; o.tt = c[w]; out.push_back(o); } break; }
       case PACT: { if (me_.pact) break; int f = std::min(5, me_.res + 1 + (b.extra >= 5)), m = marksFor(f); b.k = PACT; b.x = m; size_t n0 = out.size(); if (m) for (int u = 0; u < nu(i); u++) if ((ascends(i, u) || (u == b.u && b.place >= 0 && ui(i, u).st == me_.stage)) && me_.u[u].marks < needs(i, u) + 1) { Opt o = b; o.tu = u; out.push_back(o); } if (out.size() == n0 && RULES.pact_draw) { Opt o = b; o.x = 0; o.tu = -1; out.push_back(o); } break; }      // no Mark to place: it still draws
@@ -444,11 +444,16 @@ struct Game {
   void surgeMoves(int i, int g, Opt b, vector<Opt>& out) const { const Side& a = s[i]; if (!on(i, g) || a.u[g].rout || a.u[g].sup) return; b.k = MOVE; b.u = g; b.x = 1; int ad[8], n = adj(a.u[g].t, ad); for (int z = 0; z < n; z++) if (a.mk[ad[z]] && room(i, ad[z])) { b.path[0] = ad[z]; b.np = 1; out.push_back(b); } }
   int lostControl(int i) const { int n = 0; for (int k = 0; k < nk(i); k++) if (cd(i, k).u >= 0 && ui(i, cd(i, k).u).control) n += s[i].gone[k]; return n; }
   bool canRebirth(int i) const { for (int k = 0; k < nk(i); k++) if (recruitable(i, k, REBIRTH, 0)) return true; return false; }
+  // the movement of a Reposition, once the attack is over: the movement action printed on the card. For the Drukhari, and only here, tiles with a Portal count as adjacent
+  void dopoRepo(int i, int k, int u, vector<Opt>& out) const { const Side& a = s[i]; if (!on(i, u) || a.u[u].sup || a.u[u].rout) return; const int from = a.u[u].t; int mv = 0; bool tp = false, stk = false; for (auto& q : cd(i, k).a) { if (q.k == MOVE) mv = q.x; if (q.k == STALK) mv = q.x, stk = true; tp |= q.k == TELEPORT; }
+    Opt b; b.card = k; b.u = u; b.pend = true; if (tp) { b.k = TELEPORT; b.tu = u; for (int t = 0; t < N(); t++) if (t != from && a.mk[t] && !pts(t) && room(i, t)) { Opt o = b; o.tt = t; out.push_back(o); } return; }
+    b.k = stk ? STALK : MOVE; b.x = mv; const bool rete = a.f != AEL || web(i, b); if (UMANO) { vector<Via> v; vie(i, from, mv, stk, v, rete, flies(i, u)); for (auto& w : v) { Opt o = b; setVia(o, w); out.push_back(o); } return; } Path p[TN]; paths(i, from, mv, stk, p, rete, flies(i, u)); for (int t = 0; t < N(); t++) if (p[t].n) { Opt o = b; setPath(o, p[t]); out.push_back(o); } }
   void pendOptions(int i, vector<Opt>& out) const { const Pend& p = s[i].p[s[i].np - 1]; Opt k; k.k = SKIP; k.card = p.card; k.pend = true; out.push_back(k); Opt b; b.card = p.card; b.pend = true;
     if (p.type == P_FORE) { size_t z0 = out.size(); for (int c = 0; c < nk(i) - 1; c++) if (s[i].hand[c]) { Opt o = b; o.k = PUTBACK; o.x = c; out.push_back(o); } if (out.size() == z0) for (int c = 0; c < nk(i); c++) if (s[i].hand[c]) { Opt o = b; o.k = PUTBACK; o.x = c; out.push_back(o); } if (out.size() > z0) out.erase(out.begin()); return; }
     if (p.type == P_PORTAL) { size_t z0 = out.size(); act(i, cd(i, p.card), {PORTAL}, b, -1, false, out); out.erase(std::remove_if(out.begin() + z0, out.end(), [&](const Opt& o) { return o.tt == p.x || o.ct == p.x; }), out.end()); return; }
     if (p.type == P_ORDER) { orders(i, s[i].ordt, s[i].ordq, UMANO ? 0 : s[i].ordm, out, -1, p.card); return; }      // the manual: X actions in all, one counter may take them all
     if (p.type == P_SURGE) { surgeMoves(i, p.x, b, out); return; }
+    if (p.type == P_REPO) { dopoRepo(i, p.card, p.x & 31, out); return; }
     if (p.type <= P_FORCE) { size_t z0 = out.size(); cardOptions(i, p.card, true, out, p.type == P_FORCE); if (p.type == P_FORCE) out.erase(std::remove_if(out.begin() + z0, out.end(), [&](const Opt& o) { return o.u >= 0 && (o.k == READYSELF || !forceable(i, o.u, p.x)); }), out.end()); } else if (p.type == P_WAAAGH) waaaghs(i, p.x, b, out); else { b.cost = 0; b.rem = 0; charge2(i, RULES.charge_two_units ? p.x : -1, b, false, out); for (auto& o : out) if (o.k == CHARGE) o.cost = -1; } }
   bool recruitable(int i, int k, int kind, int sq) const { const Card& c = cd(i, k); if (kind == REBIRTH) return s[i].gone[k] && c.u >= 0 && !(RULES.reb_disc == 2 && !RULES.reb_hero && c.cat == HERO); if (!s[i].supply[k] || c.cat == FOGCAT || c.cat == LOWM) return false; if (fa(i).two && c.dk && (kind == SUPPORT || (sq & TROOP_))) return false; int q = sq & 7; return (!q || (c.sq & q)) && !(c.cat == HERO && (q || kind == SUPPORT)); }      // two decks (the author, 1 January 2027): Bolster takes cards of either deck, Support and the card of a Spawn only Troop cards
   void recruited(int i, int c, uint8_t* to, const Opt& o) { Side& a = s[i]; if (!a.supply[c]) return; a.supply[c]--; to[c]++; note(i, "recruit|" + cd(i, c).name); if (TAV) TAV->ev(*this, E_RECLUTA, i, c, to == a.hand); int u = cd(i, c).u; if (u >= 0) { for (int z = 0; z < fa(i).u[u].slots; z++) if (!leader(i, u) || RULES.rout_rec) { if (TAV && a.u[u + z].rout) TAV->ev(*this, E_FUORIROTTA, i, u + z); a.u[u + z].rout = 0; } if (o.extra == 4) a.drop |= 1 << u; } }
@@ -465,13 +470,13 @@ struct Game {
 #endif
     Side& a = s[i]; Side& e = s[1 - i]; force = f; me = i; repMod = 0; int k = o.k; int forced = -1;
     bool src = o.cost != 0;                                       // comes from the Waaagh! or Pain card: gains no points
-    if (o.pend) { Pend p = a.p[--a.np]; if (p.type == P_INSP) repMod = p.x; if (p.type == P_FORCE) forced = o.u >= 0 ? o.u : cd(i, p.card).u;      // the counter that acted is suppressed
+    bool segue = false; if (o.pend) { Pend p = a.p[--a.np]; segue = p.type == P_REPO; if (segue && (p.x & 32)) forced = p.x & 31; if (p.type == P_INSP) repMod = p.x; if (p.type == P_FORCE) forced = o.u >= 0 ? o.u : cd(i, p.card).u;      // the counter that acted is suppressed
       if (p.type == P_ORDER && k != SKIP) { if (k != READYSELF) a.ordm |= 1 << o.u; note(i, "ordered actions"); if (p.x > 1) a.p[a.np++] = {P_ORDER, p.card, (int8_t)(p.x - 1)}; } } else a.hand[(int)o.card]--;
     if (log) { string n = o.pend && src && a.f == ORK ? "WAAAGH!" : o.card >= 0 ? cd(i, o.card).name : "WAAAGH!"; note(i, "act|" + n + "|" + KNAME[k]); if (src && o.cost > 0) { char b[60]; snprintf(b, 60, "card use|%d|%s", o.cost, KNAME[k]); note(i, b); } }
     if (k == HUNKER) { a.supply[(int)o.card]++; return check(); }
     if (!o.pend) a.play[(int)o.card]++;
     if (k == SKIP) return;
-    if (a.f == CHA && k != READYSELF) a.res = std::min(5, a.res + 1 + (o.extra == 5 || o.extra == 6));      // DEFAULT: standing up and hunkering down are not actions
+    if (a.f == CHA && k != READYSELF && !segue) a.res = std::min(5, a.res + 1 + (o.extra == 5 || o.extra == 6));      // DEFAULT: standing up and hunkering down are not actions
     int mover = k == TELEPORT ? o.tu : o.u, from0 = mover >= 0 && a.u[mover].ml ? a.u[mover].t : -1;
     if (o.up) { a.upused = 1; note(i, string("die|") + (a.die == WRATH ? "Wrath" : a.die == STRAT ? "Stratagem" : "Warp")); }
     int pu = o.card >= 0 ? cd(i, o.card).u : -1;
@@ -520,7 +525,8 @@ struct Game {
       default: autore = i; fight(i, o, here, src); autore = fg = -1; }
     if (o.k == CHARGE && o.cost == 4 && o.x2) { a.p[a.np++] = {P_CHARGE, o.card, o.u}; }
     if (from0 >= 0 && a.u[mover].t >= 0 && a.u[mover].t != from0) a.u[mover].ml = 0;
-    repMod = 0; if (forced >= 0 && k != SKIP) suppress(i, forced); check(); }
+    if (k == REPO && !o.np && !f && TAV && TAV->umano(i)) { vector<Opt> v; dopoRepo(i, o.card, o.u, v); if (!v.empty()) { a.p[a.np++] = {P_REPO, o.card, (int8_t)(o.u + (forced >= 0 ? 32 : 0))}; forced = -1; } }      // a person moves after seeing the dice; who is forced is suppressed at the end
+    repMod = 0; if (forced >= 0 && (k != SKIP || segue)) suppress(i, forced); check(); }
 
   void fight(int i, const Opt& o, int here, bool src) { Side& a = s[i]; int k = o.k; int u = o.u; Hit h[24]; int n = 0; bool cut = k == CUT;
     if (cut) { n = attacks(i, o, h); walk(i, u, o.path, o.np); if (!on(i, u)) return; }

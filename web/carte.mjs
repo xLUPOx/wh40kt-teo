@@ -6,7 +6,7 @@ export const stileFazione = s => { const t = PER[s].th; return `--f:${t[0]};--g:
 export const tinta = s => PER[s].th[0];
 // la carta della pagina che corrisponde alla carta k del motore. nera: il lato Ascended del Chaos
 export function lega(s, k, nera = false) { const F = PER[s], L = (nera && F.legameNere?.[k]) || F.legame[k]; return L ? { ...L, c: F.carte[L.p] } : null; }
-export const cartaHtml = (s, k, nera) => { const L = lega(s, k, nera); return L ? `<div class="cx" style="${stileFazione(s)}"><div class="slot">${L.c.html}</div></div>` : ''; };
+export const cartaHtml = (s, k, nera) => { const L = lega(s, k, nera); return L ? `<div class="cx" data-carta="${s}:${k}${nera ? ':n' : ''}" style="${stileFazione(s)}"><div class="slot">${L.c.html}</div></div>` : ''; };
 export const cartaPagina = (s, p) => `<div class="cx" style="${stileFazione(s)}"><div class="slot">${PER[s].carte[p].html}</div></div>`;
 const SCHEDA = { ORK: 'orks', DRU: 'drukhari', CHA: 'chaos' };
 export const scheda = s => SCHEDA[s] ? CARTE.schede[SCHEDA[s]] : null;
