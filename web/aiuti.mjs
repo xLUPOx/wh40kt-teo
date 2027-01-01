@@ -1,6 +1,6 @@
 // Per chi non ha letto il manuale: un aiuto alla volta, la prima volta che serve, sotto la riga che dice che cosa fare. E il consiglio, quando lo si chiede.
 import { memoria } from './dom.mjs';
-import { C, K } from '../comune/partita.mjs';
+import { C, K, somma } from '../comune/partita.mjs';
 import { IN_PIU } from '../comune/scenari_it.mjs';
 import { tessera, unita, carta, nomeAzione, perc, datiCarta, spiega, elenco, FATE, reliquie, valore, vicine } from '../comune/testi.mjs';
 // quante tessere fra due, contando anche quelle da esplorare
@@ -10,6 +10,7 @@ const MUOVE = new Set([K.MOVE, K.LEAD, K.GMOVE, K.GUIDE, K.CUT]), TESTI = {
   offerta: 'Conta il numero in alto a sinistra: chi offre il più alto gioca per primo in questo round. La carta offerta non agisce, quindi offri quella che ti serve meno.',
   fog: 'Fog of War non ha azioni: puoi offrirla per l’iniziativa, o toglierla dal gioco con Recon.',
   turno: (tel, bot) => `Ogni carta fa agire la pedina con lo stesso nome. ${tel ? 'Toccala per vederla grande, poi tocca un’azione con il bordo colorato: una sola per carta. Se la tieni premuta leggi che cosa fa.' : 'Passaci sopra per vederla grande e passa sulle azioni per sapere che cosa fanno. Clicca quella che vuoi: una sola per carta.'}${bot ? ` Se non sai che cosa fare, c’è ${tel ? 'la lampadina' : 'Consiglio'}.` : ''}`,
+  usate: tel => `La carta usata resta sul tavolo, abbassata ${tel ? 'accanto alla' : 'sotto la'} mano. Va negli scarti solo quando finisci il turno: se intanto il mazzo si rimescola, lei resta fuori.`,
   mossa: 'Si entra solo nelle tessere che hai già esplorato, quelle con il binocolo del tuo colore. Per esplorarne altre serve Scout.',
   scout: 'Una tessera esplorata resta aperta a tutte le tue unità. In cambio prendi una carta Fog of War, che occupa un posto in mano.',
   bersaglio: 'Il numero da fare è la Difesa del bersaglio, più la Copertura della sua tessera, più la distanza. Da vicino si colpisce meglio.',
@@ -38,7 +39,7 @@ export class Aiuti {
     if (v.fase === 'offerta') { if (v.offerte.fatta[io]) return []; return L.mano?.[nebbia] ? ['obiettivo', 'offerta', 'fog'] : ['obiettivo', 'offerta']; }
     if (v.dom) return v.dom.tipo === 'dadi' && v.dom.chi === io && v.dom.j >= 0 ? ['dadi'] : []; if (v.fase !== 'turno' || v.st.att !== io || !t.sc) return [];
     if (t.sc.inCorso) { const n = t.mostraQ?.aspetti[0], k = t.sc.att[0]?.o[C.k]; if (t.sc.rec) return k === K.BOLSTER ? ['reclute'] : []; if (n === 'mossa') return k === K.SCOUT || k === K.EXPLORE ? ['scout'] : MUOVE.has(k) ? ['mossa'] : []; if (n === 'bersaglio' && k >= K.ATTACK && k <= K.TILES) return ['bersaglio']; return []; }
-    o.push('obiettivo'); if (v.ops?.length) o.push('turno'); const mie = L.u.map((q, u) => ({ q, u, c: F.unita[u] })).filter(z => z.q && z.q[0] >= 0 && !z.q[2]), haCarta = u => L.mano.some((n, k) => n && (F.carte[k].u === u || F.carte[k].u === F.unita[u].grp));
+    o.push('obiettivo'); if (v.ops?.length) o.push('turno'); if (somma(L.giocate)) o.push('usate'); const mie = L.u.map((q, u) => ({ q, u, c: F.unita[u] })).filter(z => z.q && z.q[0] >= 0 && !z.q[2]), haCarta = u => L.mano.some((n, k) => n && (F.carte[k].u === u || F.carte[k].u === F.unita[u].grp));
     if (mie.some(z => z.c.control && !z.q[1] && t.x.sc.t[z.q[0]].pt && L.mk[z.q[0]] === 1 && L.mano.some((n, k) => n && F.carte[k].u >= 0 && (F.carte[k].u === z.u) && t.sc.celle(k).size && [...t.sc.celle(k).keys()].some(c => c.startsWith('az') && datiCarta(t.x, io, k, W).a[+c.slice(2)]?.[0] === K.CONTROL)))) o.push('control');
     const ferma = t.x.sc.t.map((q, i) => i).filter(i => t.x.sc.t[i].pt && L.mk[i] !== 2).map(i => mie.filter(z => z.q[0] === i)).find(z => z.length && !z.some(q => q.c.control)); if (ferma && (io === 0 || t.x.sc.kind === 0 || t.x.sc.kind === 5)) { this.dati = { chi: ferma[0].u, porta: mie.find(z => z.c.control)?.u ?? -1 }; o.push('senza'); } if (mie.some(z => z.q[1] && haCarta(z.u))) o.push('soppressa'); if (L.u.some(q => q && q[2])) o.push('rotta'); if (L.fuori.some((n, k) => n && F.carte[k].u >= 0)) o.push('persa');
     const g = t.grande[io]?.k; if (g !== undefined && g >= 0) { if ([...t.sc.celle(g).keys()].some(c => c.startsWith('ru'))) o.push('simbolo'); if (F.carte[g].u < 0 && F.carte[g].cat < 8) o.push('comando'); } if (v.annulla) o.push('annulla'); if (W.round > 2) o.push('hunker'); return o; }

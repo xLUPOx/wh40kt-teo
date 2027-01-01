@@ -9,6 +9,7 @@ Regole cambiate o corrette da te, nel gioco e nelle tue pagine:
 
 Il gioco:
 - **Scelta iniziale rifatta:** si vede la mappa vera con le pedine dove compaiono. Se un'unità può comparire in due tessere, la clicchi sulla mappa. Passando su una carta la vedi grande. Lo stesso vale nelle finestre della riserva e delle pile.
+- **Le carte usate restano sul tavolo** fino a fine turno: si abbassano sotto la mano, spente, con scritto che cosa hanno fatto, e solo quando finisci il turno volano negli scarti. Quella offerta ci va a fine round. Se il mazzo finisce vedi gli scarti tornare nel mazzo e leggi che le carte in gioco restano fuori. La regola era già così nel motore: cambia quello che si vede.
 - **Scout con più strade:** passando sulla tessera le vedi tutte, con quante Fog of War costa ognuna. Poi clicchi da dove passare.
 - **Breach, Charge e Push Charge:** sulla mappa c'è scritto quali tessere non hai esplorato. Se clicchi un bersaglio che non si può colpire, leggi perché.
 - **Le reliquie sono le stelle gialle** dello scenario book, non più bandierine, anche nelle frasi. Ricontrollate tutte le quindici mappe.
