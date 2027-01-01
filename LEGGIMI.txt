@@ -30,11 +30,14 @@ CONTRO IL BOT
   Scegli "Il bot". Quattro livelli. La lampadina ti dà un consiglio.
 
 DOVE STANNO LE PARTITE
-  Nella cartella "partite". Se chiudi il programma a metà, la ritrovi in "Riprendi una partita".
+  In "Partite salvate", in cima alla casa. Quelle a metà si riprendono; quelle finite si rivedono una mossa alla volta, con le due mani scoperte.
+  Da lì si scaricano anche: un file che il gioco sa rivedere ("Apri un file"), e il racconto scritto, da leggere.
+  Sul disco stanno nella cartella "partite". Quelle che togli dall'elenco finiscono in "partite/tolte": non si cancellano.
   Quando prendi una versione nuova del gioco, copia la cartella "partite" dentro quella nuova.
 
 COMANDI
   Z annulla, Spazio lancia i dadi o salta l'animazione, Esc lascia la scelta, M apre le regole.
+  Quando rivedi una partita: frecce avanti e indietro, Spazio fa scorrere e ferma, Inizio e Fine.
   Rotella o due dita per ingrandire la mappa.
 
 Unofficial pitch prototype. Warhammer 40,000 and all faction and unit names are trademarks of Games Workshop Ltd.

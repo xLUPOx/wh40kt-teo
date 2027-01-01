@@ -1,5 +1,15 @@
 # Novità
 
+## 0.6.0, 1 gennaio 2027: le partite salvate
+- **Partite salvate,** in cima alla casa: l'elenco di tutte le partite, con chi giocava, com'è finita, quando e quanto è durata. Quelle a metà si riprendono da lì.
+- **Rivedere una partita finita:** è lo stesso tavolo, con le due mani scoperte. Avanti e indietro una mossa alla volta, oppure scorre da sola a velocità 1, 2 o 4. Le mosse annullate non ci sono.
+- **La striscia sotto la mappa** è tutta la partita: sopra le mosse del Player 1, sotto quelle del Player 2, a tutta altezza le offerte. Si clicca un punto e il tavolo va lì.
+- **La cronaca** si legge per mosse, con com'è finita ognuna. Anche da lì si salta.
+- **Alla fine della partita** c'è il bottone Rivedi la partita. Vale anche per l'amico e per chi guardava.
+- **Apri un file:** rivede una partita scaricata prima, anche quelle delle versioni vecchie.
+- **Nella pagina contro il bot** le partite si salvano nel browser e nello spazio privato del tuo account Claude: le ritrovi anche dal telefono. Prima restava solo l'ultima.
+- Una partita tolta dall'elenco, nel programma, finisce nella cartella `partite/tolte` e non si cancella.
+
 ## 0.5.1, 1 gennaio 2027: le correzioni dalla tua partita
 Regole cambiate o corrette da te, nel gioco e nelle tue pagine:
 - **The high ground (15):** a fine round non c'è più il colpo. Se il Player 1 controlla meno di 2 colline il Player 2 prende una stella, e con 5 vince. C1, D2 ed E3 partono esplorate da tutti e due.

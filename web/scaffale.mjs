@@ -1,0 +1,24 @@
+// Lo scaffale delle partite giocate nella pagina da sola: ogni partita compressa, nel browser e, se la pagina e' aperta da un account Claude, anche nello spazio privato di quell'account, cosi' si ritrova da un altro dispositivo.
+// Un riassunto corto per l'elenco, e a parte la partita intera: una finita pesa da 6 a 20 KB.
+import { memoria } from './dom.mjs';
+const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s); }, da64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const passa = async (dati, filo) => new Uint8Array(await new Response(new Blob([dati]).stream().pipeThrough(filo)).arrayBuffer());
+// "z:" compressa, "j:" cosi' com'e' per i browser che non sanno comprimere
+export async function comprimi(x) { const t = JSON.stringify(x); if (!globalThis.CompressionStream) return 'j:' + t; return 'z:' + b64(await passa(t, new CompressionStream('gzip'))); }
+export async function espandi(s) { return JSON.parse(s.startsWith('z:') ? new TextDecoder().decode(await passa(da64(s.slice(2)), new DecompressionStream('gzip'))) : s.slice(2)); }
+const attesa = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('tempo')), ms))]);
+
+export class Scaffale {
+  constructor() { this.indice = memoria.leggi('scaffale', {}); this.nube = null; this.coda = new Map(); }
+  // lo spazio dell'account: se non c'e' (pagina aperta da un file, o senza account) si va avanti col browser
+  async collega() { try { const c = globalThis.claude; if (!c?.use) return false; const [db, chi] = await attesa(Promise.all([c.use('db'), c.use('user')]), 15000), id = db && chi ? await chi.id() : null; if (!id) return false; this.nube = { db, corte: db.collection(`data/users/${id}/partite/elenco`), lunghe: db.collection(`data/users/${id}/partite/intere`) }; return true; } catch (e) { console.warn('spazio dell’account:', e.message || e.code); return false; } }
+  // quello che c'e' nell'account e qui manca, o che li' e' piu' nuovo
+  async allinea() { if (!this.nube) return false; try { const q = await attesa(this.nube.corte.get(), 12000); let nuove = false; for (const d of q.docs) { const r = d.data(), qui = this.indice[d.id]; if (r?.id === d.id && (!qui || qui.toccata < r.toccata)) { this.indice[d.id] = { ...r, lassu: 1 }; nuove = true; } else if (qui && qui.toccata === r?.toccata) qui.lassu = 1; } if (nuove) memoria.scrivi('scaffale', this.indice); if (!q.metadata?.fromCache) for (const r of Object.values(this.indice)) if (!r.lassu) this.sali(r.id); return nuove; } catch (e) { console.warn('elenco dell’account:', e.message || e.code); return false; } }
+  elenco() { return Object.values(this.indice).sort((a, b) => b.toccata - a.toccata); }
+  // r: il riassunto; x: { testa, righe }. Se il browser e' pieno si tolgono le piu' vecchie gia' al sicuro nell'account
+  async metti(r, x) { const s = await comprimi(x); this.indice[r.id] = { ...r }; let si = memoria.scrivi('p.' + r.id, s); for (const v of si ? [] : this.elenco().reverse()) { if (v.id === r.id || !v.lassu) continue; memoria.togli('p.' + v.id); if ((si = memoria.scrivi('p.' + r.id, s))) break; } memoria.scrivi('scaffale', this.indice); this.sali(r.id, s); return si || !!this.nube; }
+  // una scrittura alla volta per ogni partita: se intanto ne arriva un'altra, parte quando la prima ha finito
+  async sali(id, s) { if (!this.nube) return; if (this.coda.has(id)) { this.coda.set(id, s || memoria.leggi('p.' + id)); return; } let z = s || memoria.leggi('p.' + id); if (!z) return; this.coda.set(id, null); try { while (z) { const { lassu, ...r } = this.indice[id] || {}; if (!r.id) break; if (z.length < 250e3) await this.nube.lunghe.doc(id).set({ id, z, toccata: r.toccata }); await this.nube.corte.doc(id).set(JSON.parse(JSON.stringify(r))); if (this.indice[id]?.toccata === r.toccata) this.indice[id].lassu = 1; void lassu; memoria.scrivi('scaffale', this.indice); z = this.coda.get(id); this.coda.set(id, null); } } catch (e) { console.warn('partita nell’account:', e.message || e.code); } this.coda.delete(id); }
+  async prendi(id) { const q = memoria.leggi('p.' + id), r = this.indice[id]; let x = null; if (q) try { x = await espandi(q); } catch { /* si prova nell'account */ } if (this.nube && (!x || x.testa.toccata < r?.toccata)) try { const d = await attesa(this.nube.lunghe.doc(id).get(), 12000), z = d.exists ? d.data().z : null; if (z) { x = await espandi(z); memoria.scrivi('p.' + id, z); } } catch (e) { console.warn('partita dall’account:', e.message || e.code); } return x; }
+  async togli(id) { delete this.indice[id]; memoria.scrivi('scaffale', this.indice); memoria.togli('p.' + id); if (this.nube) try { await this.nube.corte.doc(id).delete(); await this.nube.lunghe.doc(id).delete(); } catch (e) { console.warn('togliere dall’account:', e.message || e.code); } }
+}
