@@ -34,7 +34,7 @@ CONTRO IL BOT
 
 SE NON SAI CHE COSA VUOL DIRE QUALCOSA
   Ferma il puntatore su una carta, una pedina, una tessera o un segno, e leggi che cos'è. Sul telefono tienici il dito.
-  Il "?" accanto all'azione la spiega e apre la sua voce nel rulebook.
+  Il "?" accanto all'azione la spiega e apre la sua voce nel rulebook, che c'è in italiano e in inglese.
 
 TENERLO SUL PC
   Metti la cartella dove vuoi, per esempio in Documenti, e sul desktop un collegamento ad avvia.bat: tasto destro, Invia a, Desktop.
