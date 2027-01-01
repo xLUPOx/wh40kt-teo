@@ -10,8 +10,8 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 | Pagina | Versione | sha256 (inizio) |
 |---|---|---|
 | Carte | 1798719709-9b61 | bca36155 |
-| Rulebook | 1798718984-ccb3 | c20b78cc |
-| Scenario book | 1798718985-7bc6 | 3db27bbb |
+| Rulebook | 1798768181-419b | 06a47ba0 |
+| Scenario book | 1798767370-8697 | 82a85ac2 |
 | Quick reference | 1798659739-87d7 | c90b8f63 |
 
 ## Com'è fatto
@@ -26,6 +26,7 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 - `python3 strumenti/impacchetta.py` fa lo zip in `uscita/`; `node strumenti/pagina_sola.mjs` fa la pagina con la sola partita contro il bot, da pubblicare come artifact.
 - `node prove/fatti.mjs` legge tutte le frasi del gioco in partite intere; `node prove/consiglio.mjs` segue i consigli e controlla che la partita guidata si vinca. `strumenti/prendi_suoni.sh` rifà i suoni.
 - `python3 strumenti/dipingi.py [scenario ...] [copertina] [--intera CARTELLA]` ridipinge le mappe (servono numpy, opencv e numba; circa due minuti a mappa). `strumenti/pittura.py` ha gli attrezzi: terreni, edifici, oggetti, luce, pennello. `/stile` mostra tutti i pezzi insieme.
+- Le partite salvate: `comune/rivedi.mjs` (dal file alle mosse, con i controlli sul file), `web/rivedi.mjs` (il tavolo coi comandi), `comune/rapporto.mjs` e `web/rapporto.mjs` (numeri), `web/partite.mjs` (elenco). Nella pagina da sola le tiene `web/scaffale.mjs`: browser più spazio dell'account (`db` e `user`, percorso `data/users/<id>/partite/elenco` e `/intere`). Prove: `rivedi.mjs`, `elenco.mjs`, `scaffale.mjs`.
 - `web/dado3d.mjs` disegna i dadi, `web/effetti.mjs` gli effetti sulla mappa. `node prove/dadi.mjs` controlla che la faccia in alto sia il numero uscito.
 - `prove/guasti.mjs` è una rete cattiva da mettere in mezzo: ritarda, si blocca, cade. `node prove/rete.mjs ws|lungo|lenta [secondi] [seme]` la usa con il filo vero della pagina e il programma ucciso a metà partita; `node prove/finestre.mjs tre tutta guasti` gioca partite intere nel browser. `node prove/schede.mjs` controlla che cosa vede una persona, `node prove/archivio.mjs` i salvataggi rovinati, `node prove/sicurezza.mjs` che cosa può fare chi ha solo il link.
 - Le pagine di Matteo si riprendono con lo strumento degli artifact (`read_file`), poi: `node strumenti/estrai_carte.mjs carte.html`, `python3 strumenti/estrai_scenari.py`, `node strumenti/estrai_documenti.mjs CARTELLA`, `node strumenti/correggi_quick.mjs`.
@@ -39,14 +40,23 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 | 3. Fluidità e chiarezza | fatto, consegnato il 31 dicembre 2026 |
 | 4. Bellezza | fatto, consegnato il 1 gennaio 2027. Le immagini con l'IA sono state proposte (Higgsfield, 8 immagini, 6 crediti su 6,4) e aspettano la risposta di Matteo; tutto è dipinto dal programma |
 | 5. Online che non si rompe | fatto, consegnato il 1 gennaio 2027 |
-| 6. Bot | in corso |
-| 7. Memoria | da fare |
+| 5 bis. Correzioni dalla partita di Matteo (0.5.1) | fatto, consegnato il 1 gennaio 2027 alle 03:33 |
+| 6. Bot | cominciato e messo da parte in `git stash` (livelli e ritmo): si riprende adesso |
+| 7. Memoria (0.6.0) | fatto, chiesto da Matteo prima del giro 6: partite salvate, rivederle, rapporto, numeri e appunti |
 | 8. Prova generale | da fare |
 
 ## Decisioni di Matteo
 - Tutti i giri, uno dopo l'altro, senza chiedere fra un giro e l'altro (31 dicembre 2026).
 - Il simulatore si corregge nei sei punti dove non seguiva i libri (31 dicembre 2026, 22:07: "Aggiusta il motore, mi fido di te"). Fatto: `rule.libro=1` di base, `rule.libro=0` come prima. Le prove `prove/motore_uguale.mjs` confrontano con il simulatore corretto.
 - I sorgenti stanno in questo repository (31 dicembre 2026).
+- Nella notte del 1 gennaio 2027, giocando la 0.5.0:
+  - Scenario 15: a fine round niente colpo; C1, D2 ed E3 esplorate da tutti e due; "anche nel regolamento scenario mettilo". Fatto nel gioco e nello scenario book (artifact).
+  - Bolster prende da tutti e due i mazzi, "con bolster 4 potrei prendere 4 sergenti". Fatto nel motore e nel rulebook (artifact). Prima, il 29 dicembre, aveva deciso il contrario.
+  - Scout 2 può tornare sulla tessera di partenza. Fatto nel motore e nel rulebook.
+  - Un'unità in rotta colpita di nuovo si sposta, non si elimina. Fatto nel motore; la frase "Eliminated" del rulebook aspetta una sua risposta.
+  - Low Morale e Lost Synapse si offrono da sole.
+  - Le carte usate restano sul tavolo fino a fine turno (il motore era già così: è cambiato come si vede).
+  - Il simulatore nel Project (`undaunted40k_project/sim40k_bilanciamento/`) ha ancora le regole di prima per scenario 15, Bolster e rotta.
 
 ## Dove si gioca
 - Partita contro il bot, da provare subito: artifact `deb5d0f5-803b-42fc-986e-bc58df6e5985` (https://claude.ai/artifact/UW54aUbLWouFZSKTDAxSg4), privato di Matteo. Si aggiorna con `publish_files`, stesso slug.
