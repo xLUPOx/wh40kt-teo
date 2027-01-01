@@ -82,7 +82,7 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 4. Che cosa fanno Pain, WAAAGH! e Dark Gods non era scritto da nessuna parte, e così i gettoni piccoli sul tavolo.
 5. Deciso il primo passo di un'azione, sulla mappa non ne restava traccia.
 6. Group Move passava sulle mine e sotto Overwatch senza dirlo, anche quando poteva girarci intorno.
-7. Sul telefono gli aiuti coprivano la prima fila della mappa, con sopra le pedine. Con le barre del browser succedeva su quattordici mappe su quindici.
+7. Sul telefono gli aiuti coprivano la prima fila della mappa, con sopra le pedine: con le barre del browser, metà fila o più su quattordici mappe su quindici.
 8. "Troppo lontana, o la strada passa da tessere non esplorate": non diceva quale delle due, e con Scout era sbagliato.
 9. Nella scelta del mazzo si sceglieva fra due varianti senza sapere che cosa fanno.
 10. Finita una partita si tornava all'inizio e si rifaceva tutto da capo.
