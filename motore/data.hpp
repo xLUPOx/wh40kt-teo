@@ -45,7 +45,7 @@ struct Faction { string name; vector<Card> c, alt; vector<UnitInfo> u, altu; int
   int card(const string& s) const { for (size_t i = 0; i < c.size(); i++) if (c[i].name == s) return i; return -1; }
   int unit(const string& s) const { for (size_t i = 0; i < u.size(); i++) if (u[i].name == s) return i; return -1; } };
 static Faction F[NFAC];
-static const int A_ = 1, B_ = 2, C_ = 4, CMD_ = 8, ALSO_ = 16, NOSQ_ = 16;
+static const int A_ = 1, B_ = 2, C_ = 4, TROOP_ = 8, NOSQ_ = 16;      // TROOP_: only Troop cards (the card that comes with a Spawn)
 
 inline bool wounds(int k) { return (k >= ATTACK && k <= BOMB) || k == ASSAULT || k == REPO || k == BACKSTEP; }
 inline bool combo(int k) { return k == ASSAULT || k == REPO || k == BACKSTEP; }
@@ -288,7 +288,7 @@ static void loadData() { loadScen();
   }
   { Faction& f = F[TYR]; f.name = "Tyranids"; f.fog = 10; f.rout = true; f.two = true; f.multi = {{"Termagants", 3}, {"Hormagaunts", 3}};
     // Synapse deck: the general, the hero and the three sergeants with a counter
-    add(f, "Hive Mind", "", GENERAL, 0, 10, 0, 1, {{BOLSTER,4,0,9,ALSO_},{COMMAND,3},{RELAY,2}}, {{WARP,1,{SURGE},0},{STRAT,2,{SUPPORT,2},0}});      // point 211
+    add(f, "Hive Mind", "", GENERAL, 0, 10, 0, 1, {{BOLSTER,4},{COMMAND,3},{RELAY,2}}, {{WARP,1,{SURGE},0},{STRAT,2,{SUPPORT,2},0}});      // point 211
     add(f, "Hive Tyrant", "Hive Tyrant", HERO, 0, 9, 8, 1, {{BREACH,3,0,0},{INSPIRE,2},{LEAD,2}}, {{WARP,2,{GUIDE,3},0},{STRAT,1,{COMMAND,2},0}});
     add(f, "Warriors (Bolster)", "Warriors", SERGEANT, A_, 8, 6, 1, {{BOLSTER,3,0,9,A_},{LEAD,1},{SPAWN,1,0,9,A_}}, {{WARP,1,{LEAD,2},0}});
     add(f, "Warriors (Inspire)", "Warriors", SERGEANT, A_, 8, 6, 1, {{INSPIRE,2,0,9,A_},{LEAD,1},{MELEE,3,0,0}}, {{WRATH,2,{CHARGE,3,0,0},0}});
@@ -322,7 +322,7 @@ static void loadData() { loadScen();
   }
   { Faction& f = F[AM]; f.name = "Astra Militarum"; f.fog = 10; f.rout = true; f.two = true; f.multi = {{"Guardsmen A", 2}, {"Guardsmen B", 2}};
     // Command deck
-    add(f, "Lord Commander", "", GENERAL, 0, 10, 0, 1, {{BOLSTER,4,0,9,ALSO_},{COMMAND,2},{RELAY,2}}, {{WRATH,1,{ORDER,4},0},{STRAT,2,{SUPPORT,2},0}});      // Command 2: SUMMARY, point 218
+    add(f, "Lord Commander", "", GENERAL, 0, 10, 0, 1, {{BOLSTER,4},{COMMAND,2},{RELAY,2}}, {{WRATH,1,{ORDER,4},0},{STRAT,2,{SUPPORT,2},0}});      // Command 2: SUMMARY, point 218
     add(f, "Vindicare Assassin", "Vindicare Assassin", HERO, 0, 9, 6, 1, {{STALK,2},{ATTACK,3,2,9},{REPO}}, {{WARP,0,{STALK,3},0},{WRATH,2,{BACKSTEP},0}});
     for (int q : {A_, B_}) { int8_t Q = q; string s = q == A_ ? "Commissar A" : "Commissar B";
       add(f, s + " (Muster)", s, SERGEANT, q, 7, 5, 1, {{MUSTER,3,0,9,Q},{ORDER,2,0,9,Q},{LEAD,1}}, {{WRATH,1,{READY,2,0,9,Q},0}});

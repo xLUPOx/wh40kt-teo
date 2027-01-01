@@ -43,7 +43,7 @@ struct Tav : Tavolo {
   void dico(const char* nome, std::initializer_list<int> v) { if (fermo) return; riga(nome); for (int x : v) { OUT += ','; num(x); } OUT += ']'; }
   bool umano(int k) const override { return Q.um[k]; }
   void ev(const Game&, int t, int a, int b_, int c_, int d, int e) override { if (fermo) return;
-    if (t == E_MINA) cosa = "mina", c[0] = a, c[1] = b_, c[2] = c_, c[3] = d; if (t == E_OVERWATCH) cosa = "overwatch", c[0] = a, c[1] = b_, c[2] = c_, c[3] = d; if (t == E_STRIKE) cosa = "strike", c[0] = a, c[1] = b_, c[2] = d;
+    if (t == E_MINA) cosa = "mina", c[0] = a, c[1] = b_, c[2] = c_, c[3] = d; if (t == E_OVERWATCH) cosa = "overwatch", c[0] = a, c[1] = b_, c[2] = c_, c[3] = d;
     if (t == E_ATTACCO) { nb = 0; at[0] = a; at[1] = b_; at[2] = c_; at[3] = d; at[4] = e; } if (t == E_BERSAGLIO && nb < 24) b[nb++] = {a, b_, c_, d, e & 255, (e >> 8) & 255, e >> 16, false};
     dico(EN[t], {a, b_, c_, d, e}); }
   // risposta gia' data, o domanda
@@ -84,6 +84,8 @@ static Opt leggi(const int32_t* v) { Opt o; o.card = v[0]; o.ai = v[1]; o.ru = v
 static Game nascosta(const Stato& q, int i) { Game x = q.g; if (!NASCONDI) return x; const int j = 1 - i; Side& e = x.s[j]; e.top = -1; Rng r(0x5DEECE66DULL ^ (uint64_t)(x.round * 7919 + x.sc * 131 + i * 17 + x.s[i].np)); const Faction& f = x.fa(j);
   for (int d = 0; d < (f.two ? 2 : 1); d++) { int h = 0, m = 0; for (int k = 0; k < x.nk(j); k++) if (!f.two || f.c[k].dk == d) { h += e.hand[k]; e.deck[k] += e.hand[k]; e.hand[k] = 0; m += e.deck[k]; } for (; h && m; h--, m--) { int w = r.below(m), k = 0; for (;; k++) if (!f.two || f.c[k].dk == d) { if (w < e.deck[k]) break; w -= e.deck[k]; } e.deck[k]--; e.hand[k]++; } } return x; }
 static Style stile(int f, int sc, int liv) { Style s; if (f == NEC) s.nplan = 1, s.wplan = 6; tuned(s, f, sc); if (liv == 0) s.depth = 1, s.width = 3; if (liv == 2) s.ahead = 8; if (liv == 3) s.ahead = 16; return s; }
+// il bot di una partita vera non spreca colpi. Nelle prove che lo confrontano con il simulatore NASCONDI e' 0, e gioca come lui
+static Style vero(int f, int sc, int liv) { Style s = stile(f, sc, liv); s.nowaste = NASCONDI; return s; }
 static void tabelle(int f) { if (!TAB[f]) { TABF = 1u << f; Player::tables(); TAB[f] = true; } }
 
 static void ricorda(const Player& p, int i) { if (p.ready) { P.pr[i] = p.snap; P.pr[i].rng = nullptr; P.pr[i].log = nullptr; P.pr[i].force = nullptr; P.prs[i] = 1; } }
@@ -120,9 +122,9 @@ FUORI(opzioni) int opzioni(int i) { puntatori(P); Game& g = P.g; vector<Opt> v; 
 // Le carte che un'azione puo' prendere dalla riserva (o, con Rebirth, da quelle uscite dal gioco)
 FUORI(reclutabili) int reclutabili(int i, int kind, int sq) { OUT = "["; Game& g = P.g; bool p = true; for (int k = 0; k < g.nk(i); k++) if (g.recruitable(i, k, kind, sq)) { if (!p) OUT += ','; p = false; OUT += '['; num(k); OUT += ','; num(kind == REBIRTH ? g.s[i].gone[k] : g.s[i].supply[k]); OUT += ']'; } OUT += ']'; return OUT.size(); }
 // ---- il bot
-FUORI(bot_offerta) int bot_offerta(int i, int liv) { puntatori(P); tabelle(P.g.s[0].f); tabelle(P.g.s[1].f); Game x = nascosta(P, i); Player p(stile(x.s[i].f, x.sc, liv), 1); p.rng = P.rb[i]; const int k = p.bid(x, i); P.rb[i] = p.rng; ricorda(p, i); return k; }
+FUORI(bot_offerta) int bot_offerta(int i, int liv) { puntatori(P); tabelle(P.g.s[0].f); tabelle(P.g.s[1].f); Game x = nascosta(P, i); Player p(vero(x.s[i].f, x.sc, liv), 1); p.rng = P.rb[i]; const int k = p.bid(x, i); P.rb[i] = p.rng; ricorda(p, i); return k; }
 // Una mossa: scrive in IN i campi e le reclute; 0 se ha finito il turno
-FUORI(bot_mossa) int bot_mossa(int i, int liv) { puntatori(P); tabelle(P.g.s[0].f); tabelle(P.g.s[1].f); Game g = nascosta(P, i); Player p(stile(g.s[i].f, g.sc, liv), 1); p.rng = P.rb[i]; p.resalt(); if (P.prs[i]) { P.pr[i].rng = &P.r; p.prep(P.pr[i], i); } Opt o; int8_t pk[4] = {-1, -1, -1, -1}; int n = 0; bool gia = p.reborn(g, i, o, pk, n);
+FUORI(bot_mossa) int bot_mossa(int i, int liv) { puntatori(P); tabelle(P.g.s[0].f); tabelle(P.g.s[1].f); Game g = nascosta(P, i); Player p(vero(g.s[i].f, g.sc, liv), 1); p.rng = P.rb[i]; p.resalt(); if (P.prs[i]) { P.pr[i].rng = &P.r; p.prep(P.pr[i], i); } Opt o; int8_t pk[4] = {-1, -1, -1, -1}; int n = 0; bool gia = p.reborn(g, i, o, pk, n);
   if (!gia) { o = Opt(); n = 0; if (!g.s[i].np && p.dark(g, i, o)) {} else if (g.s[i].np) o = p.greedy(g, i); else if (p.st.ahead) { p.prep(g, i); if (!p.ahead(g, i, o)) { P.rb[i] = p.rng; ricorda(p, i); return 0; } } else { p.prep(g, i); if (p.plan(g, i, p.st.depth, o) < -.05) { P.rb[i] = p.rng; ricorda(p, i); return 0; } } n = p.picks(g, i, o, pk); }
   P.rb[i] = p.rng; ricorda(p, i); metti(o, IN); IN[CAMPI] = n; for (int z = 0; z < 4; z++) IN[CAMPI + 1 + z] = pk[z]; return 1; }
 

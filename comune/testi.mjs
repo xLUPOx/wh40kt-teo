@@ -9,6 +9,12 @@ const BR = { 1: 'A', 2: 'B', 4: 'C' };
 
 export function contesto(dati, conf) { return { dati, conf, sc: dati.scenari.find(s => s.id === conf.sc), f: conf.fazioni.map(f => dati.fazioni[f]), nomi: conf.posti.map((p, i) => p.nome || (p.tipo === 'bot' ? 'Il bot' : 'Player ' + (i + 1))), st: null }; }
 export const tessera = (x, t) => x.sc.t[t]?.n ?? '?';
+// due tessere si toccano se hanno un lato in comune. distanza: quante tessere ci sono da una all'altra, contando anche quelle non attraversabili
+export const vicine = (x, a, b) => { const p = x.sc.t[a], q = x.sc.t[b]; return (p.c === q.c && Math.abs(p.y - q.y) === 2) || (Math.abs(p.c - q.c) === 1 && Math.abs(p.y - q.y) <= 1); };
+export function distanza(x, da, a) { const d = { [da]: 0 }, coda = [da]; for (const t of coda) { if (t === a) return d[t]; x.sc.t.forEach((_, b) => { if (!(b in d) && vicine(x, t, b)) d[b] = d[t] + 1, coda.push(b); }); } return 99; }
+// in Salvage gli obiettivi sono reliquie, altrove bandierine con i punti. Quanto vale una tessera, a parole
+export const reliquie = x => x.sc.kind === 0 && !!x.sc.lock;
+export const valore = (x, t) => { const n = x.sc.t[t].pt; return reliquie(x) ? (n === 1 ? 'una reliquia' : n + ' reliquie') : `un obiettivo da ${n} ${n === 1 ? 'punto' : 'punti'}`; };
 export const datiUnita = (x, l, u, st = x.st) => ((st?.lati[l].asc >> u) & 1 ? x.f[l].uniteNere?.[u] : null) || x.f[l].unita[u];
 export function unita(x, l, u, st) { if (u >= 20) return 'il Portal'; const n = datiUnita(x, l, u, st)?.nome || '?'; return n.replace(/ #(\d)$/, (_, z) => ' (' + z + ')'); }
 export const datiCarta = (x, l, k, st = x.st) => { const c = x.f[l].carte[k]; return st && c?.u >= 0 && (st.lati[l].asc >> c.u) & 1 && x.f[l].nere ? x.f[l].nere[k] : c; };

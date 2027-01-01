@@ -6429,7 +6429,7 @@
    "Short game"
   ],
   "durata": "Short game",
-  "storia": "A ridge cuts the salient in two, and from its top the observers can bring the guns down on anything that moves. The enemy already has both ends and closes on the middle.",
+  "storia": "A ridge cuts the salient in two, and from its top the observers can see anything that moves. The enemy already has both ends and closes on the middle.",
   "obiettivi": [
    {
     "chi": "Player 1, the attacker",
@@ -6439,7 +6439,7 @@
    {
     "chi": "Player 2, the defender",
     "iniziativa": true,
-    "testo": "Call <b>5 strikes</b>, or win by a <b>Full Rout</b> of the attacker."
+    "testo": "Take <b>5 stars</b>, or win by a <b>Full Rout</b> of the attacker."
    }
   ],
   "tessere": [
@@ -6621,6 +6621,7 @@
     "col": 4,
     "classi": [
      "c3",
+     "s1",
      "s2"
     ],
     "cop": 3,
@@ -6844,8 +6845,8 @@
   ],
   "speciali": [
    [
-    "Strikes",
-    "At the end of each round, if Player 1 controls fewer than 2 hills, Player 2 attacks any one enemy unit that is not on a hill, with 2 dice. Defense and Cover count, the distance does not. Then they take a star <i class=\"stella\"></i>, even if there was no target."
+    "Stars",
+    "At the end of each round, if Player 1 controls fewer than 2 hills, Player 2 takes a star <i class=\"stella\"></i>."
    ],
    [
     "Control of Player 2",
@@ -6856,6 +6857,6 @@
     "C1, D2, E3, with the light shield. When a unit on a hill attacks a unit on another hill, the Cover of the target’s tile does not count: only the Defense and the distance do. From anywhere else the Cover counts in full."
    ]
   ],
-  "origine": "The hills of Undaunted: Normandy; the strikes are ours."
+  "origine": "The hills of Undaunted: Normandy; the stars are ours."
  }
 ]
