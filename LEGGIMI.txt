@@ -16,6 +16,7 @@ COME SI GIOCA CON UN AMICO
   3. Copia il link e mandaglielo: lui non installa niente, sceglie la fazione e la partita comincia da sola. Il secondo link è per chi vuole solo guardare.
   4. Se chiudi la pagina o cade la rete, riapri lo stesso link: torni al tuo posto. I link si ritrovano sempre nel menu del tavolo.
   5. Se chiudi e riapri il programma a metà partita, la partita riparte da lì. Il link per internet però cambia: il gioco te lo dice e ne crea uno nuovo con un click.
+  6. A fine partita c'è la rivincita, con gli stessi lati o scambiati: il tuo amico arriva al tavolo nuovo da solo, senza un altro link.
 
 È SICURO?
   All'inizio il gioco lo vede solo il tuo PC. Gli altri entrano quando lo apri tu, e solo nel gioco: non nei tuoi file.
@@ -47,6 +48,7 @@ DOVE STANNO LE PARTITE
   Quando prendi una versione nuova del gioco, copia la cartella "partite" dentro quella nuova.
 
 COMANDI
+  Per muovere: clicca la tessera d'arrivo, e se ci sono più strade una tessera da cui passare. Oppure trascina la pedina lungo la strada.
   Z annulla, Spazio lancia i dadi o salta l'animazione, Esc lascia la scelta o chiude quello che è aperto, M apre le regole.
   Quando rivedi una partita: frecce avanti e indietro, Spazio fa scorrere e ferma, Inizio e Fine.
   Rotella o due dita per ingrandire la mappa.
