@@ -47,3 +47,6 @@ Qui ci sono i contrasti trovati nelle fonti e le scelte che ho fatto senza chied
 20. **Obiettivi e regole speciali degli scenari.** Nella casa e sul tavolo li ho scritti in italiano, con le parole di gioco in inglese. Nel pannello dei documenti restano i tuoi testi. Se una frase non ti piace, sono tutte in `comune/scenari_it.mjs`.
 21. **Partite interrotte.** Restano salvate e si riprendono, ma non si scaricano: il file contiene le mani. Vuoi un modo per chiuderle d'accordo e scaricarle?
 22. **Il modulo di fine sessione** lo trova anche chi guarda. Ognuno rivede solo le sue risposte; tutte insieme stanno nel file della partita e in fondo al racconto.
+23. **Chi può creare partite.** Solo chi usa il PC che ospita, o la sua rete di casa quando l'ha aperta. Chi ha il link per internet gioca in quelle che ci sono.
+24. **Una mossa cliccata mentre il collegamento è giù** parte quando torna, se torna entro un minuto. Dopo un minuto si sceglie di nuovo.
+25. **Il programma si apre agli altri solo quando lo chiedi tu**, ogni volta che lo avvii. Se preferisci che la rete di casa sia sempre aperta, lo cambio.

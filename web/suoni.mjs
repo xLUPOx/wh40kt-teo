@@ -3,11 +3,15 @@ import { memoria } from './dom.mjs';
 const letto = memoria.leggi('suoni', 2); let livello = letto === true ? 2 : letto === false ? 0 : +letto, cx = null, uscita = null, rumore = null; if (Number.isNaN(livello)) livello = 2; const banca = new Map(), ultimo = {}, prima = {};
 // nome registrato: quante varianti
 const FILE = { posa: 3, pesca: 4, mescola: 1, ventaglio: 1, spinta: 1, scuoti: 2, tanti: 3, uno: 3, pezzo: 3, segna: 2, pila: 1, gira: 1 };
+// i suoni registrati arrivano tutti insieme, in un file solo: uno per uno, con la rete lenta, farebbero aspettare le mosse. {nome: mp3 in base64}
+let pacco = null; const prendi = () => pacco ||= fetch(new URL('suoni/tutti.json', import.meta.url), { priority: 'low' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).catch(() => { pacco = null; return {}; });
+// quando il tavolo e' pronto e non succede niente si portano avanti
+export function prepara() { if (livello) setTimeout(prendi, 1500); }
 export const volume = () => livello; export function metteVolume(v) { livello = v; memoria.scrivi('suoni', v); if (uscita) uscita.gain.value = FORZA[v]; if (v) suona('posa'); }
 const FORZA = [0, .28, .75];
 
 // il browser lascia suonare solo dopo un gesto: li' si apre l'audio e si caricano i file
-function apri() { if (cx || !livello) return; const A = globalThis.AudioContext || globalThis.webkitAudioContext; if (!A) return; try { cx = new A(); } catch { return; } uscita = cx.createGain(); uscita.gain.value = FORZA[livello]; const c = cx.createDynamicsCompressor(); c.threshold.value = -14; c.ratio.value = 4; uscita.connect(c).connect(cx.destination); const n = cx.createBuffer(1, cx.sampleRate, cx.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; rumore = n; for (const [k, z] of Object.entries(FILE)) for (let i = 1; i <= z; i++) { const f = k + (z > 1 ? i : ''); fetch(new URL(`suoni/${f}.mp3`, import.meta.url)).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then(b => cx.decodeAudioData(b)).then(b => banca.set(f, b)).catch(() => { }); } }
+function apri() { if (cx || !livello) return; const A = globalThis.AudioContext || globalThis.webkitAudioContext; if (!A) return; try { cx = new A(); } catch { return; } uscita = cx.createGain(); uscita.gain.value = FORZA[livello]; const c = cx.createDynamicsCompressor(); c.threshold.value = -14; c.ratio.value = 4; uscita.connect(c).connect(cx.destination); const n = cx.createBuffer(1, cx.sampleRate, cx.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; rumore = n; prendi().then(v => { for (const [f, b] of Object.entries(v)) cx.decodeAudioData(Uint8Array.from(atob(b), c => c.charCodeAt(0)).buffer).then(x => banca.set(f, x)).catch(() => { }); }); }
 for (const g of ['pointerdown', 'keydown']) globalThis.addEventListener?.(g, () => { apri(); if (cx?.state === 'suspended') cx.resume(); }, { capture: true, passive: true });
 
 // un file: forza, taglio in secondi, intonazione appena diversa ogni volta e mai due volte di fila la stessa variante

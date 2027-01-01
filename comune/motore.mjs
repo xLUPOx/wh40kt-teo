@@ -2,6 +2,8 @@
 // Una partita e' un blocco di byte: qui dentro ce n'e' una sola alla volta, le altre stanno fuori e si rimettono dentro quando servono.
 export const CAMPI = ['card', 'ai', 'ru', 'k', 'u', 'place', 'x', 'lo', 'hi', 'sq', 'tu', 'tt', 'ct', 'np', 'p0', 'p1', 'p2', 'k2', 'x2', 'rem', 'cost', 'src', 'mask', 'flags', 'extra', 'ris'];
 export const NC = CAMPI.length;
+// cambia quando cambia la forma dello Stato in engine.hpp: una partita salvata prima non si puo' rimettere in un motore diverso
+export const FORMA = 1;
 const TD = new TextDecoder();
 
 export async function apriMotore(bytes) {
@@ -22,7 +24,7 @@ export async function apriMotore(bytes) {
   const entra = v => { const a = new Int32Array(mem.buffer, dIn, 1024); for (let i = 0; i < v.length; i++) a[i] = v[i]; };
   const legge = k => Array.from(new Int32Array(mem.buffer, dIn, k));
   const M = {
-    X, esce, stato: () => { X.stato(); return JSON.parse(esce()); },
+    firma: FORMA + ':' + n, X, esce, stato: () => { X.stato(); return JSON.parse(esce()); },
     byte: () => new Uint8Array(mem.buffer, dove, n).slice(),              // la partita che c'e' dentro adesso
     metti(b) { new Uint8Array(mem.buffer, dove, n).set(b); },
     catalogo: () => { X.catalogo(); return JSON.parse(esce()); },

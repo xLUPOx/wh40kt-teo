@@ -17,7 +17,7 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 ## Com'è fatto
 - `motore/`: il motore del simulatore con i punti di scelta di una persona (`Tavolo`, `TAV`, `UMANO` in `engine.hpp`), `api.cpp` (comandi e JSON), `compila.sh`. Una partita è un blocco di byte (`Stato`); un comando che ha bisogno di una scelta o dei dadi si ferma e chiede, poi si rifà dall'inizio con le risposte.
 - `comune/`: JavaScript uguale nel programma e nel browser. `motore.mjs` apre il WebAssembly, `partita.mjs` tiene una partita (posti, viste, annulla, bot, salvataggio).
-- `server/`: programma Node. `web/`: la pagina. `strumenti/`: estrazione delle carte, degli scenari e dei documenti dalle pagine di Matteo. `prove/`: prove automatiche.
+- `server/`: programma Node. Ascolta solo su questo PC finché chi ospita non apre la rete di casa (`/api/casa`) o il link per internet (`tunnel.mjs`). `archivio.mjs` salva a ogni passo, prima di mandarlo agli altri. `web/`: la pagina. `web/rete.mjs` è il filo: ogni messaggio ha un numero e aspetta la risposta `eco`. `strumenti/`: estrazione delle carte, degli scenari e dei documenti dalle pagine di Matteo. `prove/`: prove automatiche.
 
 ## Come si prova e come si consegna
 - `node prove/tutte.mjs [parola]`: tutte le prove, a gruppi sotto il minuto. `node prove/finestre.mjs bot|tre [tutta] [scenario fazione1 fazione2 seme] [telefono|traverso|basso]`: una partita vera nel browser, cliccando.
@@ -27,6 +27,7 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 - `node prove/fatti.mjs` legge tutte le frasi del gioco in partite intere; `node prove/consiglio.mjs` segue i consigli e controlla che la partita guidata si vinca. `strumenti/prendi_suoni.sh` rifà i suoni.
 - `python3 strumenti/dipingi.py [scenario ...] [copertina] [--intera CARTELLA]` ridipinge le mappe (servono numpy, opencv e numba; circa due minuti a mappa). `strumenti/pittura.py` ha gli attrezzi: terreni, edifici, oggetti, luce, pennello. `/stile` mostra tutti i pezzi insieme.
 - `web/dado3d.mjs` disegna i dadi, `web/effetti.mjs` gli effetti sulla mappa. `node prove/dadi.mjs` controlla che la faccia in alto sia il numero uscito.
+- `prove/guasti.mjs` è una rete cattiva da mettere in mezzo: ritarda, si blocca, cade. `node prove/rete.mjs ws|lungo|lenta [secondi] [seme]` la usa con il filo vero della pagina e il programma ucciso a metà partita; `node prove/finestre.mjs tre tutta guasti` gioca partite intere nel browser. `node prove/schede.mjs` controlla che cosa vede una persona, `node prove/archivio.mjs` i salvataggi rovinati, `node prove/sicurezza.mjs` che cosa può fare chi ha solo il link.
 - Le pagine di Matteo si riprendono con lo strumento degli artifact (`read_file`), poi: `node strumenti/estrai_carte.mjs carte.html`, `python3 strumenti/estrai_scenari.py`, `node strumenti/estrai_documenti.mjs CARTELLA`, `node strumenti/correggi_quick.mjs`.
 
 ## Giri
@@ -37,8 +38,8 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 | 2. Tutto il gioco, una prova per ogni regola | fatto, consegnato il 31 dicembre 2026 |
 | 3. Fluidità e chiarezza | fatto, consegnato il 31 dicembre 2026 |
 | 4. Bellezza | fatto, consegnato il 1 gennaio 2027. Le immagini con l'IA sono state proposte (Higgsfield, 8 immagini, 6 crediti su 6,4) e aspettano la risposta di Matteo; tutto è dipinto dal programma |
-| 5. Online che non si rompe | in corso |
-| 6. Bot | da fare |
+| 5. Online che non si rompe | fatto, consegnato il 1 gennaio 2027 |
+| 6. Bot | in corso |
 | 7. Memoria | da fare |
 | 8. Prova generale | da fare |
 
@@ -52,10 +53,24 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 - In due: lo zip fatto da `strumenti/impacchetta.py`.
 
 ## Non provato
-- Il link per internet (`cloudflared`): da questo ambiente non si può aprire, si prova sul PC di Matteo.
+- Il link per internet (`cloudflared`), anche con l'email: da questo ambiente non si può aprire, si prova sul PC di Matteo. Le prove usano un finto `cloudflared` che scrive le stesse righe.
 - L'avvio con doppio clic su Windows e su Mac. Su Linux è provato.
 - Telefoni veri, Firefox e Safari: le prove usano Chrome, anche per la misura del telefono.
 - I suoni all'orecchio: qui si misura solo che escano.
+
+## Le dieci cose più brutte o scomode del giro 5
+1. Una mossa mandata mentre il collegamento cadeva si perdeva in silenzio: adesso aspetta la conferma e riparte.
+2. A ogni ritorno la scelta a metà si cancellava: adesso resta, e quello che è successo intanto si vede succedere.
+3. L'avviso "Collegamento caduto" sul PC non si vedeva, per un nome di stile usato due volte. L'ho scoperto guardando le fotografie, non dalle prove; ora la prova misura che sia grande abbastanza.
+4. Il programma si salvava una testa sola: un file tagliato a metà perdeva la partita. Ora ci sono tre copie, e bastano anche senza la storia.
+5. A partita cominciata il link per l'amico dava "localhost", che a lui non serviva.
+6. Chi ospitava non sapeva che dopo un riavvio il link mandato era morto.
+7. Il gioco rispondeva a tutta la rete di casa appena aperto, e Windows avrebbe chiesto del firewall: ora solo a questo PC.
+8. Con Node 18, che il LEGGIMI diceva buono, non si creavano partite.
+9. Un aiuto si rompeva circa una partita su cento e la riga delle istruzioni restava ferma.
+10. Con il ripiego a richieste normali, i 25 file dei suoni facevano aspettare le mosse per diversi secondi: ora è un file solo.
+
+Resta com'è: quando si chiude il programma il link per internet cambia sempre (senza un account Cloudflare non si può tenere lo stesso indirizzo).
 
 ## Le dieci cose più brutte o scomode del giro 4
 1. Le tessere viste da vicino erano a quadretti, e ognuna un mondo a sé: ridipinte come un quadro solo per scenario.

@@ -1,14 +1,29 @@
 // Le partite sul disco: una cartella per partita, la testa (dove si e' arrivati) e un file dove ogni passo si aggiunge in fondo.
+// Prima si salva e poi si manda agli altri: una mossa che qualcuno ha visto si ritrova anche se il programma muore un istante dopo. Una testa pesa meno di 40 KB e si scrive in mezzo millisecondo.
 import fs from 'node:fs';
 import path from 'node:path';
+import { applica, differenze } from '../comune/partita.mjs';
+const TESTE = ['testa.json', 'testa.json.nuova', 'testa.prima.json'];
 export class Archivio {
-  constructor(dir) { this.dir = dir; fs.mkdirSync(dir, { recursive: true }); this.code = new Map(); }
+  // avvisa(id, errore|null): il disco non scrive, o scrive di nuovo
+  constructor(dir, avvisa = () => { }) { this.dir = dir; this.avvisa = avvisa; fs.mkdirSync(dir, { recursive: true }); this.code = new Map(); }
   buono(id) { return /^[a-z0-9]{4,12}$/.test(id); }
-  // in ordine, una scrittura per volta e per partita: prima il passo, poi la testa (scritta a parte e poi rinominata, cosi' non resta mai a meta')
-  salva(id, riga, testa) { const q = this.code.get(id) || { v: [], va: false }; this.code.set(id, q); if (riga) q.v.push(JSON.stringify(riga) + '\n'); q.testa = testa; if (!q.va) this.scrivi(id, q); }
-  async scrivi(id, q) { q.va = true; try { while (q.v.length || q.testa) { const righe = q.v.join(''), t = q.testa; q.v = []; q.testa = null; const d = path.join(this.dir, id); await fs.promises.mkdir(d, { recursive: true }); if (righe) await fs.promises.appendFile(path.join(d, 'passi.jsonl'), righe); if (t) { const f = path.join(d, 'testa.json'); await fs.promises.writeFile(f + '.nuova', JSON.stringify(t())); await fs.promises.rename(f + '.nuova', f); } } } catch (e) { console.error('Non riesco a salvare la partita ' + id + ':', e.message); } q.va = false; q.fine?.(); }
-  finito() { return Promise.all([...this.code.values()].filter(q => q.va).map(q => new Promise(r => { q.fine = r; }))); }
-  leggi(id) { if (!this.buono(id)) return null; const d = path.join(this.dir, id), f = path.join(d, 'testa.json'); if (!fs.existsSync(f)) return null; const testa = JSON.parse(fs.readFileSync(f, 'utf8')); let righe = []; const p = path.join(d, 'passi.jsonl'); if (fs.existsSync(p)) for (const r of fs.readFileSync(p, 'utf8').split('\n')) { if (!r) continue; try { righe.push(JSON.parse(r)); } catch { break; } }
-    const n = testa.partita ? testa.partita.nreg : 0; if (righe.length > n) { righe = righe.slice(0, n); fs.writeFileSync(p, righe.map(r => JSON.stringify(r) + '\n').join('')); } return { testa, righe }; }
-  elenco() { const o = []; for (const id of fs.readdirSync(this.dir)) { const f = path.join(this.dir, id, 'testa.json'); if (this.buono(id) && fs.existsSync(f)) { try { o.push(JSON.parse(fs.readFileSync(f, 'utf8'))); } catch { /* testa rovinata: la partita resta sul disco ma non si elenca */ } } } return o; }
+  salva(id, riga, testa) { const q = this.code.get(id) || { v: [], testa: null, guai: 0, timer: null, lung: -1 }; this.code.set(id, q); if (riga) q.v.push(JSON.stringify(riga) + '\n'); q.testa = testa; if (!q.timer) this.scrivi(id, q); }
+  // in ordine: prima il passo, poi la testa, scritta a parte e poi rinominata. La testa di prima resta accanto. Se il disco non vuole (pieno, antivirus, chiavetta tolta) si riprova da soli
+  scrivi(id, q) {
+    const d = path.join(this.dir, id), p = path.join(d, 'passi.jsonl'), f = path.join(d, TESTE[0]); try { fs.mkdirSync(d, { recursive: true });
+      if (q.v.length) { const c = fs.existsSync(p) ? fs.statSync(p).size : 0; if (q.lung >= 0 && c > q.lung) fs.truncateSync(p, q.lung); const b = Buffer.from(q.v.join('')), base = q.lung >= 0 ? Math.min(c, q.lung) : c; q.lung = base; fs.appendFileSync(p, b); q.lung = base + b.length; q.v = []; }
+      if (q.testa) { fs.writeFileSync(path.join(d, TESTE[1]), JSON.stringify(q.testa())); if (fs.existsSync(f)) fs.renameSync(f, path.join(d, TESTE[2])); fs.renameSync(path.join(d, TESTE[1]), f); q.testa = null; }
+      if (q.guai >= 3) this.avvisa(id, null); q.guai = 0; } catch (e) { if (++q.guai === 3) { console.error('Non riesco a salvare la partita ' + id + ':', e.message); this.avvisa(id, e); } q.timer = setTimeout(() => { q.timer = null; this.scrivi(id, q); }, Math.min(5000, 60 * 2 ** q.guai)); q.timer.unref?.(); } }
+  // alla chiusura: quello che era rimasto indietro si tenta un'ultima volta
+  async finito() { for (const [id, q] of this.code) if (q.timer) { clearTimeout(q.timer); q.timer = null; this.scrivi(id, q); clearTimeout(q.timer); } }
+  // c'e' qualcosa che il disco non ha ancora preso
+  inAttesa(id) { const q = this.code.get(id); return !!q?.timer; }
+  // la testa buona piu' recente fra le tre, con i suoi passi. La testa da sola basta a continuare: se manca qualche passo resta un buco nella storia, e il primo passo vuoto salta a com'e' la partita adesso. Senza nessuna testa buona la partita e' persa, ma le altre no
+  leggi(id) {
+    if (!this.buono(id)) return null; const d = path.join(this.dir, id), teste = TESTE.map(n => path.join(d, n)).filter(f => fs.existsSync(f)); if (!teste.length) return null;
+    const p = path.join(d, 'passi.jsonl'), righe = []; if (fs.existsSync(p)) for (const r of fs.readFileSync(p, 'utf8').split('\n')) { if (!r) continue; try { righe.push(JSON.parse(r)); } catch { break; } }
+    let guasto = null; for (const f of teste) try { const testa = JSON.parse(fs.readFileSync(f, 'utf8')), n = testa.partita ? testa.partita.nreg : 0; if (testa.v > 1) throw Object.assign(new Error('formato ' + testa.v), { testo: 'Questa partita è stata salvata da una versione più nuova del gioco: riaprila con quella.' }); if (testa.id !== id || !testa.sala || !testa.chiavi) throw new Error('testa vuota'); if (guasto) console.error(`La partita ${id} riparte dalla copia di prima: ${guasto.message}`); const buone = righe.slice(0, n); if (buone.length < n) { console.error(`Alla partita ${id} mancano ${n - buone.length} passi: si continua lo stesso`); let st; for (const r of buone) st = applica(st, r.d); const fine = testa.partita.stVista, q = { t: buone.at(-1)?.t || 0, chi: null, che: 'perso', ev: [] }; buone.push({ n: buone.length, ...q, d: st ? differenze(st, fine) : { '=': fine } }); while (buone.length < n) buone.push({ n: buone.length, ...q, d: differenze(fine, fine) }); } const t = buone.map(r => JSON.stringify(r) + '\n').join(''); if ((fs.existsSync(p) ? fs.statSync(p).size : 0) !== Buffer.byteLength(t)) fs.writeFileSync(p, t); const q = this.code.get(id); if (q && !q.v.length) q.lung = -1; return { testa, righe: buone }; } catch (e) { guasto ||= e; }
+    throw Object.assign(new Error(`il salvataggio di ${id} è rovinato: ${guasto.message}`), { testo: guasto.testo || 'Il salvataggio di questa partita è rovinato e non si può riprendere. Le altre partite non c’entrano.' }); }
+  elenco() { const o = []; for (const id of fs.readdirSync(this.dir)) { if (!this.buono(id)) continue; for (const n of TESTE) { try { const t = JSON.parse(fs.readFileSync(path.join(this.dir, id, n), 'utf8')); if (t.id === id && t.sala) { o.push(t); break; } } catch { /* si prova la copia dopo; se sono tutte rovinate la partita resta sul disco ma non si elenca */ } } } return o; }
 }

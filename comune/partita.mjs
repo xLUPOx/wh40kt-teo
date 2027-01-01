@@ -1,7 +1,7 @@
 // Una partita: i posti, i passi, quello che ognuno puo' vedere, l'annulla, il bot, il salvataggio. Lo stesso file nel programma (Node) e nel browser.
 // Le regole le decide il motore. Qui si decide solo che cosa esce, a chi e quando: la mano nemica mai, il risultato di un lancio solo dopo il click.
 import { CAMPI, NC } from './motore.mjs';
-export const VERSIONE = '0.4.0';
+export const VERSIONE = '0.5.0';
 export const C = Object.fromEntries(CAMPI.map((c, i) => [c, i]));
 export const FASE = { PREPARA: 0, OFFERTA: 1, TURNO: 2, FINITA: 3 };
 // numeri delle azioni, nell'ordine del motore
@@ -106,8 +106,8 @@ export class Partita {
   storia(chi) { return this.registro.map(r => ({ n: r.n, t: r.t, chi: r.chi, che: r.che, a: r.a, ev: this.vistaEv(r.ev, chi) })); }
 
   // ---- salvataggio
-  testa() { const s = { v: 1, conf: this.conf, creata: this.creata, iniziata: this.iniziata, finita: this.finita, fase: this.fase, prep: this.prep, st: this.st, stVista: this.stVista, offerte: this.offerte, conferma: this.conferma, fate: this.fate, resto: this.resto, attesa: this.attesa, modulo: this.modulo, chiusa: this.chiusa, livelli: this.livelli, nreg: this.registro.length }; s.blob = this.blob ? b64(this.blob) : null; s.pila = this.pila.map(p => ({ blob: b64(p.blob), st: p.st, n: p.n })); return s; }
-  static riprendi(M, s, registro) { const p = new Partita(M); Object.assign(p, s, { blob: s.blob ? da64(s.blob) : null, pila: s.pila.map(q => ({ ...q, blob: da64(q.blob) })), registro: registro.slice(0, s.nreg) }); let st; for (const r of p.registro) st = applica(st, r.d); p.ultimo = st; return p; }
+  testa() { const s = { v: 1, motore: this.M.firma, conf: this.conf, creata: this.creata, iniziata: this.iniziata, finita: this.finita, fase: this.fase, prep: this.prep, st: this.st, stVista: this.stVista, offerte: this.offerte, conferma: this.conferma, fate: this.fate, resto: this.resto, attesa: this.attesa, modulo: this.modulo, chiusa: this.chiusa, livelli: this.livelli, nreg: this.registro.length }; s.blob = this.blob ? b64(this.blob) : null; s.pila = this.pila.map(p => ({ blob: b64(p.blob), st: p.st, n: p.n })); return s; }
+  static riprendi(M, s, registro) { if (s.fase !== 'finita' && (s.motore || M.firma) !== M.firma) throw Object.assign(new Error('motore ' + s.motore + ', qui ' + M.firma), { testo: 'Questa partita è cominciata con un’altra versione del gioco e non si può continuare con questa.' }); const p = new Partita(M); Object.assign(p, s, { blob: s.blob ? da64(s.blob) : null, pila: s.pila.map(q => ({ ...q, blob: da64(q.blob) })), registro: registro.slice(0, s.nreg) }); let st; for (const r of p.registro) st = applica(st, r.d); p.ultimo = st; return p; }
   // il file della partita: solo quando e' finita, perche' contiene le mani
   archivio() { if (this.fase !== 'finita' && !this.chiusa) return null; return { gioco: 'Undaunted 40K online', formato: 1, versione: this.conf.versione, conf: this.conf, preparazione: this.prep.map(p => p.risposte), creata: this.creata, iniziata: this.iniziata, finita: this.finita, vince: this.st.vince, motivo: this.st.motivo, chiusa: this.chiusa, modulo: this.modulo, passi: this.registro }; }
   // il modulo di chi esce: 0 e 1 i giocatori, 's:codice' chi guardava. Ognuno rivede solo il suo; tutti insieme stanno nel file della partita

@@ -1,5 +1,19 @@
 # Novità
 
+## 0.5.0, 1 gennaio 2027: online che non si rompe (giro 5)
+- **Il collegamento cade e torna da solo.** La scelta a metà resta com'era. Una mossa cliccata mentre la rete è giù parte quando torna, una volta sola. Quello che l'altro ha fatto intanto lo vedi succedere.
+- **Il programma chiuso o morto a metà partita** riparte dall'ultima mossa vista da chiunque: prima si salva, poi si manda. Anche con i file tagliati, vuoti o spariti la partita si riprende dalla copia di prima.
+- **Se il link per internet cambia**, chi ospita lo legge sul tavolo e lo rimanda con un click. I link stanno anche nel menu, a partita cominciata.
+- **Il gioco si apre agli altri solo quando lo chiedi tu**: a internet, alla rete di casa, o a un'altra finestra dello stesso PC. All'inizio lo vede solo il tuo PC e il firewall non chiede niente. Da internet non si creano partite e non si comanda il programma.
+- **Facoltativo: fai entrare solo un'email.** Cloudflare chiede un codice a chi apre il link.
+- **Messaggi più chiari:** "Mando la mossa" con la rete lenta; che cosa fare se il collegamento non torna; "Bruno non è collegato" mentre tocca a lui; il tuo posto aperto in due schede; il disco che non salva.
+- **Il modulo di fine sessione** aspetta di essere arrivato prima di lasciare il tavolo.
+- **Il programma aperto due volte** sulla stessa cartella porta alla partita già aperta. Dentro lo zip non estratto dice che cosa fare.
+- **Con Node.js 18** non si creavano partite: corretto. Provato con la 18, la 20, la 22 e la 24.
+- **Corretto:** un aiuto che si rompeva quando un'unità che controlla era fuori dalla mappa; la frase sotto la carta che usciva dalla colonna; la carta che si apriva da sola nelle finestre strette; la durata della partita, che contava anche l'attesa dell'amico.
+- **Sul telefono** chi è invitato vede subito la scelta della fazione, e la mappa sotto.
+- I suoni arrivano tutti insieme, così con la rete lenta non fanno aspettare le mosse.
+
 ## 0.4.0, 1 gennaio 2027: bellezza (giro 4)
 - **Le quindici mappe sono ridipinte da capo.** Ogni scenario è un quadro solo, tagliato in tessere: strade, canali e fratture passano da una tessera all'altra. Il luogo è quello del tuo scenario book: la via dei pellegrini fra i due reliquiari, la stazione nella neve, il solco del lander nella cenere, la colonna nella gola di zolfo, la frattura nella piazza delle nove campane.
 - **Più Copertura, più rovine:** 0 campo aperto, 1 muretti, sacchi e carcasse, 2 case sfondate, 3 fortezze. Colline e tessere chiuse si riconoscono da lontano.

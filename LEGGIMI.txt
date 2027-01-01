@@ -8,11 +8,20 @@ COME SI AVVIA
   Si apre il gioco nel browser, su http://localhost:4040. Lascia aperta la finestra nera finché giocate.
 
 COME SI GIOCA CON UN AMICO
-  1. Scegli la mappa, il tuo lato e la tua fazione, poi "Crea la partita".
-  2. Nella pagina ci sono due link: uno per il tuo amico, uno per chi vuole solo guardare.
-  3. Nella stessa rete di casa i link funzionano subito. Per un amico lontano premi "Crea il link per internet":
-     la prima volta il programma scarica cloudflared (gratis, senza account), poi il link cambia da solo.
-  4. Se chiudi la pagina o cade la rete, riapri lo stesso link: torni al tuo posto.
+  1. Scegli la mappa, il tuo lato e la tua fazione, lascia "Un amico" e premi "Crea la partita".
+  2. Di' da dove gioca il tuo amico:
+     - da lontano: il programma crea un link per internet. La prima volta scarica cloudflared (gratis, senza account) e ci vuole un po'.
+     - dalla tua stessa rete di casa: il link funziona subito. Se Windows chiede del firewall, premi Consenti e spunta solo "Reti private".
+     - da questo stesso PC, in un'altra finestra.
+  3. Copia il link e mandaglielo: lui non installa niente, sceglie la fazione e la partita comincia da sola. Il secondo link è per chi vuole solo guardare.
+  4. Se chiudi la pagina o cade la rete, riapri lo stesso link: torni al tuo posto. I link si ritrovano sempre nel menu del tavolo.
+  5. Se chiudi e riapri il programma a metà partita, la partita riparte da lì. Il link per internet però cambia: il gioco te lo dice e ne crea uno nuovo con un click.
+
+È SICURO?
+  All'inizio il gioco lo vede solo il tuo PC. Gli altri entrano quando lo apri tu, e solo nel gioco: non nei tuoi file.
+  Chi ha il link può entrare, quindi mandalo solo a chi vuoi tu. Se vuoi, fai entrare solo la sua email: Cloudflare gli chiede un codice.
+  Da fuori non si creano partite e non si vede l'elenco delle tue. Il link muore quando chiudi il programma: quando avete finito, chiudilo.
+  Nomi, partite e appunti restano sul tuo PC, nella cartella "partite".
 
 LA PRIMA VOLTA
   In cima alla casa premi "Partita guidata": si gioca subito contro un bot che sbaglia spesso, e un aiuto spiega ogni cosa quando serve.
@@ -22,6 +31,7 @@ CONTRO IL BOT
 
 DOVE STANNO LE PARTITE
   Nella cartella "partite". Se chiudi il programma a metà, la ritrovi in "Riprendi una partita".
+  Quando prendi una versione nuova del gioco, copia la cartella "partite" dentro quella nuova.
 
 COMANDI
   Z annulla, Spazio lancia i dadi o salta l'animazione, Esc lascia la scelta, M apre le regole.
