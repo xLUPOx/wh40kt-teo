@@ -2,9 +2,9 @@
 import { el, $, $$, esc, ICONE, memoria } from './dom.mjs';
 import * as P from './pezzi.mjs';
 import { stileFazione } from './carte.mjs'; import { disegnoUnita } from './mappa.mjs';
-import { NOME, NOTA, MARCHI } from '../comune/testi.mjs'; import { Link } from './link.mjs';
+import { NOME, NOTA, MARCHI } from '../comune/testi.mjs'; import { LIVELLI } from '../comune/partita.mjs'; import { Link } from './link.mjs';
 const TIPO = { 'Deathmatch': 'Vince chi manda in rotta tutte le unità Control nemiche.', 'Capture the flag': 'Vince chi controlla abbastanza punti obiettivo.', 'The beacon': 'Un faro che vale di più ogni volta che lo si controlla.', 'Hold the position': 'Uno attacca, l’altro tiene la posizione.', 'Salvage': 'Reliquie da mettere al sicuro: chi le prende non le perde più.', 'Supremacy': 'Punti vittoria alla fine di ogni round.' };
-const DUR = { 'Short game': 'partita breve', 'Medium game': 'partita media', 'Long game': 'partita lunga' }, LIV = [['Facile', 'Guarda poco avanti.'], ['Normale', 'Il bot delle prove di bilanciamento.'], ['Difficile', 'Pensa anche alla tua risposta.'], ['Molto difficile', 'Pensa di più: è un po’ più lento.']];
+const DUR = { 'Short game': 'partita breve', 'Medium game': 'partita media', 'Long game': 'partita lunga' }, LIV = LIVELLI.map((n, i) => [n, ['Per cominciare: gioca le carte come gli capitano, e spesso non sceglie l’azione migliore.', 'Usa bene ogni carta, ma non mette insieme un piano.', 'Programma tutto il turno. È il bot delle prove di bilanciamento.', 'Prova le sue mosse contro tante mani che potresti avere. Prima di giocare ci pensa un po’ di più.'][i]]);
 const segm = (n, v, s) => `<div class="segm" role="group" data-seg="${n}">${v.map(([k, t]) => `<button type="button" data-v="${k}" aria-pressed="${k === s}">${t}</button>`).join('')}</div>`;
 export const goal = o => o.testo.replace(/<i class="stella( grande)?"><\/i>/g, (_, g) => `<i class="stella">${P.punti(g ? 6 : 1)}</i>`);
 

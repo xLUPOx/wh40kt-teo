@@ -1,11 +1,11 @@
 // Una stanza: la sala d'attesa, i posti, chi guarda, la partita e il bot. Non sa niente di rete: nel programma parla con i WebSocket, nella pagina da sola con il browser.
-import { Partita, VERSIONE } from './partita.mjs';
+import { Partita, VERSIONE, livelloOra } from './partita.mjs';
 const ALF = 'abcdefghjkmnpqrstuvwxyz23456789';
 export function codice(n) { const b = new Uint8Array(n); crypto.getRandomValues(b); return Array.from(b, x => ALF[x % ALF.length]).join(''); }
 const testo = (s, n = 40) => String(s ?? '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, n);
 const numero = t => parseInt(t.nome);
-// i semi della partita guidata: la prima mano ha un comandante, gli Scouts e chi combatte, e il bot al mio posto vince a ogni livello
-const GUIDA = [22, 37, 60, 88, 97, 106, 125];
+// i semi della partita guidata: la prima mano ha un comandante, gli Scouts e chi combatte, e contro il bot facile vince anche chi gioca come lui
+export const GUIDA = [88, 97, 106, 114, 129, 201, 204, 210];
 
 export class Stanza {
   // amb: {M, dati, salva(stanza, riga|null), dopo(fn), ora}
@@ -16,7 +16,7 @@ export class Stanza {
     s.chiavi = [codice(10), codice(10)]; s.chiaveS = codice(8); s.ospite = lato; s.sala = { n, caso, regole: testo(m.regole, 2000), obiettivo: testo(m.obiettivo, 1000), posti: [null, null], ...(bot && m.guida ? { guida: 1 } : {}) }; const faz = f => Number.isInteger(f) && f >= 0 && f < amb.dati.fazioni.length ? f : f === -1 ? Math.floor(Math.random() * amb.dati.fazioni.length) : null;
     s.sala.posti[lato] = { tipo: 'umano', nome: testo(m.nome, 24), f: faz(m.fazione) }; s.sala.posti[1 - lato] = bot ? { tipo: 'bot', nome: 'Il bot', liv: [0, 1, 2, 3].includes(m.livello) ? m.livello : 1, f: faz(m.fazioneBot ?? -1) } : { tipo: 'umano', nome: '', f: null }; s.forse(); s.salva(null); return s; }
   forse() { const p = this.sala.posti; if (this.partita || !p.every(x => x && Number.isInteger(x.f))) return; const n = this.sala.n, sc = this.amb.dati.scenari.find(x => numero(x) === n), seme = this.sala.guida ? [GUIDA[Math.floor(Math.random() * GUIDA.length)], 8] : [...crypto.getRandomValues(new Uint32Array(2))];
-    const conf = { id: this.id, n, sc: sc.id, fazioni: p.map(x => x.f), posti: p.map((x, i) => ({ tipo: x.tipo, nome: x.nome || 'Player ' + (i + 1), liv: x.liv, ...(this.sala.guida && x.tipo === 'bot' ? { sbaglia: .4 } : {}) })), regole: this.sala.regole, obiettivo: this.sala.obiettivo, seme, ...(this.sala.guida ? { guida: 1 } : {}) }; this.monta(Partita.crea(this.amb.M, conf, this.amb.dati)); for (const riga of this.partita.registro) this.amb.salva?.(this, riga); }      // chi non ha niente da preparare ha gia' piu' di un passo
+    const conf = { id: this.id, n, sc: sc.id, fazioni: p.map(x => x.f), posti: p.map((x, i) => ({ tipo: x.tipo, nome: x.nome || 'Player ' + (i + 1), liv: x.liv })), regole: this.sala.regole, obiettivo: this.sala.obiettivo, seme, ...(this.sala.guida ? { guida: 1 } : {}) }; this.monta(Partita.crea(this.amb.M, conf, this.amb.dati)); for (const riga of this.partita.registro) this.amb.salva?.(this, riga); }      // chi non ha niente da preparare ha gia' piu' di un passo
   monta(p) { this.partita = p; p.dati = this.amb.dati; p.suAggiorna = riga => { this.salva(riga); this.manda(riga); }; }
   salva(riga) { this.toccata = Date.now(); this.amb.salva?.(this, riga); }
 
@@ -55,4 +55,4 @@ export class Stanza {
   riassunto() { return riassunto(this); }
 }
 // la partita in poche righe, per l'elenco. t: una stanza aperta, o la testa di un salvataggio: i nomi dentro sono gli stessi. Niente chiavi e niente carte
-export function riassunto(t) { const p = t.partita, s = p?.st, c = p?.conf; return { id: t.id, n: t.sala.n, creata: t.creata, toccata: t.toccata, ospite: t.ospite, posti: t.sala.posti.map((x, i) => x && { tipo: x.tipo, nome: c?.posti[i].nome || x.nome, f: x.f, ...(x.tipo === 'bot' ? { liv: x.liv } : {}) }), stato: !p ? 'sala' : p.fase === 'finita' ? 'finita' : 'in corso', round: s?.round ?? 0, vince: s?.vince ?? -1, motivo: s?.motivo ?? 0, punti: s ? s.lati.map(L => [L.punti || 0, L.score || 0]) : null, iniziata: p?.iniziata || 0, finita: p?.finita || 0, versione: c?.versione || '', moduli: Object.keys(p?.modulo || {}).length, modulo: p?.modulo || null }; }
+export function riassunto(t) { const p = t.partita, s = p?.st, c = p?.conf; return { id: t.id, n: t.sala.n, creata: t.creata, toccata: t.toccata, ospite: t.ospite, posti: t.sala.posti.map((x, i) => x && { tipo: x.tipo, nome: c?.posti[i].nome || x.nome, f: x.f, ...(x.tipo === 'bot' ? { liv: livelloOra(x.liv, c?.versione) } : {}) }), stato: !p ? 'sala' : p.fase === 'finita' ? 'finita' : 'in corso', round: s?.round ?? 0, vince: s?.vince ?? -1, motivo: s?.motivo ?? 0, punti: s ? s.lati.map(L => [L.punti || 0, L.score || 0]) : null, iniziata: p?.iniziata || 0, finita: p?.finita || 0, versione: c?.versione || '', moduli: Object.keys(p?.modulo || {}).length, modulo: p?.modulo || null }; }

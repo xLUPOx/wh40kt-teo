@@ -1,5 +1,18 @@
 # Novità
 
+## 0.7.0, 1 gennaio 2027: il bot (giro 6)
+- **Quattro livelli che si sentono.** Ognuno vince da sette a otto volte su dieci contro quello sotto:
+  - Facile: gioca le carte come gli capitano e spesso non sceglie l'azione migliore;
+  - Normale: usa bene ogni carta, ma non mette insieme un piano;
+  - Difficile: programma tutto il turno. È il bot delle prove di bilanciamento, quello che fino alla 0.6.0 si chiamava Normale;
+  - Molto difficile: prova le sue mosse contro tante mani che potresti avere. Batte Difficile circa sei volte su dieci.
+- **Ritmo del bot,** in Aspetto: Svelto, Normale, Calmo, oppure A passi: ogni sua mossa aspetta un tuo click. Mentre decide vedi tre puntini accanto al suo nome, e leggi per intero che cosa ha appena fatto.
+- **Non guarda la tua mano.** Ho rifatto 11.000 sue scelte cambiando tutto quello che non dovrebbe vedere (la tua mano, il tuo mazzo, la carta che offri, i dadi che verranno): sceglie sempre la stessa cosa.
+- **La partita guidata** è contro il bot Facile vero, che non gioca più a caso, e parte da mani con cui vince anche chi comincia.
+- **Il consiglio** resta quello del bot Difficile, a qualunque livello giochi.
+- Una partita cominciata prima continua col bot di prima.
+- Il livello si legge nell'elenco delle partite, nel rapporto e nei Numeri, con quante ne hai vinte contro ognuno.
+
 ## 0.6.0, 1 gennaio 2027: le partite salvate
 - **Partite salvate,** in cima alla casa: l'elenco di tutte le partite, con chi giocava, com'è finita, quando e quanto è durata. Quelle a metà si riprendono da lì.
 - **Rivedere una partita finita:** è lo stesso tavolo, con le due mani scoperte. Avanti e indietro una mossa alla volta, oppure scorre da sola a velocità 1, 2 o 4. Le mosse annullate non ci sono.

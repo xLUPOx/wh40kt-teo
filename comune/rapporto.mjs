@@ -1,5 +1,5 @@
 // I numeri di una partita finita, e quelli di tutte insieme. Solo cose contate nei passi salvati: sono da leggere, non cambiano niente nel gioco.
-import { C, K, somma } from './partita.mjs';
+import { C, K, somma, LIVELLI } from './partita.mjs';
 import { mosse } from './rivedi.mjs';
 import { meta, carta, nomeAzione } from './testi.mjs';
 // la probabilita' di colpire con n dadi: basta un dado, e il 10 colpisce sempre
@@ -28,4 +28,5 @@ export function riepilogo(v, dati) {
   const F = new Map(), Z = new Map(), fin = v.filter(r => r.stato === 'finita' && r.posti.every(p => p && Number.isInteger(p.f))), nuovo = () => ({ n: 0, vinte: 0, p1: 0, p2: 0, round: 0, ms: 0, conMs: 0 }), d = (m, k) => m.get(k) || m.set(k, nuovo()).get(k);
   for (const r of fin) { const ms = r.iniziata && r.finita > r.iniziata ? r.finita - r.iniziata : 0; r.posti.forEach((p, l) => { const q = d(F, p.f); q.n++; q.vinte += r.vince === l; q.round += r.round; }); const z = d(Z, r.n); z.n++; z.p1 += r.vince === 0; z.p2 += r.vince === 1; z.round += r.round; if (ms) z.ms += ms, z.conMs++; }
   const t = nuovo(); for (const z of Z.values()) for (const k of Object.keys(t)) t[k] += z[k]; t.pari = t.n - t.p1 - t.p2; const io = fin.filter(r => r.io === 0 || r.io === 1); t.mie = io.length; t.mieVinte = io.filter(r => r.vince === r.io).length;
-  return { tutto: t, fazioni: [...F].map(([f, q]) => ({ f, nome: dati.fazioni[f].nome, sigla: dati.fazioni[f].sigla, ...q })).sort((a, b) => b.n - a.n || b.vinte - a.vinte), scenari: [...Z].map(([n, q]) => ({ num: n, ...q })).sort((a, b) => a.num - b.num) }; }
+  const B = LIVELLI.map((nome, liv) => { const q = io.filter(r => r.posti[1 - r.io].tipo === 'bot' && r.posti[1 - r.io].liv === liv); return { nome, liv, n: q.length, vinte: q.filter(r => r.vince === r.io).length, round: q.reduce((s, r) => s + r.round, 0) }; }).filter(q => q.n);
+  return { tutto: t, livelli: B, fazioni: [...F].map(([f, q]) => ({ f, nome: dati.fazioni[f].nome, sigla: dati.fazioni[f].sigla, ...q })).sort((a, b) => b.n - a.n || b.vinte - a.vinte), scenari: [...Z].map(([n, q]) => ({ num: n, ...q })).sort((a, b) => a.num - b.num) }; }

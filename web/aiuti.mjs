@@ -23,6 +23,7 @@ const MUOVE = new Set([K.MOVE, K.LEAD, K.GMOVE, K.GUIDE, K.CUT]), TESTI = {
   simbolo: 'Questa carta ha il simbolo del tuo Fate Die: la riga sopra il nome vale al posto dell’azione con lo stesso simbolo.',
   comando: 'Le stelle segnano i comandanti. Di solito non hanno una pedina: pescano, reclutano e fanno ripetere le azioni delle altre carte.',
   reclute: 'Le carte prese con Bolster vanno negli scarti: le peschi quando il mazzo finisce e si rimescola.',
+  ritmo: tel => `Le mosse del bot restano disegnate sulla mappa finché non giochi. Se per te va troppo in fretta, in Aspetto${tel ? ' (dal menu in alto)' : ''} c’è «Ritmo del bot»: con «A passi» ogni sua mossa aspetta un tuo ${tel ? 'tocco' : 'click'}.`,
   annulla: 'Hai cambiato idea? Annulla torna indietro, finché non lanci dadi o peschi carte.',
   hunker: 'Hunker down rimette una carta nella riserva: con un mazzo leggero peschi più spesso le carte che ti servono.' };
 const TEMPO = 2600;      // un aiuto letto per meno di cosi' ricompare la volta dopo
@@ -32,14 +33,16 @@ export class Aiuti {
   segna(k) { this.visti[k] = 1; memoria.scrivi('aiuti', this.visti); }
   capito() { if (this.ora) this.segna(this.ora.k); this.ora = null; }
   fatto() { if (this.ora && Date.now() - this.ora.da > TEMPO) this.capito(); }      // ha giocato dopo averlo letto: sotto col prossimo
+  // il bot ha appena giocato un turno con almeno due mosse
+  colBot() { const t = this.t, al = 1 - t.io; return t.info.conf.posti[al]?.tipo === 'bot' && t.turni?.[al]?.length > 1 && memoria.leggi('ritmo', 1) === 1; }
   // quello che c'entra adesso, dal piu' urgente. Rende le chiavi
   adatti() {
     const t = this.t, v = t.v, io = t.io, W = t.W; if (io === 's' || !W || t.occupato) return []; const L = W.lati[io], F = t.x.f[io], o = [];
     if (v.fase === 'fate') return v.fate[io] ? ['obiettivo', 'fate'] : []; const nebbia = F.carte.findIndex(c => c.cat === 8);
-    if (v.fase === 'offerta') { if (v.offerte.fatta[io]) return []; return L.mano?.[nebbia] ? ['obiettivo', 'offerta', 'fog'] : ['obiettivo', 'offerta']; }
+    if (v.fase === 'offerta') { if (v.offerte.fatta[io]) return []; return ['obiettivo', 'offerta', ...(L.mano?.[nebbia] ? ['fog'] : []), ...(this.colBot() ? ['ritmo'] : [])]; }
     if (v.dom) return v.dom.tipo === 'dadi' && v.dom.chi === io && v.dom.j >= 0 ? ['dadi'] : []; if (v.fase !== 'turno' || v.st.att !== io || !t.sc) return [];
     if (t.sc.inCorso) { const n = t.mostraQ?.aspetti[0], k = t.sc.att[0]?.o[C.k]; if (t.sc.rec) return k === K.BOLSTER ? ['reclute'] : []; if (n === 'mossa') return k === K.SCOUT || k === K.EXPLORE ? ['scout'] : MUOVE.has(k) ? ['mossa'] : []; if (n === 'bersaglio' && k >= K.ATTACK && k <= K.TILES) return ['bersaglio']; return []; }
-    o.push('obiettivo'); if (v.ops?.length) o.push('turno'); if (somma(L.giocate)) o.push('usate'); const mie = L.u.map((q, u) => ({ q, u, c: F.unita[u] })).filter(z => z.q && z.q[0] >= 0 && !z.q[2]), haCarta = u => L.mano.some((n, k) => n && (F.carte[k].u === u || F.carte[k].u === F.unita[u].grp));
+    o.push('obiettivo'); if (v.ops?.length) o.push('turno'); if (somma(L.giocate)) o.push('usate'); if (!somma(L.giocate) && this.colBot()) o.push('ritmo'); const mie = L.u.map((q, u) => ({ q, u, c: F.unita[u] })).filter(z => z.q && z.q[0] >= 0 && !z.q[2]), haCarta = u => L.mano.some((n, k) => n && (F.carte[k].u === u || F.carte[k].u === F.unita[u].grp));
     if (mie.some(z => z.c.control && !z.q[1] && t.x.sc.t[z.q[0]].pt && L.mk[z.q[0]] === 1 && L.mano.some((n, k) => n && F.carte[k].u >= 0 && (F.carte[k].u === z.u) && t.sc.celle(k).size && [...t.sc.celle(k).keys()].some(c => c.startsWith('az') && datiCarta(t.x, io, k, W).a[+c.slice(2)]?.[0] === K.CONTROL)))) o.push('control');
     const ferma = t.x.sc.t.map((q, i) => i).filter(i => t.x.sc.t[i].pt && L.mk[i] !== 2).map(i => mie.filter(z => z.q[0] === i)).find(z => z.length && !z.some(q => q.c.control)); if (ferma && (io === 0 || t.x.sc.kind === 0 || t.x.sc.kind === 5)) { this.dati = { chi: ferma[0].u, porta: mie.find(z => z.c.control)?.u ?? -1 }; o.push('senza'); } if (mie.some(z => z.q[1] && haCarta(z.u))) o.push('soppressa'); if (L.u.some(q => q && q[2])) o.push('rotta'); if (L.fuori.some((n, k) => n && F.carte[k].u >= 0)) o.push('persa');
     const g = t.grande[io]?.k; if (g !== undefined && g >= 0) { if ([...t.sc.celle(g).keys()].some(c => c.startsWith('ru'))) o.push('simbolo'); if (F.carte[g].u < 0 && F.carte[g].cat < 8) o.push('comando'); } if (v.annulla) o.push('annulla'); if (W.round > 2) o.push('hunker'); return o; }

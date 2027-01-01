@@ -24,10 +24,12 @@ COME SI GIOCA CON UN AMICO
   Nomi, partite e appunti restano sul tuo PC, nella cartella "partite".
 
 LA PRIMA VOLTA
-  In cima alla casa premi "Partita guidata": si gioca subito contro un bot che sbaglia spesso, e un aiuto spiega ogni cosa quando serve.
+  In cima alla casa premi "Partita guidata": si gioca subito contro il bot facile, e un aiuto spiega ogni cosa quando serve.
 
 CONTRO IL BOT
-  Scegli "Il bot". Quattro livelli. La lampadina ti dà un consiglio.
+  Scegli "Il bot". Quattro livelli: Difficile è il bot delle prove di
+  bilanciamento. La lampadina ti dà un consiglio. Se va troppo in fretta, in
+  Aspetto c'è "Ritmo del bot": con "A passi" ogni sua mossa aspetta un click.
 
 DOVE STANNO LE PARTITE
   In "Partite salvate", in cima alla casa. Quelle a metà si riprendono; quelle finite si rivedono una mossa alla volta, con le due mani scoperte.

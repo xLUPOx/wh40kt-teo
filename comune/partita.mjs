@@ -1,7 +1,10 @@
 // Una partita: i posti, i passi, quello che ognuno puo' vedere, l'annulla, il bot, il salvataggio. Lo stesso file nel programma (Node) e nel browser.
 // Le regole le decide il motore. Qui si decide solo che cosa esce, a chi e quando: la mano nemica mai, il risultato di un lancio solo dopo il click.
 import { CAMPI, NC } from './motore.mjs';
-export const VERSIONE = '0.6.0';
+export const VERSIONE = '0.7.0';
+// i livelli del bot. Fino alla 0.6.0 "Normale" era il bot del simulatore, che adesso si chiama "Difficile": una partita di prima continua col bot di prima, e si legge col nome di adesso
+export const LIVELLI = ['Facile', 'Normale', 'Difficile', 'Molto difficile'];
+export const livelloOra = (liv, versione) => { const [a, b] = String(versione || VERSIONE).split('.').map(Number), n = LIVELLI[liv] ? liv : 1; return a === 0 && b < 7 ? [1, 2, 3, 3][n] : n; };
 export const C = Object.fromEntries(CAMPI.map((c, i) => [c, i]));
 export const FASE = { PREPARA: 0, OFFERTA: 1, TURNO: 2, FINITA: 3 };
 // numeri delle azioni, nell'ordine del motore
@@ -79,7 +82,7 @@ export class Partita {
 
   // ---- il bot. Un passo alla volta: chi chiama decide ogni quanto
   toccaAlBot() { if (this.chiusa) return -1; if (this.fase === 'offerta') { for (let i = 0; i < 2; i++) if (!this.umano(i) && !this.conferma[i]) return i; } if (this.fase === 'turno' && !this.attesa && !this.umano(this.st.att)) return this.st.att; return -1; }
-  passoBot() { const i = this.toccaAlBot(); if (i < 0) return false; const liv = this.livelli[i]; this.M.metti(this.blob);
+  passoBot() { const i = this.toccaAlBot(); if (i < 0) return false; const l = this.livelli[i], liv = l > 3 ? l : livelloOra(l, this.conf.versione); this.M.metti(this.blob);
     if (this.fase === 'offerta') { const k = this.M.botOfferta(i, liv); this.blob = this.M.byte(); this.offerte[i] = k === -1 ? -1 : k; this.conferma[i] = true; if (this.conferma[0] && this.conferma[1]) this.scopri(); else this.suAggiorna(null); return true; }
     if (this.sbaglia(i)) return true; const m = this.M.botMossa(i, liv); this.blob = this.M.byte(); if (m) this.esegui({ chi: i, tipo: 'azione', campi: m.campi, rec: m.reclute.filter(k => k >= 0) }, []); else this.esegui({ chi: i, tipo: 'fine' }, []); return true; }
 
@@ -88,7 +91,7 @@ export class Partita {
     let v = this.M.opzioni(i).map(o => o[0]).filter(o => ![K.HUNKER, K.SKIP, K.READYSELF, K.PUTBACK].includes(o[C.k]) && !quanteReclute(o)); for (const c of ['card', 'k']) { const s = [...new Set(v.map(o => o[C[c]]))]; if (!s.length) return false; const x = uno(s, C[c] + 1); v = v.filter(o => o[C[c]] === x); } this.esegui({ chi: i, tipo: 'azione', campi: uno(v, 5), rec: [] }, []); return true; }
 
   // che cosa giocherebbe il bot al posto di una persona, con quello che vede lei. Il motore lavora su una copia: la partita non cambia
-  consiglio(i, liv = 1) {
+  consiglio(i, liv = 2) {
     if (this.fase === 'offerta' && !this.conferma[i] && this.umano(i)) { this.M.metti(this.blob); const k = this.M.botOfferta(i, liv); return this.st.lati[i].mano[k] ? { offerta: k } : null; }
     const ops = this.opzioni(i); if (!ops?.length) return null; this.M.metti(this.blob); const m = this.M.botMossa(i, liv); if (!m) { const z = ops.findIndex(q => q[0][C.k] === K.SKIP); return this.st.lati[i].sospesi.length ? z >= 0 ? { op: z, rec: [] } : null : { fine: true }; }
     const b = m.campi, arrivo = o => o[C.np] ? o[C.p0 + o[C.np] - 1] : -1; let best = -1, punti = -1; ops.forEach(([o], z) => { let s = 0; if (o[C.card] === b[C.card]) s += 50; if (o[C.k] === b[C.k]) s += 40; if (o[C.ai] === b[C.ai]) s += 10; if ((o[C.flags] & 1) === (b[C.flags] & 1)) s += 6; for (const c of ['u', 'tu', 'tt', 'ct', 'place', 'k2', 'cost', 'x']) if (o[C[c]] === b[C[c]]) s += 5; if (arrivo(o) === arrivo(b)) s += 8; if (s > punti) punti = s, best = z; });

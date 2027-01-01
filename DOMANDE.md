@@ -60,3 +60,4 @@ Qui ci sono i contrasti trovati nelle fonti e le scelte che ho fatto senza chied
 28. **Partite salvate.** Si rivedono solo quelle finite, con le due mani scoperte; per quelle a metà resta la domanda 21. Una partita tolta dall'elenco finisce nella cartella `partite/tolte`; nella pagina contro il bot invece si cancella.
 29. **Dove restano le partite della pagina contro il bot:** nel browser e nello spazio privato della pagina sul tuo account Claude. Se un giorno condividi la pagina, ognuno vede solo le sue.
 30. **Numeri.** La pagina mette insieme tutte le partite finite sul tuo PC. Sono da leggere: il bilanciamento resta quello del simulatore.
+31. **I livelli del bot.** Il bot del simulatore adesso si chiama Difficile, e Normale è più debole: contro Difficile vince circa tre volte su dieci. Se hai giocato contro "Normale" fino alla 0.6.0, avevi davanti quello del simulatore. Se i livelli ti sembrano troppo facili o troppo duri li sposto: sono due numeri.
