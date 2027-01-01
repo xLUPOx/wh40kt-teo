@@ -1,6 +1,6 @@
 // Rivedere una partita salvata: dal file alle mosse, una per una. Non serve il motore, perche' ogni passo porta i suoi fatti e la differenza con lo stato di prima.
 import { applica, somma, C, K } from './partita.mjs';
-import { bene, contesto, frase, carta, elenco, quante, unita, comeFinita } from './testi.mjs';
+import { bene, contesto, frase, carta, contaCarte, elenco, quante, unita, comeFinita } from './testi.mjs';
 import { Fatti } from './fatti.mjs';
 const INIZI = new Set(['inizio', 'offerte', 'scopri', 'azione', 'fine']), CHE = new Set([...INIZI, 'fate', 'dopo', 'segue', 'annulla', 'perso']);
 
@@ -34,7 +34,7 @@ function racconta(m, x, F) {
 // una mossa appena fatta, per il tavolo e per chi la rivede. x.st: la posizione prima della mossa; F: i fatti, che l'hanno gia' vista
 export const dettaMossa = (x, F, ev, chi) => { const g = ev.find(e => e[0] === 'gioca'); if (!g) return null; const q = F.mossa, titolo = bene(frase(x, g) || ''), fine = maiuscola(F.breve(q)), t = /^In (\w+)\.$/.exec(fine)?.[1]; return { titolo, esito: bene(q?.tiri.length ? F.tiroDetto(q.tiri.at(-1)) : effetti(x, ev, chi, t && titolo.includes(' verso ' + t) ? '' : fine)) }; };      // "verso D3" basta: non si ripete "In D3"
 // una mossa senza dadi: dove va, che cosa pesca, che cosa recluta. Delle carte che l'altro pesca di nascosto si dice quante sono
-function effetti(x, ev, l, dove) { const c = (q, f = () => true) => ev.filter(e => e[0] === q && f(e)), conta = v => { const m = new Map(); for (const k of v) m.set(k, (m.get(k) || 0) + 1); return elenco([...m].map(([k, n]) => (n > 1 ? n + ' ' : '') + carta(x, l, k))); }, p = [dove], via = c('tolta', e => e[1] === l).length, pesca = c('pesca', e => e[1] === l && e[2] >= 0).map(e => e[2]), coperte = c('pesca', e => e[1] === l && e[2] < 0).length, rec = c('recluta', e => e[1] === l), fog = c('fog', e => e[1] === l).length, suoi = c('fog', e => e[1] !== l).length, su = c('rialza', e => e[1] === l).map(e => unita(x, l, e[2]));
+function effetti(x, ev, l, dove) { const c = (q, f = () => true) => ev.filter(e => e[0] === q && f(e)), conta = v => contaCarte(x, l, v), p = [dove], via = c('tolta', e => e[1] === l).length, pesca = c('pesca', e => e[1] === l && e[2] >= 0).map(e => e[2]), coperte = c('pesca', e => e[1] === l && e[2] < 0).length, rec = c('recluta', e => e[1] === l), fog = c('fog', e => e[1] === l).length, suoi = c('fog', e => e[1] !== l).length, su = c('rialza', e => e[1] === l).map(e => unita(x, l, e[2]));
   if (via) p.push('Toglie 1 Fog of War dal gioco.'); if (pesca.length) p.push(`Pesca ${conta(pesca)}.`); if (coperte) p.push(`Pesca ${quante(coperte, 'carta', 'carte')}.`); if (rec.length) p.push(`Recluta ${conta(rec.map(e => e[2]))}${rec.some(e => e[3]) ? ', in mano' : ''}.`); if (fog) p.push(`Prende ${quante(fog, 'Fog of War', 'Fog of War')}.`); if (suoi) p.push(`${x.nomi[1 - l]} prende ${quante(suoi, 'Fog of War', 'Fog of War')}.`); if (su.length) p.push(`${elenco(su)} ${su.length > 1 ? 'si rialzano' : 'si rialza'}.`); return p.filter(Boolean).join(' '); }
 const maiuscola = s => s ? s[0].toUpperCase() + s.slice(1) + '.' : '';
 export const esitoFinale = (x, st) => comeFinita(x.nomi, st.vince, st.motivo) + '.';
