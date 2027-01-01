@@ -113,7 +113,7 @@ body.gioca{overflow:hidden;overscroll-behavior:none}
 .vassoio{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:30;max-width:calc(100% - 20px)}
 .dadi-su .vassoio{bottom:auto;top:calc(var(--istr,54px) + 9px)}
 .vas{padding:12px 20px 14px;text-align:center;box-shadow:var(--ombra-3);min-width:330px;animation:appare .18s}.vas.mio{box-shadow:0 0 0 3px var(--via),var(--ombra-3);cursor:pointer}
-.vas-t{font-weight:700;font-size:17px}.vas-r{font-size:14px;color:var(--ink-2);margin-top:5px}
+.vas-t{font-weight:700;font-size:17px}.vas-r{font-size:14px;color:var(--ink-2);margin-top:5px}.vas-s{font-size:14px;font-weight:600;color:var(--ink-2);margin:-2px 0 4px}
 .parti{display:flex;gap:4px 5px;justify-content:center;flex-wrap:wrap;margin-top:4px}.parte{font-size:13.500px;font-weight:600;background:var(--carta-3);border-radius:5px;padding:0 6px}.parte.meno{background:color-mix(in srgb,var(--bene) 25%,var(--carta))}
 .vas-d{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0 6px}.dado{width:62px;aspect-ratio:1;display:block}.d10,.fate{display:block;width:100%;overflow:visible}.vas{position:relative}.effetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}.tela-dadi{position:absolute;pointer-events:none;z-index:2}
 .vas.mio:not(.gira) .tela-dadi{animation:batte 1.3s infinite}

@@ -1,7 +1,7 @@
 // I numeri di una partita finita, e quelli di tutte insieme. Solo cose contate nei passi salvati: sono da leggere, non cambiano niente nel gioco.
 import { C, K, somma, LIVELLI } from './partita.mjs';
 import { mosse } from './rivedi.mjs';
-import { meta, carta, nomeAzione } from './testi.mjs';
+import { meta, carta, nomeAzione, stampata } from './testi.mjs';
 // la probabilita' di colpire con n dadi: basta un dado, e il 10 colpisce sempre
 export const probabilita = (tn, n) => 1 - ((Math.max(2, Math.min(10, tn)) - 1) / 10) ** n;
 const FUORI = new Set(['rotta', 'caduta', 'eliminata', 'eroe', 'ritorno']), piu = (m, k, n = 1) => m.set(k, (m.get(k) || 0) + n), ordina = m => [...m].sort((a, b) => b[1] - a[1]);
@@ -12,7 +12,7 @@ export function rapporto(a, dati) {
     const azione = m.che === 'azione'; if (m.che === 'fine') { const L = m.da.lati[m.chi]; S[m.chi].turni++; S[m.chi].avanzate += somma(L.mano); }
     for (const r of m.righe) for (const e of r.ev) { const [q, l, b] = e; switch (q) {
       case 'iniziativa': S[l].iniz++; break;
-      case 'gioca': { const o = e.slice(2), k = o[C.k], s = S[l]; if (k === K.SKIP || k === K.PUTBACK) break; if (k === K.HUNKER) { s.hunker++; break; } piu(s.tipi, nomeAzione(x, k)); if (o[C.flags] >> 2 & 1) s.ripetute++; else { s.carte++; piu(s.usate, o[C.card]); } if (o[C.flags] & 1) s.fate++; break; }
+      case 'gioca': { const o = e.slice(2), k = o[C.k], s = S[l]; if (k === K.SKIP || k === K.PUTBACK) break; if (k === K.HUNKER) { s.hunker++; break; } piu(s.tipi, nomeAzione(x, stampata(x, l, o[C.u], k))); if (o[C.flags] >> 2 & 1) s.ripetute++; else { s.carte++; piu(s.usate, o[C.card]); } if (o[C.flags] & 1) s.fate++; break; }
       // chi tira: l'altro lato rispetto a chi e' sotto tiro; le mine sono di chi le ha messe
       case 'dadi': { const su = e[3] >= 0 ? e[3] : e[2] === 'mina' ? e[9]?.[0] : e[2] === 'overwatch' ? 1 - e[9]?.[0] : -1; if (su !== 0 && su !== 1) break; const s = S[1 - su]; s.tiri++; s.dadi += e[7].length; s.segno += !!e[6]; s.atteso += probabilita(e[5], e[7].length); break; }
       case 'persa': S[1 - l].tolte++; break; case 'soppressa': if (azione && m.chi !== l) S[1 - l].soppresse++; break; case 'esplora': S[l].esplorate++; break; case 'fog': S[l].fogPrese++; break; case 'tolta': S[l].fogTolte++; break; case 'recluta': S[l].reclutate++; break; case 'pesca': if (azione) S[l].pescate++; break; case 'controllo': if (e[3] !== 2) S[l].prese++; break;

@@ -2,7 +2,7 @@
 import { memoria } from './dom.mjs';
 import { C, K, somma } from '../comune/partita.mjs';
 import { IN_PIU } from '../comune/scenari_it.mjs';
-import { tessera, unita, carta, nomeAzione, perc, datiCarta, spiega, elenco, FATE, reliquie, valore, vicine } from '../comune/testi.mjs';
+import { tessera, unita, carta, nomeMossa, nomeAzione, perc, datiCarta, spiega, elenco, FATE, reliquie, valore, vicine } from '../comune/testi.mjs';
 // quante tessere fra due, contando anche quelle da esplorare
 function passi(x, da) { const d = { [da]: 0 }, coda = [da]; for (const a of coda) x.sc.t.forEach((t, b) => { if (!(b in d) && !t.x && vicine(x, a, b)) d[b] = d[a] + 1, coda.push(b); }); return d; }
 const MUOVE = new Set([K.MOVE, K.LEAD, K.GMOVE, K.GUIDE, K.CUT]), TESTI = {
@@ -16,7 +16,7 @@ const MUOVE = new Set([K.MOVE, K.LEAD, K.GMOVE, K.GUIDE, K.CUT]), TESTI = {
   scout: 'Una tessera esplorata resta aperta a tutte le tue unità. In cambio prendi una carta Fog of War, che occupa un posto in mano.',
   bersaglio: 'Il numero da fare è la Difesa del bersaglio, più la Copertura della sua tessera, più la distanza. Da vicino si colpisce meglio.',
   dadi: 'Basta un dado che arrivi al numero. Il 10 colpisce sempre.',
-  senza: t => { const { chi, porta } = t.aiuti.dati, tanti = /s( [ABC])?$/.test(unita(t.x, t.io, chi)); return `${unita(t.x, t.io, chi)} ${tanti ? 'non hanno' : 'non ha'} Control: da ${tanti ? 'soli non possono' : 'sola non può'} prendere ${reliquie(t.x) ? 'la reliquia' : 'l’obiettivo'}. Porta lì un’unità che ha Control sulla carta${porta >= 0 ? `, per esempio ${unita(t.x, t.io, porta)}` : ''}.`; },
+  senza: t => { const { chi, porta } = t.aiuti.dati, tanti = /[^s]s( [ABC])?( \(\d\))?$/.test(unita(t.x, t.io, chi)); return `${unita(t.x, t.io, chi)} ${tanti ? 'non hanno' : 'non ha'} Control: da ${tanti ? 'soli non possono' : 'sola non può'} prendere ${reliquie(t.x) ? 'la reliquia' : 'l’obiettivo'}. Porta lì un’unità che ha Control sulla carta${porta >= 0 ? `, per esempio ${unita(t.x, t.io, porta)}` : ''}.`; },
   control: t => reliquie(t.x) ? 'Una tua unità è su una reliquia. Gioca un’altra sua carta con Control: la reliquia è tua, e nessuno te la può togliere.' : 'Una tua unità è su un obiettivo. Gioca un’altra sua carta con Control e l’obiettivo è tuo.',
   faro: 'Il faro è tuo. Ogni altra azione Control lì aggiunge alla tessera una stella, che vale 1 punto.',
   soppressa: 'Una pedina a righe è soppressa: la prossima sua carta può solo rialzarla, con il bottone accanto alla carta.',
@@ -25,7 +25,7 @@ const MUOVE = new Set([K.MOVE, K.LEAD, K.GMOVE, K.GUIDE, K.CUT]), TESTI = {
   simbolo: 'Questa carta ha il simbolo del tuo Fate Die: la riga sopra il nome vale al posto dell’azione con lo stesso simbolo.',
   comando: 'Le stelle segnano i comandanti. Di solito non hanno una pedina: pescano, reclutano e fanno ripetere le azioni delle altre carte.',
   reclute: 'Le carte prese con Bolster vanno negli scarti: le peschi quando il mazzo finisce e si rimescola.',
-  ritmo: tel => `Le mosse del bot restano disegnate sulla mappa finché non giochi. Se per te va troppo in fretta, in Aspetto${tel ? ' (dal menu in alto)' : ''} c’è «Ritmo del bot»: con «A passi» ogni sua mossa aspetta un tuo ${tel ? 'tocco' : 'click'}.`,
+  ritmo: tel => `Le mosse del bot restano disegnate finché non giochi. Va troppo in fretta? In Aspetto${tel ? ', nel menu in alto,' : ''} c’è «Ritmo del bot».`,
   annulla: 'Hai cambiato idea? Annulla torna indietro, finché non lanci dadi o peschi carte.',
   hunker: 'Hunker down rimette una carta nella riserva: con un mazzo leggero peschi più spesso le carte che ti servono.' };
 const TEMPO = 2600;      // un aiuto letto per meno di cosi' ricompare la volta dopo
@@ -65,4 +65,4 @@ export function detto(tav, m) {
   let p = ''; if (k === K.CONTROL) { const q = st.lati[l].u[o[C.u]]?.[0] ?? o[C.place]; p = pt(q) ? `Prendi ${valore(x, q)}.` : `Prendi ${tessera(x, q)}.`; } else if (fine >= 0 && pt(fine) && mk[fine] !== 2) p = `${reliquie(x) ? `In ${tessera(x, fine)} c’è ${pt(fine) > 1 ? 'più di una' : 'una'} reliquia` : `${tessera(x, fine)} è un obiettivo`}${x.f[l].unita[o[C.u]]?.control ? `: la prossima carta può ${reliquie(x) ? 'metterla al sicuro' : 'prenderlo'} con Control` : ''}. ${colpisce}`; else if (colpisce) p = colpisce; else if (fine >= 0) { const L = st.lati[l], u = k === K.GUIDE ? a : o[C.u], da = o[C.place] >= 0 ? o[C.place] : u >= 0 && L.u[u] ? L.u[u][0] : -1, A = da >= 0 ? passi(x, da) : null, B = passi(x, fine), ob = x.sc.t.map((t, i) => i).filter(i => pt(i) && mk[i] !== 2 && A && B[i] < A[i]).sort((i, j) => B[i] - B[j])[0]; if (ob !== undefined) p = reliquie(x) ? `Ti avvicini a ${valore(x, ob)}, in ${tessera(x, ob)}.` : `Ti avvicini a ${tessera(x, ob)}, ${valore(x, ob)}.`; }
   // chi recluterebbe, per nome
   if (m.rec?.length) { const n = new Map(); for (const r of m.rec) { const s = carta(x, l, r); n.set(s, (n.get(s) || 0) + 1); } p = `Prendi ${elenco([...n].map(([s, z]) => z > 1 ? `${z} ${s}` : s))}.`; }
-  return [`Consiglio: ${c}, ${nomeAzione(x, k, o[C.x])}${fate}${dove}.`, p.trim() || { [K.BOLSTER]: 'Più carte buone nel mazzo per i prossimi round.', [K.COMMAND]: 'Più carte da giocare subito.', [K.INSPIRE]: 'Un’altra azione da carte già giocate.', [K.CONCEAL]: 'Gli riempi il mazzo di carte inutili.', [K.RECON]: 'Togli una carta inutile e ne peschi una buona.' }[k] || spiega(k, o[C.x])]; }
+  return [`Consiglio: ${c}, ${nomeMossa(x, l, o)}${fate}${dove}.`, p.trim() || { [K.BOLSTER]: 'Più carte buone nel mazzo per i prossimi round.', [K.COMMAND]: 'Più carte da giocare subito.', [K.INSPIRE]: 'Un’altra azione da carte già giocate.', [K.CONCEAL]: 'Gli riempi il mazzo di carte inutili.', [K.RECON]: 'Togli una carta inutile e ne peschi una buona.' }[k] || spiega(k, o[C.x])]; }
