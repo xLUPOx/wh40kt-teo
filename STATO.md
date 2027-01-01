@@ -62,7 +62,7 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
   - Il simulatore nel Project (`undaunted40k_project/sim40k_bilanciamento/`) ha ancora le regole di prima per scenario 15, Bolster e rotta.
 
 ## Dove si gioca
-- Partita contro il bot, da provare subito: artifact `deb5d0f5-803b-42fc-986e-bc58df6e5985` (https://claude.ai/artifact/UW54aUbLWouFZSKTDAxSg4), privato di Matteo. Si aggiorna con `publish_files`, stesso slug. Versione 0.6.0: `1798773377-d5ee`.
+- Partita contro il bot, da provare subito: artifact `deb5d0f5-803b-42fc-986e-bc58df6e5985` (https://claude.ai/artifact/UW54aUbLWouFZSKTDAxSg4), privato di Matteo. Si aggiorna con `publish_files`, stesso slug. Versione 0.7.0: `1798778335-38c0` (la 0.6.0 era `1798773377-d5ee`).
 - In due: lo zip fatto da `strumenti/impacchetta.py`.
 
 ## Non provato
