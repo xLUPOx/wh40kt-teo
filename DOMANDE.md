@@ -53,8 +53,8 @@ Qui ci sono i contrasti trovati nelle fonti e le scelte che ho fatto senza chied
 26. **Regole della notte del 1 gennaio.** Le ho applicate così, dimmi se qualcosa non torna:
     - **Scenario 15:** via il colpo, ma la stella a fine round resta: con 5 vince il Player 2. Ho tolto i cannoni anche dalla frase della storia.
     - **Bolster con la lettera di squadra** prende anche il sergente di quella squadra. **Support** prende ancora solo Troop.
-    - **Un'unità in piedi** che non ha più carte da nessuna parte, riserva compresa, esce ancora dal gioco, come dice "Eliminated". Solo chi è già in rotta si sposta e basta. **Da decidere:** aggiungo questa frase al rulebook?
-    - **Explore** pesca una carta solo se togli una Fog of War dalla mano. **Da decidere:** deve pescare anche senza?
+    - **Un'unità in piedi** che non ha più carte da nessuna parte, riserva compresa, esce ancora dal gioco, come dice "Eliminated". Solo chi è già in rotta si sposta e basta. **Deciso il 1 gennaio:** la frase è nel rulebook, alla voce "Eliminated".
+    - **Explore** pesca una carta solo se togli una Fog of War dalla mano. **Deciso il 1 gennaio:** resta così, senza Fog of War niente carta.
     - **La carta offerta** va negli scarti a fine round, le altre usate a fine turno: è quello che dice il rulebook.
 27. **Command che non partiva.** L'unico caso che ho trovato è quello con il mazzo Troop e i suoi scarti vuoti: la carta si consumava senza dire niente. Ora non si può giocare a vuoto. Se ti ricapita in un altro caso mi serve la partita scaricata.
 28. **Partite salvate.** Si rivedono solo quelle finite, con le due mani scoperte; per quelle a metà resta la domanda 21. Una partita tolta dall'elenco finisce nella cartella `partite/tolte`; nella pagina contro il bot invece si cancella.

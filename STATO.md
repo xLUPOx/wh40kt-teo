@@ -10,7 +10,7 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 | Pagina | Versione | sha256 (inizio) |
 |---|---|---|
 | Carte | 1798719709-9b61 | bca36155 |
-| Rulebook | 1798768181-419b | 06a47ba0 |
+| Rulebook | 1798788626-f161 | c4828bdd |
 | Scenario book | 1798767370-8697 | 82a85ac2 |
 | Quick reference | 1798659739-87d7 | c90b8f63 |
 
@@ -56,7 +56,9 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
   - Scenario 15: a fine round niente colpo; C1, D2 ed E3 esplorate da tutti e due; "anche nel regolamento scenario mettilo". Fatto nel gioco e nello scenario book (artifact).
   - Bolster prende da tutti e due i mazzi, "con bolster 4 potrei prendere 4 sergenti". Fatto nel motore e nel rulebook (artifact). Prima, il 29 dicembre, aveva deciso il contrario.
   - Scout 2 può tornare sulla tessera di partenza. Fatto nel motore e nel rulebook.
-  - Un'unità in rotta colpita di nuovo si sposta, non si elimina. Fatto nel motore; la frase "Eliminated" del rulebook aspetta una sua risposta.
+  - Un'unità in rotta colpita di nuovo si sposta, non si elimina. Fatto nel motore e, dalle 08:30, anche nel rulebook (artifact), alla voce "Eliminated".
+  - Explore senza Fog of War in mano non fa pescare (08:29).
+  - Il bot può sapere gli scarti, la riserva e la somma di mano e mazzo dell'altro, mai come sono divisi (08:27). Era già così: `nascosta` in `motore/api.cpp`, prova `prove/bot.mjs nascosto`.
   - Low Morale e Lost Synapse si offrono da sole.
   - Le carte usate restano sul tavolo fino a fine turno (il motore era già così: è cambiato come si vede).
   - Il simulatore nel Project (`undaunted40k_project/sim40k_bilanciamento/`) segue le stesse regole dalle 04:20 del 1 gennaio.
