@@ -66,7 +66,7 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
   - Il simulatore nel Project (`undaunted40k_project/sim40k_bilanciamento/`) segue le stesse regole dalle 04:20 del 1 gennaio.
 
 ## Dove si gioca
-- Partita contro il bot, da provare subito: artifact `deb5d0f5-803b-42fc-986e-bc58df6e5985` (https://claude.ai/artifact/UW54aUbLWouFZSKTDAxSg4), privato di Matteo. Si aggiorna con `publish_files`, stesso slug. Versione 0.7.0: `1798778335-38c0` (la 0.6.0 era `1798773377-d5ee`).
+- Partita contro il bot, da provare subito: artifact `deb5d0f5-803b-42fc-986e-bc58df6e5985` (https://claude.ai/artifact/UW54aUbLWouFZSKTDAxSg4), privato di Matteo. Si aggiorna con `publish_files`, stesso slug. Versione 0.8.0: `1798790189-dad9` (la 0.7.0 era `1798778335-38c0`).
 - In due: lo zip fatto da `strumenti/impacchetta.py`.
 
 ## Non provato
