@@ -4,7 +4,9 @@ import { C, K } from '../comune/partita.mjs';
 import { frase, datiUnita, unita, carta, reliquie, quante } from '../comune/testi.mjs';
 import { cartaHtml, stileFazione, tinta } from './carte.mjs';
 import * as P from './pezzi.mjs';
-const copia = x => structuredClone(x), VUOTA = t => [t, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0];
+const copia = x => structuredClone(x);
+// una pedina appena arrivata nella tessera t, senza niente addosso
+export const VUOTA = t => [t, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0];
 export class Film {
   constructor(tav) { this.t = tav; this.vel = memoria.leggi('velocita', 1); this.salta = false; this.att = null; }
   // pausa: piu' corta se si accelera o se la mossa e' mia (so gia' che cosa ho fatto), niente se si salta o se la scheda e' nascosta. intera: i risultati dei dadi si leggono con calma

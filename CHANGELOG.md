@@ -1,5 +1,23 @@
 # Novità
 
+## 0.5.1, 1 gennaio 2027: le correzioni dalla tua partita
+Regole cambiate o corrette da te, nel gioco e nelle tue pagine:
+- **The high ground (15):** a fine round non c'è più il colpo. Se il Player 1 controlla meno di 2 colline il Player 2 prende una stella, e con 5 vince. C1, D2 ed E3 partono esplorate da tutti e due.
+- **Bolster prende carte di tutti e due i mazzi,** Troop e Leader, come vuoi: con Bolster 4 anche quattro sergenti. Con la lettera di squadra anche il sergente di quella squadra. Support prende solo Troop, come prima.
+- **Scout va e torna:** con Scout 2 puoi esplorare la tessera accanto e tornare da dove eri partito.
+- **Un'unità in rotta colpita di nuovo si sposta e basta,** anche se non ha più carte da nessuna parte.
+
+Il gioco:
+- **Scelta iniziale rifatta:** si vede la mappa vera con le pedine dove compaiono. Se un'unità può comparire in due tessere, la clicchi sulla mappa. Passando su una carta la vedi grande. Lo stesso vale nelle finestre della riserva e delle pile.
+- **Scout con più strade:** passando sulla tessera le vedi tutte, con quante Fog of War costa ognuna. Poi clicchi da dove passare.
+- **Breach, Charge e Push Charge:** sulla mappa c'è scritto quali tessere non hai esplorato. Se clicchi un bersaglio che non si può colpire, leggi perché.
+- **Le reliquie sono le stelle gialle** dello scenario book, non più bandierine, anche nelle frasi. Ricontrollate tutte le quindici mappe.
+- **Overwatch si vede:** segnalino grande e tessera tratteggiata nel colore di chi la tiene sotto tiro.
+- **Low Morale e Lost Synapse** si offrono da sole.
+- **Command e Relay** non si possono più giocare a vuoto: se il mazzo e gli scarti sono vuoti lo dicono. Se peschi meno carte del previsto, leggi perché.
+- **Il bot** non spreca più colpi su un'unità in rotta che non ha più carte da perdere.
+- **Gli aiuti** non coprono più la fila alta della mappa.
+
 ## 0.5.0, 1 gennaio 2027: online che non si rompe (giro 5)
 - **Il collegamento cade e torna da solo.** La scelta a metà resta com'era. Una mossa cliccata mentre la rete è giù parte quando torna, una volta sola. Quello che l'altro ha fatto intanto lo vedi succedere.
 - **Il programma chiuso o morto a metà partita** riparte dall'ultima mossa vista da chiunque: prima si salva, poi si manda. Anche con i file tagliati, vuoti o spariti la partita si riprende dalla copia di prima.
