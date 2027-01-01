@@ -31,6 +31,15 @@ CONTRO IL BOT
   bilanciamento. La lampadina ti dà un consiglio. Se va troppo in fretta, in
   Aspetto c'è "Ritmo del bot": con "A passi" ogni sua mossa aspetta un click.
 
+SE NON SAI CHE COSA VUOL DIRE QUALCOSA
+  Ferma il puntatore su una carta, una pedina, una tessera o un segno, e leggi che cos'è. Sul telefono tienici il dito.
+  Il "?" accanto all'azione la spiega e apre la sua voce nel rulebook.
+
+TENERLO SUL PC
+  Metti la cartella dove vuoi, per esempio in Documenti, e sul desktop un collegamento ad avvia.bat: tasto destro, Invia a, Desktop.
+  Niente si installa nel sistema e niente parte da solo: il gioco c'è solo mentre la finestra nera è aperta.
+  Copia di riserva: basta la cartella "partite". Per togliere il gioco, cancella la cartella.
+
 DOVE STANNO LE PARTITE
   In "Partite salvate", in cima alla casa. Quelle a metà si riprendono; quelle finite si rivedono una mossa alla volta, con le due mani scoperte.
   Da lì si scaricano anche: un file che il gioco sa rivedere ("Apri un file"), e il racconto scritto, da leggere.
@@ -38,7 +47,7 @@ DOVE STANNO LE PARTITE
   Quando prendi una versione nuova del gioco, copia la cartella "partite" dentro quella nuova.
 
 COMANDI
-  Z annulla, Spazio lancia i dadi o salta l'animazione, Esc lascia la scelta, M apre le regole.
+  Z annulla, Spazio lancia i dadi o salta l'animazione, Esc lascia la scelta o chiude quello che è aperto, M apre le regole.
   Quando rivedi una partita: frecce avanti e indietro, Spazio fa scorrere e ferma, Inizio e Fine.
   Rotella o due dita per ingrandire la mappa.
 
