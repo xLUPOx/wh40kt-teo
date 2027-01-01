@@ -1,7 +1,7 @@
 // Una partita: i posti, i passi, quello che ognuno puo' vedere, l'annulla, il bot, il salvataggio. Lo stesso file nel programma (Node) e nel browser.
 // Le regole le decide il motore. Qui si decide solo che cosa esce, a chi e quando: la mano nemica mai, il risultato di un lancio solo dopo il click.
 import { CAMPI, NC } from './motore.mjs';
-export const VERSIONE = '0.8.0';
+export const VERSIONE = '0.9.0';
 // i livelli del bot. Fino alla 0.6.0 "Normale" era il bot del simulatore, che adesso si chiama "Difficile": una partita di prima continua col bot di prima, e si legge col nome di adesso
 export const LIVELLI = ['Facile', 'Normale', 'Difficile', 'Molto difficile'];
 export const livelloOra = (liv, versione) => { const [a, b] = String(versione || VERSIONE).split('.').map(Number), n = LIVELLI[liv] ? liv : 1; return a === 0 && b < 7 ? [1, 2, 3, 3][n] : n; };

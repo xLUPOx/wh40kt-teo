@@ -1,5 +1,21 @@
 # Novità
 
+## 0.9.0, 1 gennaio 2027: le migliorie dopo la prova generale
+Approvate da te alle 09:07.
+
+**Il rulebook in italiano.** Nel pannello Regole c'è il tuo rulebook tradotto, con il tasto per tornare all'inglese. Le parole delle carte restano in inglese (Bolster, Routed, Synapse). Cambiando lingua resti alla stessa riga, la scelta è ricordata, la ricerca trova le parole di tutte e due, e il "?" di un'azione apre la sua voce nella lingua che usi. Se i due testi non vanno d'accordo vale l'inglese, che è il tuo.
+
+**Il telefono dritto.**
+- **Le mappe larghe si guardano da vicino.** Sulle cinque più larghe le tessere passano da 52 punti a 78 o più, e la mappa si sposta da sola dove succede qualcosa: la mossa dell'altro, chi spara a chi, i bersagli che puoi scegliere.
+- **Una mappina in basso** dice che pezzo stai guardando, dove sono le pedine e di chi sono le tessere. Toccandola vedi tutta la mappa; il bottone "Da vicino" ti riporta indietro. La scelta è ricordata.
+- **Anche sugli schermi corti,** come un iPhone con le barre del browser: lì le tessere erano da 40 a 57 punti su quattordici mappe su quindici, adesso 74.
+- **I dadi stanno sopra la tua mano,** che in quel momento non serve, e la mappa resta libera. Prima la coprivano.
+- **Rivedendo una partita** su uno schermo corto la mappa ha il doppio dello spazio.
+
+**Il telefono piccolo tenuto di traverso** (largo meno di 760 punti, come un iPhone SE) non mostrava la mappa: adesso sì.
+
+**I numeri degli scenari 5 e 11** sono rifatti con un bot che prende le reliquie: 28.800 partite. Il racconto è nel Project, in `claude/BILANCIAMENTO_SCENARI_5_E_11.md`.
+
 ## 0.8.0, 1 gennaio 2027: la prova generale (giro 8)
 Ho giocato partite intere su tutte e quindici le mappe, da ogni posto, e ne ho fatte giocare altre a un altro agente che non conosceva il gioco e poteva solo guardare lo schermo e cliccare. Questo è quello che dava fastidio, corretto.
 

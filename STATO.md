@@ -32,6 +32,8 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 - `node strumenti/mano.mjs PORTA bot|amico scenario fazione fazione livello pc|basso|tel|telo [scuro] [forme]`: apre una partita vera e la comanda da fuori con `curl` (foto, clic, passa, tasto). Serve a giocare guardando le fotografie, senza leggere il codice.
 - `web/abilita.mjs` spiega le schede Pain, WAAAGH! e Dark Gods (`foglio`) e ogni segno del tavolo (`segno`: attributi `data-sp`). `web/trascina.mjs` è la pedina trascinata: la pagina manda `via`, `Partita.strada` la cerca fra tutte quelle che il motore ammette (`opzioniTutte`).
 - Prove del giro 8: `segni.mjs` (i segni spiegati), `perche.mjs` (il motivo per cui non ci arrivi è quello vero), `strade.mjs` e `trascina.mjs` (le strade disegnate a mano, nel motore e nel browser), `telefono.mjs [aiuti]` (ogni bersaglio si tocca, gli aiuti non coprono la mappa), `rivincita.mjs`.
+- **Il rulebook in italiano** è `web/documenti/manuale_it.html`: lo scrive `node strumenti/traduci_manuale.mjs` (lo chiama anche `estrai_documenti.mjs`) dal manuale inglese e da `strumenti/manuale_it.json`. Un blocco cambiato nell'inglese resta in inglese e viene elencato. Prova: `node prove/manuale.mjs` (stessi numeri, stesse azioni, parole di regola, cambio di lingua, arrivo da ogni azione).
+- **La mappa da vicino** (telefono dritto) è in `web/mappa.mjs`: `daVicino`, `riposo`, `guarda(tessere, coperto, zoom)`, `faiMini`; chi la muove sono `inquadra`, `segnaTiro`, `versoDiMe` in `web/tavolo.mjs` e `dove` in `web/film.mjs`. La misura del telefono dritto è `DRITTO` in `web/dom.mjs`, uguale a quella di `web/telefono.css`. Prova: `node prove/vista.mjs [gioco]`.
 - `web/dado3d.mjs` disegna i dadi, `web/effetti.mjs` gli effetti sulla mappa. `node prove/dadi.mjs` controlla che la faccia in alto sia il numero uscito.
 - `prove/guasti.mjs` è una rete cattiva da mettere in mezzo: ritarda, si blocca, cade. `node prove/rete.mjs ws|lungo|lenta [secondi] [seme]` la usa con il filo vero della pagina e il programma ucciso a metà partita; `node prove/finestre.mjs tre tutta guasti` gioca partite intere nel browser. `node prove/schede.mjs` controlla che cosa vede una persona, `node prove/archivio.mjs` i salvataggi rovinati, `node prove/sicurezza.mjs` che cosa può fare chi ha solo il link.
 - Le pagine di Matteo si riprendono con lo strumento degli artifact (`read_file`), poi: `node strumenti/estrai_carte.mjs carte.html`, `python3 strumenti/estrai_scenari.py`, `node strumenti/estrai_documenti.mjs CARTELLA`, `node strumenti/correggi_quick.mjs`.
@@ -49,6 +51,7 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 | 6. Bot (0.7.0) | fatto, consegnato il 1 gennaio 2027 |
 | 7. Memoria (0.6.0) | fatto, consegnato il 1 gennaio 2027 alle 04:20, chiesto da Matteo prima del giro 6: partite salvate, rivederle, rapporto, numeri e appunti |
 | 8. Prova generale (0.8.0) | fatto, consegnato il 1 gennaio 2027 |
+| Migliorie dopo il giro 8 (0.9.0): rulebook in italiano, telefono, numeri degli scenari 5 e 11 | fatte il 1 gennaio 2027, approvate da Matteo alle 09:07 ("Ok alle migliorie, a parte con la 1 ovviamente"; la 1 è la partita vera con un amico) |
 
 ## Decisioni di Matteo
 - Tutti i giri, uno dopo l'altro, senza chiedere fra un giro e l'altro (31 dicembre 2026).
@@ -75,6 +78,20 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 - Telefoni veri, Firefox e Safari: le prove usano Chrome, anche per la misura del telefono.
 - I suoni all'orecchio: qui si misura solo che escano.
 
+## Le dieci cose più brutte o scomode trovate per la 0.9.0
+1. Sul telefono piccolo tenuto di traverso (largo meno di 760 punti) la mappa non si vedeva proprio: valeva la disposizione del telefono dritto.
+2. Con le barre del browser, su un iPhone dritto le tessere erano da 40 a 57 punti su quattordici mappe su quindici. Lo schermo alto delle fotografie lo nascondeva.
+3. Sul telefono i dadi coprivano mezza mappa, a volte proprio chi era attaccato.
+4. Il riquadro dei dadi si abbassava appena lanciati, perché spariva il bottone, e "Colpito!" finiva tagliato in fondo allo schermo.
+5. Se la mappa era ingrandita a mano, la mossa dell'altro poteva succedere fuori dallo schermo.
+6. Un doppio tocco sulla mappa cambiava lo zoom per sbaglio, mentre si giocava in fretta.
+7. Rivedendo una partita su uno schermo corto restavano 115 punti per la mappa.
+8. Il rulebook era solo in inglese, e chi cercava "rotta" o "soppressa" non trovava niente.
+9. Nei risultati della ricerca i titoli avevano attaccata la nota ("Jump X new", "Order X Lord Commander, Commissars, Guardsmen").
+10. I numeri degli scenari 5 e 11 venivano da due giocatori che non davano valore alle reliquie.
+
+Le misurano `vista.mjs`, `telefono.mjs`, `scaffale.mjs misure` e `manuale.mjs`.
+
 ## Le dieci cose più brutte o scomode del giro 8
 1. Il turno a volte si chiudeva da solo e a volte no, e non si capiva perché: ora lo finisce solo chi gioca.
 2. Reposition chiedeva dove andare prima di tirare i dadi: il rulebook dice il contrario.
@@ -89,7 +106,7 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 
 Le misurano `ritmo.mjs`, `regole.mjs`, `bot.mjs`, `segni.mjs`, `strade.mjs`, `telefono.mjs aiuti`, `perche.mjs` e `rivincita.mjs`.
 
-Resta com'è: i documenti sono in inglese, come le pagine; sulle pedine molto piccole il nome non ci sta, c'è quando ci passi sopra; sul telefono dritto le mappe larghe restano piccole finché non si sceglie un'azione.
+Resta com'è: scenario book, carte e quick sono in inglese, come le pagine; sulle pedine molto piccole il nome non ci sta, c'è quando ci passi sopra.
 
 ## Le dieci cose più brutte o scomode del giro 6
 1. I livelli di prima erano due nomi per quasi la stessa cosa: il "Facile" perdeva poco più del "Normale", e il "Normale" era già il bot delle prove di bilanciamento. Ora sono quattro e si sentono.

@@ -39,7 +39,7 @@ export class Aiuti {
   segna(k) { this.visti[k] = 1; memoria.scrivi('aiuti', this.visti); }
   capito() { if (this.ora) this.segna(this.ora.k); this.ora = null; }
   // ne restano abbastanza da tenergli il posto? Dopo qualche partita gli aiuti di base si sono letti quasi tutti
-  restano() { return Object.keys(TESTI).filter(k => !this.visti[k]).length > 5; }
+  restano() { return Object.keys(TESTI).filter(k => !this.visti[k] && k !== 'vista').length > 5; }      // 'vista' c'e' solo sul telefono, dove il posto non si tiene
   fatto() { if (this.ora && Date.now() - this.ora.da > TEMPO) this.capito(); }      // ha giocato dopo averlo letto: sotto col prossimo
   // il bot ha appena giocato un turno con almeno due mosse
   colBot() { const t = this.t, al = 1 - t.io; return t.info.conf.posti[al]?.tipo === 'bot' && t.turni?.[al]?.length > 1 && memoria.leggi('ritmo', 1) === 1; }
