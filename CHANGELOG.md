@@ -1,5 +1,8 @@
 # Novità
 
+## 0.9.1, 1 gennaio 2027
+- **Le reliquie prese si riconoscono.** Con Control una stella gialla vola nel conteggio di chi la prende. Sulla tessera, al posto della stella grande, c'è il suo simbolo con una stellina sopra, e la tessera ha il bordo del suo colore. Prima la stella restava uguale e cambiava solo il segnalino nell'angolo.
+
 ## 0.9.0, 1 gennaio 2027: le migliorie dopo la prova generale
 Approvate da te alle 09:07.
 

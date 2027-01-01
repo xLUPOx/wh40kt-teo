@@ -6,7 +6,7 @@ import { tessera, unita, carta, nomeMossa, nomeAzione, perc, datiCarta, spiega, 
 // quante tessere fra due, contando anche quelle da esplorare
 function passi(x, da) { const d = { [da]: 0 }, coda = [da]; for (const a of coda) x.sc.t.forEach((t, b) => { if (!(b in d) && !t.x && vicine(x, a, b)) d[b] = d[a] + 1, coda.push(b); }); return d; }
 const MUOVE = new Set([K.MOVE, K.LEAD, K.GMOVE, K.GUIDE, K.CUT]), TESTI = {
-  reliquie: 'Le reliquie sono le stelle gialle sulle tessere: per prenderne una porta lì un’unità che ha Control sulla carta, poi gioca Control.',
+  reliquie: 'Le reliquie sono le stelle gialle sulle tessere: per prenderne una porta lì un’unità che ha Control sulla carta, poi gioca Control. Quando è presa, sopra c’è il simbolo di chi l’ha presa.',
   obiettivo: 'Gli obiettivi sono le tessere con la bandierina: per prenderne uno porta lì un’unità che ha Control sulla carta, poi gioca Control.',
   fate: 'Il Fate Die mostra un simbolo. Una carta con lo stesso simbolo ha un’azione più forte: puoi usarlo su una carta per turno, finché l’iniziativa non cambia mano.',
   offerta: 'Conta il numero in alto a sinistra: chi offre il più alto gioca per primo in questo round. La carta offerta non agisce, quindi offri quella che ti serve meno.',
