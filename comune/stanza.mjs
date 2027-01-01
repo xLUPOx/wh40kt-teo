@@ -5,7 +5,7 @@ export function codice(n) { const b = new Uint8Array(n); crypto.getRandomValues(
 const testo = (s, n = 40) => String(s ?? '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, n);
 const numero = t => parseInt(t.nome);
 // i semi della partita guidata: la prima mano ha un comandante, gli Scouts e chi combatte, e contro il bot facile vince anche chi gioca come lui
-export const GUIDA = [88, 97, 106, 114, 129, 201, 204, 210];
+export const GUIDA = [106, 114, 129, 162, 204, 210, 227, 395];
 
 export class Stanza {
   // amb: {M, dati, salva(stanza, riga|null), dopo(fn), ora}
