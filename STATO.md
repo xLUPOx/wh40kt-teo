@@ -27,6 +27,9 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 - `node prove/fatti.mjs` legge tutte le frasi del gioco in partite intere; `node prove/consiglio.mjs` segue i consigli e controlla che la partita guidata si vinca. `strumenti/prendi_suoni.sh` rifà i suoni.
 - `python3 strumenti/dipingi.py [scenario ...] [copertina] [--intera CARTELLA]` ridipinge le mappe (servono numpy, opencv e numba; circa due minuti a mappa). `strumenti/pittura.py` ha gli attrezzi: terreni, edifici, oggetti, luce, pennello. `/stile` mostra tutti i pezzi insieme.
 - Le partite salvate: `comune/rivedi.mjs` (dal file alle mosse, con i controlli sul file), `web/rivedi.mjs` (il tavolo coi comandi), `comune/rapporto.mjs` e `web/rapporto.mjs` (numeri), `web/partite.mjs` (elenco). Nella pagina da sola le tiene `web/scaffale.mjs`: browser più spazio dell'account (`db` e `user`, percorso `data/users/<id>/partite/elenco` e `/intere`). Prove: `rivedi.mjs`, `elenco.mjs`, `scaffale.mjs`.
+- I livelli del bot sono in `motore/api.cpp` (`inesperto`, `mano_libera`, `avanti`) e i nomi in `comune/partita.mjs` (`LIVELLI`; `livelloOra` traduce quelli delle partite di prima della 0.7.0). `node prove/bot.mjs nascosto|scala|uguale|tempo` controlla che non guardi la mano altrui, che ogni livello batta quello sotto, che la stessa partita si ripeta e che non faccia aspettare. `node strumenti/livelli.mjs` misura un livello contro l'altro su tutte le mappe.
+- Il ritmo è in `web/tavolo.mjs` (`ritmo`, `pensa`), con `dettaMossa` di `comune/rivedi.mjs` per la frase. Prova: `node prove/ritmo.mjs pause|passi`.
+- `node strumenti/mano.mjs PORTA bot|amico scenario fazione fazione livello pc|basso|tel|telo [scuro] [forme]`: apre una partita vera e la comanda da fuori con `curl` (foto, clic, passa, tasto). Serve a giocare guardando le fotografie, senza leggere il codice.
 - `web/dado3d.mjs` disegna i dadi, `web/effetti.mjs` gli effetti sulla mappa. `node prove/dadi.mjs` controlla che la faccia in alto sia il numero uscito.
 - `prove/guasti.mjs` è una rete cattiva da mettere in mezzo: ritarda, si blocca, cade. `node prove/rete.mjs ws|lungo|lenta [secondi] [seme]` la usa con il filo vero della pagina e il programma ucciso a metà partita; `node prove/finestre.mjs tre tutta guasti` gioca partite intere nel browser. `node prove/schede.mjs` controlla che cosa vede una persona, `node prove/archivio.mjs` i salvataggi rovinati, `node prove/sicurezza.mjs` che cosa può fare chi ha solo il link.
 - Le pagine di Matteo si riprendono con lo strumento degli artifact (`read_file`), poi: `node strumenti/estrai_carte.mjs carte.html`, `python3 strumenti/estrai_scenari.py`, `node strumenti/estrai_documenti.mjs CARTELLA`, `node strumenti/correggi_quick.mjs`.
@@ -41,7 +44,7 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 | 4. Bellezza | fatto, consegnato il 1 gennaio 2027. Le immagini con l'IA sono state proposte (Higgsfield, 8 immagini, 6 crediti su 6,4) e aspettano la risposta di Matteo; tutto è dipinto dal programma |
 | 5. Online che non si rompe | fatto, consegnato il 1 gennaio 2027 |
 | 5 bis. Correzioni dalla partita di Matteo (0.5.1) | fatto, consegnato il 1 gennaio 2027 alle 03:33 |
-| 6. Bot | cominciato e messo da parte in `git stash` (livelli e ritmo): si riprende adesso |
+| 6. Bot (0.7.0) | fatto, consegnato il 1 gennaio 2027 |
 | 7. Memoria (0.6.0) | fatto, consegnato il 1 gennaio 2027 alle 04:20, chiesto da Matteo prima del giro 6: partite salvate, rivederle, rapporto, numeri e appunti |
 | 8. Prova generale | da fare |
 
@@ -67,6 +70,20 @@ Chi riprende il lavoro in un'altra chat comincia da qui. Il compito è in `claud
 - L'avvio con doppio clic su Windows e su Mac. Su Linux è provato.
 - Telefoni veri, Firefox e Safari: le prove usano Chrome, anche per la misura del telefono.
 - I suoni all'orecchio: qui si misura solo che escano.
+
+## Le dieci cose più brutte o scomode del giro 6
+1. I livelli di prima erano due nomi per quasi la stessa cosa: il "Facile" perdeva poco più del "Normale", e il "Normale" era già il bot delle prove di bilanciamento. Ora sono quattro e si sentono.
+2. Nella partita guidata il bot giocava a caso una mossa su due: chi imparava vedeva mosse senza senso.
+3. Delle mosse del bot si leggeva solo la fine ("In D3"), non la carta né l'azione: ora la frase è intera, e con "A passi" si va avanti quando si vuole.
+4. Mentre il bot decideva non si capiva se pensava o se il gioco era fermo: tre puntini accanto al nome.
+5. La mappa si stringeva e si allargava a ogni aiuto: 146 volte in 135 passi. Ora 3.
+6. Le mosse del bot disegnate sulla mappa finivano fuori dalle tessere quando la mappa cambiava grandezza, e coprivano i nomi delle pedine.
+7. Il primo aiuto era di quattro righe e ripeteva lo scopo appena letto; sul telefono quello del turno era di cinque.
+8. Sul telefono, prima di cominciare, lo scopo non c'era scritto da nessuna parte.
+9. "Quale carta ripeti?" copriva mezza mappa per far scegliere una carta sola.
+10. Scritte tagliate: "A passi" in Aspetto, "Comman…" sotto le carte usate. E quando il Fate Die si rilancia, l'aiuto nascondeva il perché.
+
+Le misurano adesso `prove/ritmo.mjs` (la 3, la 4 e la 6), `prove/finestre.mjs` (la 5) e `prove/bot.mjs` (la 1).
 
 ## Le dieci cose più brutte o scomode del giro 7
 1. Rivedendo una partita col telefono di traverso la striscia del tempo era larga zero e la mappa finiva sotto il titolo e sotto i comandi.

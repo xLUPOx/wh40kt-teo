@@ -10,6 +10,10 @@
 - **Non guarda la tua mano.** Ho rifatto 11.000 sue scelte cambiando tutto quello che non dovrebbe vedere (la tua mano, il tuo mazzo, la carta che offri, i dadi che verranno): sceglie sempre la stessa cosa.
 - **La partita guidata** è contro il bot Facile vero, che non gioca più a caso, e parte da mani con cui vince anche chi comincia.
 - **Il consiglio** resta quello del bot Difficile, a qualunque livello giochi.
+- **La mappa sta ferma:** prima si stringeva e si allargava ogni volta che un aiuto compariva o spariva. Adesso il posto per gli aiuti resta, e la mappa torna grande quando gli aiuti sono finiti.
+- **Le mosse del bot disegnate sulla mappa** restano nelle tessere giuste anche se cambia la finestra, e passano sotto le pedine.
+- **Aiuti più corti,** e uno nuovo per il faro. Sul telefono, prima di cominciare, adesso si legge che cosa devi fare per vincere.
+- **"Quale carta ripeti?"** è largo quanto le carte che ci sono, così la mappa si vede ancora.
 - Una partita cominciata prima continua col bot di prima.
 - Il livello si legge nell'elenco delle partite, nel rapporto e nei Numeri, con quante ne hai vinte contro ognuno.
 
